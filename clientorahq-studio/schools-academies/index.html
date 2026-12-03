@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bright Future Academy</title>
+<meta name="description" content="Tuition and coaching academy: programs, admission inquiry, weekly timetable and a free demo class. Demo website by ClientoraHQ Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#programs">Skip to programs</a>
+<header class="hero">
+  <nav class="top" aria-label="Sections">
+    <a href="#programs">Programs</a><a href="#timetable">Timetable</a><a href="#admission">Admission</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="hero-in">
+    <p class="kicker">Admissions open</p>
+    <h1 data-field="name">Bright Future Academy</h1>
+    <p class="promise"><span data-field="tagline">Tuition and coaching</span> in <span data-field="city">Rawalpindi</span></p>
+    <p class="actions"><a class="btn" data-link="whatsapp" href="#">WhatsApp us</a> <a class="btn alt" data-link="call" href="#">Call now</a> <a class="btn ghost" href="#demo">Free demo class</a></p>
+  </div>
+  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><circle cx="150" cy="50" r="70" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="150" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 170l40-40 30 30 50-60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+</header>
+
+<main>
+  <section id="programs">
+    <h2>Programs and classes</h2>
+    <p class="sub">Choose a level to see subjects, batches and the monthly fee.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter by level"></div>
+    <div class="grid" id="programList" aria-live="polite"></div>
+  </section>
+
+  <section id="timetable" class="band">
+    <h2>Weekly timetable</h2>
+    <p class="sub">Pick a day. Timings can change by batch, so confirm at admission.</p>
+    <div class="tabs" id="dayTabs" role="tablist" aria-label="Days of the week"></div>
+    <div id="dayPanel" class="panel" role="tabpanel" tabindex="0"></div>
+  </section>
+
+  <section id="demo">
+    <div class="demo">
+      <div>
+        <h2>Book a free demo class</h2>
+        <p>Sit in one class before you decide. Choose a program and we will confirm a time on WhatsApp.</p>
+      </div>
+      <div class="demo-act">
+        <label for="demoProgram">Program</label>
+        <select id="demoProgram"></select>
+        <button class="btn" type="button" id="demoBtn">Book free demo on WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="teachers">
+    <h2>Our teachers</h2>
+    <p class="sub">Sample names: the academy adds its own teachers here.</p>
+    <div class="grid" id="teacherList"></div>
+  </section>
+
+  <section id="facilities" class="band">
+    <h2>What we promise</h2>
+    <div class="grid" id="facilityList"></div>
+  </section>
+
+  <section id="results">
+    <h2>Results and progress</h2>
+    <ul class="ticks" id="resultList"></ul>
+  </section>
+
+  <section id="reviews" class="band">
+    <h2>What parents say</h2>
+    <div class="grid" id="reviewList"></div>
+  </section>
+
+  <section id="admission">
+    <h2>Admission inquiry</h2>
+    <p class="sub">Fill this in and it opens WhatsApp with your details ready to send.</p>
+    <form id="admForm" class="form">
+      <label>Student name <input name="student" required autocomplete="name"></label>
+      <label>Class / level
+        <select name="level" id="admLevel" required></select>
+      </label>
+      <fieldset>
+        <legend>Subjects</legend>
+        <div class="checks" id="admSubjects"></div>
+      </fieldset>
+      <label>Parent phone <input name="parent" type="tel" inputmode="tel" required autocomplete="tel" placeholder="0300 1234567"></label>
+      <label>Preferred batch
+        <select name="batch" id="admBatch" required></select>
+      </label>
+      <button class="btn" type="submit">Send inquiry on WhatsApp</button>
+    </form>
+  </section>
+
+  <section id="contact" class="band">
+    <h2>Visit us</h2>
+    <p data-field="address">Address</p>
+    <p>Phone: <a data-link="call" href="#"><span data-field="phone">Phone</span></a><span id="emailLine"> · Email: <a data-link="email" href="#"><span data-field="email">Email</span></a></span></p>
+    <ul id="hours" class="hours"></ul>
+    <p class="actions"><a class="btn" id="mapLink" target="_blank" rel="noopener" href="#">Open in Google Maps</a> <a class="btn alt" data-link="whatsapp" href="#">WhatsApp us</a></p>
+  </section>
+</main>
+
+<footer><p>Website by ClientoraHQ Studio</p><p class="small">Demo website: details are samples</p></footer>
+<a class="wa-float" data-link="whatsapp" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg> WhatsApp</a>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

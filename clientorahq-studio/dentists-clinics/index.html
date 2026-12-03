@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smile Care Dental Clinic · Rawalpindi</title>
+<meta name="description" content="Dental clinic website: treatments with starting prices, online appointment request on WhatsApp, doctors and FAQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3C4.5 3 3 5 3 7.5c0 2 1 3.5 1.5 5.5C5 15.5 5.5 21 7.5 21c1.6 0 1.5-4 3-4h3c1.5 0 1.4 4 3 4 2 0 2.5-5.5 3-8 .5-2 1.5-3.5 1.5-5.5C21 5 19.5 3 17 3c-2 0-2.5 1-5 1S9 3 7 3z"/></svg><span data-field="name">Smile Care Dental Clinic</span></a>
+  <a class="navbtn" href="#book">Book a visit</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow">Your <span data-field="kind">dental clinic</span> in <span data-field="city">Rawalpindi</span></p>
+    <h1 data-field="name">Smile Care Dental Clinic</h1>
+    <p class="lead"><span data-field="tagline">Gentle, clear and affordable dental care</span>. You always know the price before treatment starts.</p>
+    <p class="actions"><a class="btn" data-link="whatsapp" href="#">WhatsApp us</a> <a class="btn alt" data-link="call" href="#">Call now</a> <a class="btn ghost" href="#book">Book a visit</a></p>
+    <p class="emerg">For emergencies call <strong>1122</strong>.</p>
+  </div>
+</header>
+
+<main id="main">
+  <section id="treatments" class="wrap sec">
+    <h2>Treatments and starting prices</h2>
+    <p class="sub">What each treatment is, in plain words.</p>
+    <div id="tlist" class="grid"></div>
+    <p class="note" id="tnote"></p>
+  </section>
+
+  <section id="book" class="band">
+    <div class="wrap sec">
+      <h2>Request an appointment</h2>
+      <p class="sub">Fill this in and it opens WhatsApp with your request. The clinic will message back to confirm the time.</p>
+      <form id="bookform" class="card form" novalidate>
+        <label>Treatment<select id="f-treat" name="Treatment" required></select></label>
+        <fieldset><legend>Preferred day</legend><div id="f-days" class="chips"></div></fieldset>
+        <fieldset><legend>Preferred time</legend><div id="f-slots" class="chips"></div></fieldset>
+        <label>Patient name<input id="f-name" name="Name" autocomplete="name" required></label>
+        <label>Phone number<input id="f-phone" name="Phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <fieldset><legend>First visit to this clinic?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="first" value="Yes" checked><span>Yes, first visit</span></label>
+            <label class="chip"><input type="radio" name="first" value="No"><span>No, I have been before</span></label>
+          </div>
+        </fieldset>
+        <p id="f-err" class="err" role="alert" hidden></p>
+        <button class="btn" type="submit">Send request on WhatsApp</button>
+        <p class="small">This is a request, not a confirmed booking. If you are in severe pain or bleeding, do not wait: call 1122.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="doctors" class="wrap sec">
+    <h2>Our doctors</h2>
+    <div id="dlist" class="grid"></div>
+  </section>
+
+  <section id="faq" class="band alt">
+    <div class="wrap sec">
+      <h2>Common questions</h2>
+      <div id="faqlist" class="faq"></div>
+    </div>
+  </section>
+
+  <section id="reviews" class="wrap sec">
+    <h2>What patients say</h2>
+    <div id="rlist" class="grid"></div>
+  </section>
+
+  <section id="contact" class="band">
+    <div class="wrap sec two">
+      <div>
+        <h2>Visit us</h2>
+        <p data-field="address">Address</p>
+        <p>Phone: <a data-link="call" href="#"><span data-field="phone">Phone</span></a><span id="emailline"> · Email: <a data-link="email" href="#"><span data-field="email">Email</span></a></span></p>
+        <h3>Opening hours</h3>
+        <ul id="hours" class="hours"></ul>
+        <p><a class="btn alt dk" id="maplink" href="#" target="_blank" rel="noopener">Open in Google Maps</a></p>
+        <p class="emerg dk">For emergencies call <strong>1122</strong>.</p>
+      </div>
+      <form class="card form" data-whatsapp="New message from the website">
+        <h3>Ask a question</h3>
+        <label>Your name<input name="Name" autocomplete="name" required></label>
+        <label>Message<textarea name="Message" rows="3" required></textarea></label>
+        <button class="btn" type="submit">Send on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Website by ClientoraHQ Studio</p>
+  <p class="small">Demo website: details are samples. This site gives general information, not medical advice.</p>
+</footer>
+<a class="wa-float" data-link="whatsapp" href="#" aria-label="Chat on WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm-3 4.5c.3 0 .5 0 .7.5l.7 1.700c.1.3 0 .5-.2.7l-.5.6c.8 1.500 2 2.600 3.600 3.300l.7-.9c.2-.2.4-.3.7-.2l1.700.8c.3.1.4.3.3.7-.2.9-1 1.500-1.900 1.500C10.500 17.200 7 13.500 7 10.500c0-.9.800-3 2-3z"/></svg><span>WhatsApp</span></a>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

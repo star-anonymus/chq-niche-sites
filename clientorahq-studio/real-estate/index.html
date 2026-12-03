@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property Advisors</title>
+<meta name="description" content="Property dealer website: buy, sell and rent plots, houses and apartments. Demo website by ClientoraHQ Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+  <div class="skyline" aria-hidden="true">
+    <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice"><path d="M0 120V80h30V50h28v30h20V30h34v50h24V60h30v20h26V40h40v40h30V64h28v16h34V90h20v30z" fill="currentColor"/></svg>
+  </div>
+  <div class="wrap">
+    <p class="kicker">Property dealers</p>
+    <h1 data-field="name">Property Advisors</h1>
+    <p class="lead"><span data-field="tagline">Plots, houses and apartments</span> in <span data-field="city">City</span></p>
+    <p class="actions"><a class="btn" data-link="whatsapp" href="#">WhatsApp us</a> <a class="btn alt" data-link="call" href="#">Call now</a></p>
+  </div>
+</header>
+
+<main id="main">
+  <section id="listings" class="wrap">
+    <h2>Properties</h2>
+    <p class="muted">Sample listings: they show how your own properties will look.</p>
+    <div class="filters" role="group" aria-label="Filter properties">
+      <div class="seg" role="group" aria-label="Buy or rent">
+        <button type="button" class="seg-btn on" data-mode="buy" aria-pressed="true">Buy</button>
+        <button type="button" class="seg-btn" data-mode="rent" aria-pressed="false">Rent</button>
+      </div>
+      <label>Type <select id="f-type"><option value="">All types</option></select></label>
+      <label>Society <select id="f-soc"><option value="">All societies</option></select></label>
+    </div>
+    <div id="cards" class="cards" aria-live="polite"></div>
+    <p id="none" class="muted" hidden>No sample listing matches. Ask us on WhatsApp, we may have it.</p>
+  </section>
+
+  <section id="tools" class="band">
+    <div class="wrap">
+      <h2>Size and price helper</h2>
+      <div class="two">
+        <form class="card tool" id="conv" onsubmit="return false">
+          <h3>Area converter</h3>
+          <div class="row">
+            <label>Size <input id="c-val" type="number" inputmode="decimal" min="0" step="any" value="5"></label>
+            <label>Unit <select id="c-unit"><option value="marla">Marla</option><option value="kanal">Kanal</option><option value="sqft">Sq ft</option></select></label>
+          </div>
+          <dl class="out" id="c-out" aria-live="polite"></dl>
+          <p class="small">1 marla = 272.25 sq ft, 1 kanal = 20 marla. Some societies measure slightly differently, so confirm on the file.</p>
+        </form>
+        <form class="card tool" id="inst" onsubmit="return false">
+          <h3>Monthly instalment calculator</h3>
+          <label>Price (Rs) <input id="i-price" type="number" inputmode="numeric" min="0" step="any" value="21500000"></label>
+          <div class="row">
+            <label>Down payment % <input id="i-down" type="number" inputmode="decimal" min="0" max="100" step="any" value="30"></label>
+            <label>Years <input id="i-years" type="number" inputmode="numeric" min="1" max="30" step="1" value="5"></label>
+          </div>
+          <label>Yearly profit rate % (optional) <input id="i-rate" type="number" inputmode="decimal" min="0" max="60" step="any" value="0"></label>
+          <dl class="out" id="i-out" aria-live="polite"></dl>
+          <p class="small"><strong>Estimate only.</strong> This is not an offer. Real instalment plans, rates and charges are set by the owner, developer or bank.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="list" class="wrap">
+    <h2>List your property</h2>
+    <p class="muted">Selling or renting out? Fill this in and send it to us on WhatsApp.</p>
+    <form class="card form" data-whatsapp="I want to list my property.">
+      <label>Owner name <input name="Owner name" required autocomplete="name"></label>
+      <label>Phone <input name="Phone" type="tel" required autocomplete="tel"></label>
+      <div class="row">
+        <label>Property type <select name="Property type" required><option>House</option><option>Plot</option><option>Apartment</option><option>Shop</option></select></label>
+        <label>Society <select name="Society" id="l-soc" required></select></label>
+      </div>
+      <div class="row">
+        <label>Size (e.g. 10 marla) <input name="Size" required></label>
+        <label>Demand (Rs) <input name="Demand" required></label>
+      </div>
+      <button class="btn" type="submit">Send on WhatsApp</button>
+    </form>
+  </section>
+
+  <section id="societies" class="band">
+    <div class="wrap">
+      <h2>Societies we cover</h2>
+      <ul class="socs" id="socs"></ul>
+    </div>
+  </section>
+
+  <section id="how" class="wrap">
+    <h2>How we work</h2>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section id="reviews" class="band">
+    <div class="wrap">
+      <h2>What clients say</h2>
+      <div class="cards" id="revs"></div>
+      <p class="small">Sample review: replace with a real one.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <h2>Visit or contact us</h2>
+    <p data-field="address">Address</p>
+    <p>Phone: <a data-link="call" href="#"><span data-field="phone">Phone</span></a><span id="email-line"> · Email: <a data-link="email" href="#"><span data-field="email">Email</span></a></span></p>
+    <p><a data-link="map" href="#" target="_blank" rel="noopener">Open in Google Maps</a></p>
+    <h3>Office hours</h3>
+    <ul id="hours" class="hours"></ul>
+    <form class="card form" data-whatsapp="New enquiry from the website">
+      <label>Your name <input name="Name" required autocomplete="name"></label>
+      <label>What are you looking for? <textarea name="Message" required></textarea></label>
+      <button class="btn" type="submit">Send on WhatsApp</button>
+    </form>
+  </section>
+</main>
+
+<footer><p>Website by ClientoraHQ Studio</p><p class="small">Demo website: details are samples</p></footer>
+<a class="wa-float" data-link="whatsapp" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>WhatsApp</span></a>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gul Rang Boutique &amp; Tailors · Rawalpindi</title>
+<meta name="description" content="Ready-to-wear and custom stitching boutique. Demo website by ClientoraHQ Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <p class="kicker">Boutique &amp; tailors · <span data-field="city">City</span></p>
+    <h1 data-field="name">Business</h1>
+    <p class="lead" data-field="tagline">Tagline</p>
+    <p class="actions"><a class="btn" data-link="whatsapp" href="#">WhatsApp us</a> <a class="btn alt" data-link="call" href="#">Call now</a></p>
+    <p class="pills"><a href="#collection">Collection</a><a href="#stitching">Custom stitching</a><a href="#rates">Rates</a><a href="#contact">Visit</a></p>
+  </div>
+  <svg class="hero-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="100" cy="100" r="86" opacity=".25"/><circle cx="100" cy="100" r="62" opacity=".4"/>
+      <path d="M60 60 L100 40 L140 60 L128 150 L72 150 Z"/><path d="M82 52 Q100 78 118 52"/>
+      <path d="M40 168 L160 168" stroke-dasharray="3 7"/><path d="M150 40 L172 22 M156 30 a4 4 0 1 0 0 .1 M166 40 a4 4 0 1 0 0 .1"/>
+    </g>
+  </svg>
+</header>
+
+<main>
+  <section id="collection">
+    <h2>Ready-to-wear collection</h2>
+    <p class="sub">Sample designs and prices. Tap Order on WhatsApp and we send the exact item.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+    <div class="grid" id="catalogue"></div>
+  </section>
+
+  <section id="stitching" class="band">
+    <h2>Custom stitching order</h2>
+    <p class="sub">Fill in your details and send them on WhatsApp. No payment online.</p>
+    <form id="stitch" class="card form" novalidate>
+      <div class="row2">
+        <label>Garment
+          <select id="garment" name="Garment"></select></label>
+        <label>Stitching style
+          <select id="style" name="Style"></select></label>
+      </div>
+      <label>Fabric
+        <select id="fabric" name="Fabric"></select></label>
+
+      <fieldset>
+        <legend>Measurements (inches)</legend>
+        <div class="measure" id="measure"></div>
+        <details class="tip"><summary>How to measure</summary><ul id="tips"></ul></details>
+      </fieldset>
+
+      <div class="row2">
+        <label>Delivery speed
+          <select id="speed" name="Speed"><option value="normal">Normal</option><option value="urgent">Urgent</option></select></label>
+        <label>Needed by (date)
+          <input type="date" id="needby" name="Needed by"></label>
+      </div>
+      <div class="row2">
+        <label>Your name <input name="Name" id="cname" autocomplete="name" required></label>
+        <label>Notes (optional) <input name="Notes" placeholder="Sleeve style, lining, etc."></label>
+      </div>
+
+      <div class="estimate" id="estimate" aria-live="polite"></div>
+      <p class="warn" id="eid" hidden></p>
+      <button class="btn" type="submit">Send order on WhatsApp</button>
+    </form>
+  </section>
+
+  <section id="rates">
+    <h2>Stitching rates</h2>
+    <p class="sub" id="ratesnote"></p>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Garment</th><th scope="col">Style</th><th scope="col">Rate</th><th scope="col">Normal</th><th scope="col">Urgent</th></tr></thead>
+      <tbody id="ratebody"></tbody>
+    </table></div>
+  </section>
+
+  <section id="reviews" class="band">
+    <h2>What customers say</h2>
+    <div class="grid3" id="revlist"></div>
+    <p class="small">Sample reviews: replace with real ones.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Visit us</h2>
+    <div class="cols">
+      <div>
+        <p data-field="address">Address</p>
+        <p>Phone: <a data-link="call" href="#"><span data-field="phone">Phone</span></a><span id="emailline"> · Email: <a data-link="email" href="#"><span data-field="email">Email</span></a></span></p>
+        <p><a class="btn alt dark" id="maplink" href="#" target="_blank" rel="noopener">Open in Google Maps</a></p>
+        <h3>Hours</h3>
+        <ul id="hours"></ul>
+        <p class="small" id="eidnote"></p>
+      </div>
+      <form data-whatsapp="New enquiry from the website" class="card form">
+        <label>Your name <input name="Name" required autocomplete="name"></label>
+        <label>Message <textarea name="Message" rows="3" required></textarea></label>
+        <button class="btn" type="submit">Send on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><p>Website by ClientoraHQ Studio</p><p class="small">Demo website: details are samples</p></footer>
+<a class="wa-float" data-link="whatsapp" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.4.600-.3.300c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.400.3.100.5.100.6-.1l.9-1.100c.2-.2.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.700-.1 1.400z"/></svg><span>WhatsApp</span></a>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

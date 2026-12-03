@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rose Petal Beauty Salon</title>
+<meta name="description" content="Ladies hair, skin, makeup and bridal packages. Demo website by ClientoraHQ Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#menu">Skip to services</a>
+<header class="hero">
+  <div class="petal p1" aria-hidden="true"></div><div class="petal p2" aria-hidden="true"></div>
+  <p class="eyebrow">Ladies salon and bridal studio</p>
+  <h1 data-field="name">Rose Petal Beauty Salon</h1>
+  <p class="lead" data-field="tagline">Ladies hair, skin and bridal makeup</p>
+  <p class="where"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg> <span data-field="city">Rawalpindi</span></p>
+  <p class="actions"><a class="btn" data-link="whatsapp" href="#">WhatsApp us</a> <a class="btn alt" data-link="call" href="#">Call now</a></p>
+  <p class="hero-note">Female-only salon. Private rooms. Prices shown before we start.</p>
+</header>
+
+<main>
+  <section id="menu" class="sec">
+    <h2>Service menu</h2>
+    <p class="sub">Prices in PKR. Final price depends on hair length and the product used; we tell you before we begin.</p>
+    <div id="menu-tabs" class="tabs" role="tablist" aria-label="Service categories"></div>
+    <ul id="menu-panel" class="menu" role="tabpanel"></ul>
+  </section>
+
+  <section id="packages-sec" class="sec tint">
+    <h2>Bridal and party packages</h2>
+    <p class="sub">Everything for the day in one booking. Tap a package and we reply on WhatsApp with dates.</p>
+    <div id="packages" class="pkgs"></div>
+  </section>
+
+  <section id="why" class="sec">
+    <h2>Why women choose us</h2>
+    <p class="sub">Our promises to every guest.</p>
+    <div id="why-list" class="why"></div>
+  </section>
+
+  <section id="reviews-sec" class="sec tint">
+    <h2>What guests say</h2>
+    <div id="reviews" class="reviews"></div>
+  </section>
+
+  <section id="book" class="sec">
+    <h2>Request an appointment</h2>
+    <p class="sub">Fill this in and WhatsApp opens with your details. We confirm the time with you there.</p>
+    <form id="appt" class="form">
+      <label>Service
+        <select name="service" required><option value="" disabled selected>Choose a service or package</option></select>
+      </label>
+      <div class="row">
+        <label>Preferred date <input type="date" name="date" required></label>
+        <label>Time slot
+          <select name="slot" required><option value="" disabled selected>Choose a slot</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Your name <input name="cname" autocomplete="name" required maxlength="60"></label>
+        <label>Your phone <input name="cphone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20"></label>
+      </div>
+      <label>Notes (optional) <textarea name="notes" rows="2" maxlength="300"></textarea></label>
+      <button class="btn" type="submit">Send request on WhatsApp</button>
+    </form>
+  </section>
+
+  <section id="contact" class="sec tint">
+    <h2>Visit us</h2>
+    <div class="contact">
+      <div>
+        <p data-field="address">Address</p>
+        <p>Phone: <a data-link="call" href="#"><span data-field="phone">Phone</span></a></p>
+        <p data-hide-if-named>Email: <a data-link="email" href="#"><span data-field="email">Email</span></a></p>
+        <p><a class="btn alt dark" data-link="map" href="#" target="_blank" rel="noopener">Open in Google Maps</a></p>
+      </div>
+      <ul id="hours" class="hours"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Website by ClientoraHQ Studio</p>
+  <p class="small">Demo website: details are samples.</p>
+</footer>
+<a class="wa-float" data-link="whatsapp" href="#" aria-label="Chat on WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm5.200 14.200c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.9 2.100c.1.200.1.400 0 .500l-.4.600-.4.400c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.8-1c.2-.2.400-.2.600-.1l2 1c.3.100.5.200.5.300.1.100.1.600-.1 1.200z"/></svg><span>WhatsApp</span></a>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

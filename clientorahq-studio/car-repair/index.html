@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rawal Auto Care · Rawalpindi</title>
+<meta name="description" content="Car workshop: oil change, tuning, brakes, AC, denting and painting, computer scanning. Book on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top" data-field="name">Rawal Auto Care</a>
+  <div class="nav-links"><a href="#services">Services</a><a href="#book">Book</a><a href="#oil">Oil reminder</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-in">
+    <p class="eyebrow">Car workshop in <span data-field="city">Rawalpindi</span></p>
+    <h1 data-field="name">Rawal Auto Care</h1>
+    <p class="lead" data-field="tagline">Honest car repair</p>
+    <p class="actions"><a class="btn" data-link="whatsapp" href="#">WhatsApp us</a> <a class="btn alt" data-link="call" href="#">Call now</a></p>
+    <ul class="chips"><li>Suzuki</li><li>Toyota</li><li>Honda</li><li>KIA</li></ul>
+  </div>
+  <svg class="hero-car" viewBox="0 0 240 100" role="img" aria-label="Illustration of a car"><path d="M10 72h220v-12c0-8-6-12-14-14l-30-6-24-20H88L62 40l-40 6c-8 2-12 8-12 16z" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><path d="M70 42l20-16h50l22 16z" fill="#fff" fill-opacity=".18"/><circle cx="62" cy="74" r="15" fill="#12161c" stroke="#fff" stroke-width="4"/><circle cx="182" cy="74" r="15" fill="#12161c" stroke="#fff" stroke-width="4"/></svg>
+</header>
+
+<main id="main">
+  <section id="services">
+    <h2>Services and starting prices</h2>
+    <p class="sub">Prices in PKR, "from" means the lowest price. We confirm the exact amount after looking at your car.</p>
+    <div class="grid" id="service-list"></div>
+  </section>
+
+  <section id="book" class="tint">
+    <h2>Book a service</h2>
+    <p class="sub">Fill this in and it opens WhatsApp with your details ready to send.</p>
+    <form id="book-form" class="card form">
+      <div class="row">
+        <label>Your name <input name="Name" autocomplete="name" required></label>
+        <label>Car make <select name="Car make" required><option value="">Choose make</option></select></label>
+      </div>
+      <div class="row">
+        <label>Model <input name="Model" placeholder="e.g. Cultus, Corolla, City" required></label>
+        <label>Year <input name="Year" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="e.g. 2016" required></label>
+      </div>
+      <fieldset><legend>Service needed</legend><div class="checks" id="service-checks"></div></fieldset>
+      <fieldset><legend>Pickup and drop</legend>
+        <div class="checks"><label class="chk"><input type="radio" name="Pickup and drop" value="Yes" required> Yes, please collect the car</label><label class="chk"><input type="radio" name="Pickup and drop" value="No"> No, I will bring it</label></div>
+      </fieldset>
+      <label>Preferred day <input type="date" name="Preferred day" required></label>
+      <p class="err" id="book-err" role="alert" hidden>Please tick at least one service.</p>
+      <button class="btn" type="submit">Book on WhatsApp</button>
+    </form>
+  </section>
+
+  <section id="oil">
+    <h2>When is your next oil change?</h2>
+    <p class="sub">Enter the odometer reading at your last oil change and the reading now.</p>
+    <form id="oil-form" class="card form">
+      <div class="row">
+        <label>Km at last oil change <input id="oil-last" inputmode="numeric" placeholder="e.g. 62000" required></label>
+        <label>Km now <input id="oil-now" inputmode="numeric" placeholder="e.g. 65200" required></label>
+      </div>
+      <button class="btn dark" type="submit">Check</button>
+      <div class="result" id="oil-result" aria-live="polite" hidden>
+        <div class="bar"><span id="oil-bar"></span></div>
+        <p id="oil-text"></p>
+        <a class="btn" id="oil-book" href="#" hidden>Book oil change</a>
+      </div>
+    </form>
+  </section>
+
+  <section id="why" class="dark">
+    <h2>Why choose us</h2>
+    <div class="grid" id="promise-list"></div>
+  </section>
+
+  <section id="reviews">
+    <h2>What customers say</h2>
+    <div class="grid" id="review-list"></div>
+    <p class="fine">Sample reviews: replace with real ones.</p>
+  </section>
+
+  <section id="contact" class="tint">
+    <h2>Visit the workshop</h2>
+    <div class="contact">
+      <div class="card">
+        <p><strong>Address</strong><br><span data-field="address">Address</span></p>
+        <p><strong>Phone</strong><br><a data-link="call" href="#"><span data-field="phone">Phone</span></a></p>
+        <p id="email-row"><strong>Email</strong><br><a data-link="email" href="#"><span data-field="email">Email</span></a></p>
+        <p><a class="btn alt-dark" id="map-link" href="#" target="_blank" rel="noopener">Open in Google Maps</a></p>
+      </div>
+      <div class="card">
+        <h3>Opening hours</h3>
+        <ul id="hours" class="hours"></ul>
+      </div>
+    </div>
+    <form class="card form" data-whatsapp="New enquiry from the website">
+      <h3>Ask a question</h3>
+      <label>Your name <input name="Name" autocomplete="name" required></label>
+      <label>Message <textarea name="Message" rows="3" required></textarea></label>
+      <button class="btn" type="submit">Send on WhatsApp</button>
+    </form>
+  </section>
+</main>
+
+<footer><p>Website by ClientoraHQ Studio</p><p class="fine">Demo website: details are samples</p></footer>
+<a class="wa-float" data-link="whatsapp" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/></svg><span>WhatsApp</span></a>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+// Every business detail lives here. Change this file and the whole site changes.
+// The link can replace name, city and phone: ?name=Al+Noor&city=Islamabad&phone=03001234567
+window.SITE = {
+  name: 'Dastarkhwan Family Restaurant',
+  tagline: 'Charcoal BBQ, karahi, handi and biryani for the whole family',
+  city: 'Rawalpindi',
+  address: 'Shop 12, Main Bazar Road, Satellite Town, Rawalpindi',
+  phone: '03001234567',
+  whatsapp: '923001234567',
+  email: 'hello@example.com',
+  hours: [
+    ['Monday to Thursday', '12:00 pm to 11:30 pm'],
+    ['Friday to Sunday', '12:00 pm to 12:30 am'],
+  ],
+  colors: { primary: '#b3261e', dark: '#2a0f0b', light: '#fff7ec', accent: '#e8a317' },
+  services: ['Dine-in', 'Takeaway', 'Home delivery'],
+  delivery: {
+    fee: 150,          // Rs, flat delivery fee
+    freeAbove: 3000,   // free delivery when the food total is at least this
+    minOrder: 800,     // minimum food total for delivery
+    areas: ['Satellite Town', 'Commercial Market', 'Saddar', 'Chaklala Scheme 3', 'Westridge', 'Bahria Town Phase 4', 'Raja Bazar', 'Peshawar Road'],
+  },
+  // Menu: each dish has either {half, full} prices or a single {price}. Prices in PKR.
+  menu: [
+    { id: 'bbq', name: 'BBQ', items: [
+      { n: 'Chicken Tikka (leg piece)', d: 'Marinated overnight, grilled over charcoal', price: 380 },
+      { n: 'Chicken Malai Boti', d: 'Creamy, mild and tender', half: 750, full: 1400 },
+      { n: 'Mutton Seekh Kabab (4 pcs)', d: 'Hand minced, green chilli and coriander', price: 950 },
+      { n: 'Beef Bihari Boti', d: 'Smoky, spicy, raw papaya tenderised', half: 850, full: 1600 },
+      { n: 'Mutton Chops (4 pcs)', d: 'Chargrilled with rock salt and spices', price: 1900 },
+      { n: 'Mixed BBQ Platter', d: 'Tikka, boti, seekh and chops for 2 to 3 people', price: 2800 },
+    ]},
+    { id: 'karahi', name: 'Karahi & handi', items: [
+      { n: 'Chicken Karahi', d: 'Tomato, ginger and green chilli, cooked in the wok', half: 1100, full: 2100 },
+      { n: 'Chicken White Karahi', d: 'Cream, black pepper and green chilli', half: 1250, full: 2350 },
+      { n: 'Mutton Karahi', d: 'Slow cooked on the bone', half: 2300, full: 4400 },
+      { n: 'Chicken Handi', d: 'Creamy handi gravy with whole spices', half: 1150, full: 2200 },
+      { n: 'Mutton Handi', d: 'Rich, thick gravy, dum cooked', half: 2400, full: 4600 },
+      { n: 'Daal Mash Fry', d: 'Butter, garlic and fresh ginger', half: 450, full: 800 },
+    ]},
+    { id: 'rice', name: 'Rice', items: [
+      { n: 'Chicken Biryani', d: 'Layered basmati, served with raita', half: 380, full: 650 },
+      { n: 'Beef Biryani', d: 'Spicy Karachi style', half: 450, full: 780 },
+      { n: 'Chicken Pulao', d: 'Mild yakhni pulao with kachumber', half: 360, full: 620 },
+      { n: 'Plain Rice', d: 'Steamed basmati', price: 250 },
+      { n: 'Zeera Rice', d: 'Cumin tempered basmati', price: 300 },
+    ]},
+    { id: 'breads', name: 'Breads', items: [
+      { n: 'Tandoori Naan', d: 'Fresh from the clay oven', price: 50 },
+      { n: 'Roghni Naan', d: 'Sesame and butter', price: 90 },
+      { n: 'Garlic Naan', d: 'Garlic and coriander', price: 120 },
+      { n: 'Tandoori Roti', d: 'Whole wheat', price: 35 },
+      { n: 'Paratha', d: 'Flaky, pan fried', price: 100 },
+    ]},
+    { id: 'drinks', name: 'Drinks & desserts', items: [
+      { n: 'Mint Margarita', d: 'Fresh mint, lemon and soda', price: 250 },
+      { n: 'Sweet Lassi', d: 'Thick and chilled', price: 220 },
+      { n: 'Soft Drink (345 ml)', d: 'Cola, lemon-lime or orange', price: 120 },
+      { n: 'Kheer', d: 'Slow cooked rice pudding with pistachio', price: 250 },
+      { n: 'Gulab Jamun (2 pcs)', d: 'Warm, with syrup', price: 220 },
+      { n: 'Doodh Patti Chai', d: 'Strong milk tea', price: 150 },
+    ]},
+  ],
+  deals: [
+    { name: 'Family Deal for 4', price: 4500, items: ['Chicken karahi (full)', 'Chicken biryani (2 full)', '8 tandoori naan', 'Raita and salad', '1.5 litre drink'] },
+    { name: 'BBQ Night for 2', price: 3200, items: ['Chicken tikka (2 pcs)', 'Malai boti (half)', 'Seekh kabab (4 pcs)', '4 naan', '2 soft drinks'] },
+    { name: 'Office Lunch Box', price: 650, items: ['Chicken biryani (half)', 'Raita', 'Soft drink'], note: 'Orders of 10 or more: ask on WhatsApp for a group price.' },
+  ],
+  occasions: ['Family dinner', 'Birthday', 'Office party', 'Engagement or small event', 'Other'],
+  times: ['12:30 pm', '1:00 pm', '1:30 pm', '2:00 pm', '7:00 pm', '7:30 pm', '8:00 pm', '8:30 pm', '9:00 pm', '9:30 pm', '10:00 pm', '10:30 pm'],
+  maxGuests: 40,
+  reviews: [
+    { who: 'Sample customer', text: 'The karahi arrived hot and the naan was fresh. Good for a family dinner.' },
+    { who: 'Sample customer', text: 'Ordered the family deal on WhatsApp and it came on time.' },
+    { who: 'Sample customer', text: 'We booked a birthday table for 12 and the staff were ready for us.' },
+  ],
+  social: { facebook: '#', instagram: '#' },
+};
