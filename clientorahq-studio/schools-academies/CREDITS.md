@@ -1,3 +1,22 @@
 # Credits
 
-No photos: all visuals are CSS and inline SVG made for this demo.
+Photos are hotlinked from Unsplash (free to use under the Unsplash License). Nothing is downloaded or stored here.
+Every link lives in `config.js` under `photos`, so an academy can swap in its own photos.
+
+| Key in config.js | Used for | Photographer | Photo page |
+|---|---|---|---|
+| hero | Hero (students around a long table, from above) | Jaykumar Bherwani | https://unsplash.com/photos/students-studying-together-at-a-long-table-Dg8WzlOE1as |
+| teacher | Teachers section (teacher at a whiteboard) | blue sky (@bluext) | https://unsplash.com/photos/a-young-woman-writes-on-a-whiteboard-5SHYEe7ndlQ |
+| classroom | Matric Science card | Vitaly Gariev | https://unsplash.com/photos/professor-lectures-to-students-in-a-classroom-setting-RDf6Cvns88Q |
+| handsUp | Spoken English card | Vitaly Gariev | https://unsplash.com/photos/teacher-pointing-at-students-with-raised-hands-HIheRKI9mTs |
+| notes | FSc Pre-Medical card | American Jael | https://unsplash.com/photos/a-person-writing-on-a-notebook-with-colored-pens-OEvLi8LM7cc |
+| highlighter | MDCAT card | Benoit Deschasaux | https://unsplash.com/photos/a-person-writing-on-a-notebook-with-a-pen-O04ybN0h1C8 |
+| library | O Level card | Jason Leung | https://unsplash.com/photos/a-library-aisle-with-bookshelves-and-sunlight-through-window-xmeRBPunJR8 |
+| laptop | Computer cards | Vitaly Gariev | https://unsplash.com/photos/hands-typing-on-a-laptop-keyboard-at-a-desk-lMScFOdgRNg |
+| studyDesk | A Level card | Yen Vu | https://unsplash.com/photos/desk-with-open-book-laptop-and-study-materials-HNjWq8WPyoY |
+| paperDesk | FSc Pre-Engineering card, admission background | Yen Vu | https://unsplash.com/photos/a-desk-with-papers-pens-and-a-highlighter-3Hcz2zvPqBI |
+| writing | ECAT and NUST card | Benja Godin | https://unsplash.com/photos/a-person-writing-on-a-piece-of-paper-with-a-pen-SgZ6nWHi8FY |
+| booksTray | Spare (desk with books and papers) | Jonathan Cosens Photography | https://unsplash.com/photos/desk-with-books-papers-and-calculator-in-tray-rBpTZ6msfgs |
+
+Fonts: Unbounded and Figtree from Google Fonts (SIL Open Font License).
+Icons: inline SVG drawn for this demo.

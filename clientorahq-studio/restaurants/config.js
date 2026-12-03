@@ -8,11 +8,23 @@ window.SITE = {
   phone: '03001234567',
   whatsapp: '923001234567',
   email: 'hello@example.com',
+  // days: 0 = Sunday ... 6 = Saturday. Used for the "Open today till ..." line in the hero.
   hours: [
-    ['Monday to Thursday', '12:00 pm to 11:30 pm'],
-    ['Friday to Sunday', '12:00 pm to 12:30 am'],
+    { label: 'Monday to Thursday', days: [1, 2, 3, 4], open: '12:00 pm', close: '11:30 pm' },
+    { label: 'Friday to Sunday', days: [5, 6, 0], open: '12:00 pm', close: '12:30 am' },
   ],
-  colors: { primary: '#b3261e', dark: '#2a0f0b', light: '#fff7ec', accent: '#e8a317' },
+  // Short facts shown under the hero buttons (after the opening-hours line).
+  trust: ['Home delivery', 'Family seating', 'Tables for events'],
+  // Brand colours: charcoal base, saffron accent, chilli red, menu paper.
+  colors: { charcoal: '#1c1613', saffron: '#e9a23b', chilli: '#a8301a', paper: '#f3e6cf' },
+  // Photos: Unsplash links (see CREDITS.md). Swap any for the restaurant's own photo URL.
+  // Give the base URL without ?w=; the site adds the sizes itself.
+  images: {
+    hero: { src: 'https://images.unsplash.com/photo-1657979807289-dccfcd959aa5', alt: 'Seekh kababs grilling over glowing charcoal' },
+    deals: { src: 'https://images.unsplash.com/photo-1652021979353-2288f1835b65', alt: 'A table spread with rice, curries and naan' },
+    booking: { src: 'https://images.unsplash.com/photo-1728910156510-77488f19b152', alt: 'Copper bowls of curry and naan on a dinner table' },
+    interior: { src: 'https://images.unsplash.com/photo-1689079564957-83e3641c7fd8', alt: 'Inside the restaurant: a long table set for guests' },
+  },
   services: ['Dine-in', 'Takeaway', 'Home delivery'],
   delivery: {
     fee: 150,          // Rs, flat delivery fee
@@ -22,7 +34,7 @@ window.SITE = {
   },
   // Menu: each dish has either {half, full} prices or a single {price}. Prices in PKR.
   menu: [
-    { id: 'bbq', name: 'BBQ', items: [
+    { id: 'bbq', name: 'BBQ', photo: 'https://images.unsplash.com/photo-1605908580297-f3e1c02e64ff', alt: 'Chicken tikka grilling over charcoal', items: [
       { n: 'Chicken Tikka (leg piece)', d: 'Marinated overnight, grilled over charcoal', price: 380 },
       { n: 'Chicken Malai Boti', d: 'Creamy, mild and tender', half: 750, full: 1400 },
       { n: 'Mutton Seekh Kabab (4 pcs)', d: 'Hand minced, green chilli and coriander', price: 950 },
@@ -30,7 +42,7 @@ window.SITE = {
       { n: 'Mutton Chops (4 pcs)', d: 'Chargrilled with rock salt and spices', price: 1900 },
       { n: 'Mixed BBQ Platter', d: 'Tikka, boti, seekh and chops for 2 to 3 people', price: 2800 },
     ]},
-    { id: 'karahi', name: 'Karahi & handi', items: [
+    { id: 'karahi', name: 'Karahi & handi', photo: 'https://images.unsplash.com/photo-1603496987351-f84a3ba5ec85', alt: 'Chicken karahi with fresh coriander in the wok', items: [
       { n: 'Chicken Karahi', d: 'Tomato, ginger and green chilli, cooked in the wok', half: 1100, full: 2100 },
       { n: 'Chicken White Karahi', d: 'Cream, black pepper and green chilli', half: 1250, full: 2350 },
       { n: 'Mutton Karahi', d: 'Slow cooked on the bone', half: 2300, full: 4400 },
@@ -38,21 +50,21 @@ window.SITE = {
       { n: 'Mutton Handi', d: 'Rich, thick gravy, dum cooked', half: 2400, full: 4600 },
       { n: 'Daal Mash Fry', d: 'Butter, garlic and fresh ginger', half: 450, full: 800 },
     ]},
-    { id: 'rice', name: 'Rice', items: [
+    { id: 'rice', name: 'Rice', photo: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0', alt: 'Chicken biryani with raita', items: [
       { n: 'Chicken Biryani', d: 'Layered basmati, served with raita', half: 380, full: 650 },
       { n: 'Beef Biryani', d: 'Spicy Karachi style', half: 450, full: 780 },
       { n: 'Chicken Pulao', d: 'Mild yakhni pulao with kachumber', half: 360, full: 620 },
       { n: 'Plain Rice', d: 'Steamed basmati', price: 250 },
       { n: 'Zeera Rice', d: 'Cumin tempered basmati', price: 300 },
     ]},
-    { id: 'breads', name: 'Breads', items: [
+    { id: 'breads', name: 'Breads', photo: 'https://images.unsplash.com/photo-1697155406014-04dc649b0953', alt: 'Fresh tandoori naan in a serving tray', items: [
       { n: 'Tandoori Naan', d: 'Fresh from the clay oven', price: 50 },
       { n: 'Roghni Naan', d: 'Sesame and butter', price: 90 },
       { n: 'Garlic Naan', d: 'Garlic and coriander', price: 120 },
       { n: 'Tandoori Roti', d: 'Whole wheat', price: 35 },
       { n: 'Paratha', d: 'Flaky, pan fried', price: 100 },
     ]},
-    { id: 'drinks', name: 'Drinks & desserts', items: [
+    { id: 'drinks', name: 'Drinks & desserts', photo: 'https://images.unsplash.com/photo-1792143663827-c77f1c1f2d71', alt: 'A glass of doodh patti chai', items: [
       { n: 'Mint Margarita', d: 'Fresh mint, lemon and soda', price: 250 },
       { n: 'Sweet Lassi', d: 'Thick and chilled', price: 220 },
       { n: 'Soft Drink (345 ml)', d: 'Cola, lemon-lime or orange', price: 120 },

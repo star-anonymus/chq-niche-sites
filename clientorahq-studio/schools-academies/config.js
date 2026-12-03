@@ -3,6 +3,7 @@
 window.SITE = {
   name: 'Bright Future Academy',
   tagline: 'Tuition and coaching for Matric, FSc, O/A Levels and entry tests',
+  promise: 'Small batches, patient teachers and a test every Saturday, so no weak topic stays hidden until the board exam.',
   city: 'Rawalpindi',
   address: 'First Floor, Main Road, Saddar, Rawalpindi',
   phone: '03001234567',
@@ -13,24 +14,45 @@ window.SITE = {
     ['Admission desk', '10:00 am to 6:00 pm'],
     ['Sunday', 'Closed'],
   ],
-  colors: { primary: '#f2a31b', dark: '#10294d', light: '#f6f3ec' },
+  // Opening hours by weekday for the "Open today" badge. Index 0 = Sunday. [open hour, close hour] in 24 h, or null.
+  openWeek: [null, [8, 20], [8, 20], [8, 20], [8, 20], [8, 20], [8, 20]],
+  // Small trust strip under the hero buttons (the "Open today" item is added automatically).
+  trust: ['Separate girls batches', 'Weekly Saturday tests', 'Progress updates on WhatsApp'],
+  colors: { primary: '#f5a524', dark: '#0d1d3d', light: '#f8f5ef' },
   social: { facebook: '#', instagram: '#' },
+
+  // Photos: Unsplash links (credits in CREDITS.md). Swap any of these for the academy's own photos.
+  // The site adds the size (?w=...) itself, so give the plain image link.
+  photos: {
+    hero: 'https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3',
+    teacher: 'https://images.unsplash.com/photo-1766021736627-d01acebae474',
+    classroom: 'https://images.unsplash.com/photo-1758270704262-ecc82b23dc37',
+    handsUp: 'https://images.unsplash.com/photo-1758270704226-db897b180243',
+    notes: 'https://images.unsplash.com/photo-1712762056200-50d8f803ba10',
+    highlighter: 'https://images.unsplash.com/photo-1654022963276-ef761eac346e',
+    library: 'https://images.unsplash.com/photo-1764728671460-34931d8261f5',
+    laptop: 'https://images.unsplash.com/photo-1758612214882-03f8a1d7211f',
+    studyDesk: 'https://images.unsplash.com/photo-1769794371055-54436b54577e',
+    paperDesk: 'https://images.unsplash.com/photo-1769794370964-78412732f1cd',
+    writing: 'https://images.unsplash.com/photo-1710447503692-8364152e431c',
+    booksTray: 'https://images.unsplash.com/photo-1758708536050-e911f468ea83',
+  },
 
   // Levels shown as filter buttons on the programs section.
   levels: ['Matric', 'FSc', 'O/A Levels', 'Entry Test', 'Skills'],
 
-  // Programs: monthly fee in PKR. batches: which timings exist.
+  // Programs: monthly fee in PKR. batches: which timings exist. photo: a key from photos above.
   programs: [
-    { name: 'Matric Science (9th and 10th)', level: 'Matric', subjects: ['Physics', 'Chemistry', 'Biology', 'Mathematics', 'English'], batches: ['Morning', 'Evening'], fee: 4500 },
-    { name: 'Matric Computer Science', level: 'Matric', subjects: ['Computer Science', 'Mathematics', 'English'], batches: ['Evening'], fee: 4000 },
-    { name: 'FSc Pre-Medical (1st and 2nd year)', level: 'FSc', subjects: ['Physics', 'Chemistry', 'Biology', 'English'], batches: ['Morning', 'Evening'], fee: 6500 },
-    { name: 'FSc Pre-Engineering (1st and 2nd year)', level: 'FSc', subjects: ['Physics', 'Chemistry', 'Mathematics', 'English'], batches: ['Morning', 'Evening'], fee: 6500 },
-    { name: 'O Level (per subject group)', level: 'O/A Levels', subjects: ['Physics', 'Chemistry', 'Mathematics', 'English', 'Computer Science'], batches: ['Evening'], fee: 7500 },
-    { name: 'A Level (per subject group)', level: 'O/A Levels', subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology'], batches: ['Evening'], fee: 9000 },
-    { name: 'MDCAT Preparation', level: 'Entry Test', subjects: ['Biology', 'Chemistry', 'Physics', 'English'], batches: ['Morning', 'Evening'], fee: 8000 },
-    { name: 'ECAT and NUST Test Preparation', level: 'Entry Test', subjects: ['Mathematics', 'Physics', 'Chemistry', 'English'], batches: ['Morning', 'Evening'], fee: 8000 },
-    { name: 'Spoken English', level: 'Skills', subjects: ['Spoken English'], batches: ['Morning', 'Evening'], fee: 3500 },
-    { name: 'Basic Computer Course', level: 'Skills', subjects: ['MS Office', 'Typing', 'Internet basics'], batches: ['Morning', 'Evening'], fee: 3000 },
+    { name: 'Matric Science (9th and 10th)', level: 'Matric', photo: 'classroom', subjects: ['Physics', 'Chemistry', 'Biology', 'Mathematics', 'English'], batches: ['Morning', 'Evening'], fee: 4500 },
+    { name: 'Matric Computer Science', level: 'Matric', photo: 'laptop', subjects: ['Computer Science', 'Mathematics', 'English'], batches: ['Evening'], fee: 4000 },
+    { name: 'FSc Pre-Medical (1st and 2nd year)', level: 'FSc', photo: 'notes', subjects: ['Physics', 'Chemistry', 'Biology', 'English'], batches: ['Morning', 'Evening'], fee: 6500 },
+    { name: 'FSc Pre-Engineering (1st and 2nd year)', level: 'FSc', photo: 'paperDesk', subjects: ['Physics', 'Chemistry', 'Mathematics', 'English'], batches: ['Morning', 'Evening'], fee: 6500 },
+    { name: 'O Level (per subject group)', level: 'O/A Levels', photo: 'library', subjects: ['Physics', 'Chemistry', 'Mathematics', 'English', 'Computer Science'], batches: ['Evening'], fee: 7500 },
+    { name: 'A Level (per subject group)', level: 'O/A Levels', photo: 'studyDesk', subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology'], batches: ['Evening'], fee: 9000 },
+    { name: 'MDCAT Preparation', level: 'Entry Test', photo: 'highlighter', subjects: ['Biology', 'Chemistry', 'Physics', 'English'], batches: ['Morning', 'Evening'], fee: 8000 },
+    { name: 'ECAT and NUST Test Preparation', level: 'Entry Test', photo: 'writing', subjects: ['Mathematics', 'Physics', 'Chemistry', 'English'], batches: ['Morning', 'Evening'], fee: 8000 },
+    { name: 'Spoken English', level: 'Skills', photo: 'handsUp', subjects: ['Spoken English'], batches: ['Morning', 'Evening'], fee: 3500 },
+    { name: 'Basic Computer Course', level: 'Skills', photo: 'laptop', subjects: ['MS Office', 'Typing', 'Internet basics'], batches: ['Morning', 'Evening'], fee: 3000 },
   ],
 
   // Subject checkboxes on the admission form.
@@ -56,13 +78,14 @@ window.SITE = {
     { name: 'Sir Usman Farooq', role: 'Computer', note: 'Computer Science and MS Office courses' },
   ],
 
+  // icon: one of ac, girls, group, test, notes, chat
   facilities: [
-    { title: 'AC classrooms', text: 'Cool, well-lit rooms with a whiteboard and proper seating.' },
-    { title: 'Separate girls batches', text: 'Girls study in their own batches with a safe, quiet environment.' },
-    { title: 'Small batches', text: 'We keep class size limited so every student can ask questions.' },
-    { title: 'Weekly tests', text: 'A short test every Saturday so weak topics are found early.' },
-    { title: 'Notes and past papers', text: 'Printed notes and past papers are given with every program.' },
-    { title: 'Parents updates', text: 'Attendance and test marks are shared with parents on WhatsApp.' },
+    { icon: 'ac', title: 'AC classrooms', text: 'Cool, well-lit rooms with a whiteboard and proper seating.' },
+    { icon: 'girls', title: 'Separate girls batches', text: 'Girls study in their own batches with a safe, quiet environment.' },
+    { icon: 'group', title: 'Small batches', text: 'We keep class size limited so every student can ask questions.' },
+    { icon: 'test', title: 'Weekly tests', text: 'A short test every Saturday so weak topics are found early.' },
+    { icon: 'notes', title: 'Notes and past papers', text: 'Printed notes and past papers are given with every program.' },
+    { icon: 'chat', title: 'Parents updates', text: 'Attendance and test marks are shared with parents on WhatsApp.' },
   ],
 
   results: [
@@ -72,8 +95,9 @@ window.SITE = {
   ],
 
   reviews: [
-    { text: 'My son\'s weekly tests and the WhatsApp updates keep us informed. Teachers are patient.', who: 'Parent of a Matric student' },
-    { text: 'The girls batch is well managed and the timings suit our school hours.', who: 'Parent of an FSc student' },
-    { text: 'Entry test classes are organised and the mock tests felt like the real paper.', who: 'Parent of an MDCAT student' },
+    { text: 'My son\'s weekly tests and the WhatsApp updates keep us informed. Teachers are patient.', who: 'Parent of a Matric student', stars: 5 },
+    { text: 'The girls batch is well managed and the timings suit our school hours.', who: 'Parent of an FSc student', stars: 5 },
+    { text: 'Entry test classes are organised and the mock tests felt like the real paper.', who: 'Parent of an MDCAT student', stars: 4 },
+    { text: 'Spoken English classes gave my daughter the confidence to speak in class presentations.', who: 'Parent of a Spoken English student', stars: 5 },
   ],
 };

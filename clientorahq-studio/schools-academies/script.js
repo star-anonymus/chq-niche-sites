@@ -1,21 +1,22 @@
 // Applies config.js and the link (?name=&city=&phone=) to the page, then builds the academy sections.
 (function () {
+  document.documentElement.classList.add('js');
   const site = Object.assign({}, window.SITE);
   const q = new URLSearchParams(location.search);
   for (const key of ['name', 'city', 'phone']) {
     const v = (q.get(key) || '').trim().slice(0, 80);
     if (v) site[key] = v;
   }
-  if (q.get('phone')) {
+  if ((q.get('phone') || '').trim()) {
     // A Pakistani number like 03001234567 becomes 923001234567 for WhatsApp.
-    const digits = site.phone.replace(/\D/g, '');
-    site.whatsapp = digits.startsWith('0') ? '92' + digits.slice(1) : digits.startsWith('92') ? digits : digits;
+    const d = site.phone.replace(/\D/g, '');
+    site.whatsapp = d.startsWith('0') ? '92' + d.slice(1) : (d.length === 10 && d.startsWith('3')) ? '92' + d : d;
   }
 
-  document.title = `${site.name} · ${site.city}`;
-  document.querySelectorAll('[data-field]').forEach((el) => {
-    const v = site[el.dataset.field];
-    if (v != null) el.textContent = v; // textContent: link values can never inject HTML
+  document.title = `${site.name}, ${site.city}`;
+  document.querySelectorAll('[data-field]').forEach((n) => {
+    const v = site[n.dataset.field];
+    if (v != null) n.textContent = v; // textContent: link values can never inject HTML
   });
   if ((q.get('name') || '').trim()) { // the demo email is not theirs
     const e = document.getElementById('emailLine');
@@ -23,6 +24,7 @@
   }
 
   const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+  const openWa = (text) => window.open(wa(text), '_blank', 'noopener');
   document.querySelectorAll('[data-link]').forEach((a) => {
     const kind = a.dataset.link;
     if (kind === 'whatsapp') a.href = wa(`Hello ${site.name}, I found you on your website and want to ask about admission.`);
@@ -30,113 +32,256 @@
     if (kind === 'email') a.href = `mailto:${site.email}`;
   });
   const map = document.getElementById('mapLink');
-  if (map) map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${site.name} ${site.city}`);
-
-  const hours = document.getElementById('hours');
-  if (hours) { hours.innerHTML = ''; site.hours.forEach(([d, t]) => {
-    const li = document.createElement('li');
-    li.textContent = `${d}: ${t}`;
-    hours.appendChild(li);
-  }); }
+  if (map) map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${site.name} ${site.address || site.city}`);
 
   const root = document.documentElement.style;
-  root.setProperty('--primary', site.colors.primary);
-  root.setProperty('--dark', site.colors.dark);
-  root.setProperty('--light', site.colors.light);
+  if (site.colors) {
+    root.setProperty('--primary', site.colors.primary);
+    root.setProperty('--dark', site.colors.dark);
+    root.setProperty('--light', site.colors.light);
+  }
 
-  // Small DOM helper: text is always set with textContent.
-  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const money = (n) => 'Rs ' + Number(n).toLocaleString('en-US');
+  // Helpers: text is always set with textContent.
   const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const NS = 'http://www.w3.org/2000/svg';
+  const icon = (name, cls) => {
+    const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', cls || 'ic'); s.setAttribute('aria-hidden', 'true');
+    const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#i-' + name); s.appendChild(u); return s;
+  };
+  const money = (n) => 'Rs ' + Number(n).toLocaleString('en-US');
+  const photos = site.photos || {};
+  const img = (base, w) => `${base}?w=${w}&q=70&auto=format&fit=crop`;
+  const srcset = (base) => [600, 1000, 1600].map((w) => `${img(base, w)} ${w}w`).join(', ');
+  function setPhoto(node, base, sizes) {
+    if (!base) return;
+    node.src = img(base, 1000);
+    node.srcset = srcset(base);
+    node.sizes = sizes || '100vw';
+  }
+  // Hero: the HTML already loads the default photo early; swap only if config.js names another one.
+  const hero = $('heroImg');
+  if (hero && photos.hero && !hero.currentSrc.startsWith(photos.hero) && !hero.src.startsWith(photos.hero)) setPhoto(hero, photos.hero, '(min-width: 960px) 56vw, 100vw');
+  document.querySelectorAll('img[data-photo]:not(#heroImg)').forEach((n) => setPhoto(n, photos[n.dataset.photo], n.closest('.teach-photo') ? '(min-width: 960px) 40vw, 100vw' : '100vw'));
 
-  // Feature 1: programs with level filter
-  const list = $('programList'), filters = $('filters');
+  // Time helpers for the timetable ("9:00 to 10:00 am", "11:00 am to 12:00 pm").
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function toMin(t, mer) {
+    const m = t.trim().match(/(\d{1,2}):(\d{2})\s*(am|pm)?/i);
+    if (!m) return null;
+    let h = +m[1] % 12; const ap = (m[3] || mer || '').toLowerCase();
+    if (ap === 'pm') h += 12;
+    return h * 60 + +m[2];
+  }
+  function range(str) {
+    const [a, b = ''] = str.split(/\s+to\s+/i);
+    const endMer = (b.match(/am|pm/i) || [''])[0];
+    let s = toMin(a, endMer); const e = toMin(b, endMer);
+    if (s != null && e != null && s > e && !/am|pm/i.test(a)) s -= 12 * 60; // "11:00 to 12:00 pm"
+    return { s, e, a: a.trim() + (/am|pm/i.test(a) ? '' : ' ' + endMer), b: b.trim() };
+  }
+  const now = new Date();
+  const todayName = DAYS[now.getDay()];
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const tt = site.timetable || {};
+
+  // Trust strip: open today + config items
+  const trust = $('trust');
+  if (trust) {
+    const items = [];
+    const ow = (site.openWeek || [])[now.getDay()];
+    if (ow) items.push(nowMin < ow[1] * 60 ? `Open today till ${ow[1] > 12 ? ow[1] - 12 : ow[1]}:00 ${ow[1] >= 12 ? 'pm' : 'am'}` : 'Closed for today, open tomorrow');
+    else if (site.openWeek) items.push(`Closed today (${todayName})`);
+    (site.trust || []).forEach((t) => items.push(t));
+    items.forEach((t, i) => { const li = el('li'); li.appendChild(icon(i === 0 && site.openWeek ? 'clock' : 'check')); li.appendChild(document.createTextNode(t)); trust.appendChild(li); });
+  }
+
+  // Hero "next class" card from the timetable
+  (function nextClass() {
+    const card = $('nextCard'); if (!card) return;
+    const rows = (tt[todayName] || []).map((r) => ({ r, t: range(r[0]) }));
+    let label = '', pick = null;
+    const live = rows.find((x) => x.t.s <= nowMin && nowMin < x.t.e);
+    const next = rows.find((x) => x.t.s > nowMin);
+    if (live) { label = 'Class on right now'; pick = live; }
+    else if (next) { label = 'Next class today'; pick = next; }
+    else {
+      for (let i = 1; i <= 7 && !pick; i++) {
+        const dn = DAYS[(now.getDay() + i) % 7];
+        if (tt[dn] && tt[dn].length) { pick = { r: tt[dn][0], t: range(tt[dn][0][0]) }; label = `Next class on ${dn}`; }
+      }
+    }
+    if (!pick) return;
+    $('nextLabel').textContent = label;
+    $('nextTitle').textContent = `${pick.r[1]}: ${pick.r[2]}`;
+    $('nextTime').textContent = `${pick.r[0]}, ${pick.r[3]}`;
+    card.hidden = false;
+  })();
+
+  // Feature 1: programs as course cards with a level filter
+  const list = $('programList'), filters = $('filters'), demoSel = $('demoProgram');
+  function bookDemo(name) {
+    if (demoSel) demoSel.value = name;
+    const box = $('demo');
+    box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(() => demoSel.focus({ preventScroll: true }), 450);
+  }
   function showPrograms(level) {
-    list.innerHTML = '';
-    site.programs.filter((p) => level === 'All' || p.level === level).forEach((p) => {
-      const c = el('article', 'card');
-      c.appendChild(el('h3', '', p.name));
-      const fee = el('p', 'fee', money(p.fee)); fee.appendChild(el('small', '', ' per month'));
-      c.appendChild(fee);
-      const t = el('ul', 'tags');
-      p.batches.forEach((b) => t.appendChild(el('li', 'b', b)));
-      p.subjects.forEach((s) => t.appendChild(el('li', '', s)));
-      c.appendChild(t);
-      const b = el('a', 'btn alt', 'Ask about this program');
-      b.style.borderColor = 'var(--dark)';
-      b.href = wa(`Hello ${site.name}, I want details about ${p.name} (${money(p.fee)} per month).`);
-      b.target = '_blank'; b.rel = 'noopener';
-      c.appendChild(b);
+    list.replaceChildren();
+    site.programs.filter((p) => level === 'All' || p.level === level).forEach((p, i) => {
+      const c = el('article', 'course');
+      c.style.animationDelay = (i * 60) + 'ms';
+      const media = el('div', 'course-media');
+      const im = document.createElement('img');
+      im.alt = ''; im.width = 600; im.height = 375; im.loading = 'lazy'; im.decoding = 'async';
+      if (photos[p.photo]) { im.src = img(photos[p.photo], 600); im.srcset = `${img(photos[p.photo], 600)} 600w, ${img(photos[p.photo], 1000)} 1000w`; im.sizes = '(min-width: 960px) 380px, (min-width: 760px) 50vw, 84vw'; }
+      media.appendChild(im);
+      media.appendChild(el('span', 'lvl', p.level));
+      const bt = el('div', 'batches');
+      p.batches.forEach((b) => { const s = el('span'); s.appendChild(icon(/morning/i.test(b) ? 'sun' : 'moon')); s.appendChild(document.createTextNode(b)); bt.appendChild(s); });
+      media.appendChild(bt);
+      c.appendChild(media);
+      const body = el('div', 'course-body');
+      body.appendChild(el('h3', '', p.name));
+      const subs = el('ul', 'subs'); subs.setAttribute('aria-label', 'Subjects');
+      p.subjects.forEach((s) => subs.appendChild(el('li', '', s)));
+      body.appendChild(subs);
+      const fee = el('p', 'fee-row'); fee.appendChild(el('span', 'fee', money(p.fee))); fee.appendChild(el('small', '', 'per month'));
+      body.appendChild(fee);
+      const acts = el('div', 'course-acts');
+      const a = el('a', 'btn btn-navy'); a.appendChild(icon('wa')); a.appendChild(document.createTextNode('Ask about it'));
+      a.href = wa(`Hello ${site.name}, I want details about ${p.name} (${money(p.fee)} per month).`);
+      a.target = '_blank'; a.rel = 'noopener';
+      const d = el('button', 'link-btn', 'Free demo'); d.type = 'button';
+      d.setAttribute('aria-label', `Book a free demo class for ${p.name}`);
+      d.addEventListener('click', () => bookDemo(p.name));
+      acts.appendChild(a); acts.appendChild(d);
+      body.appendChild(acts);
+      c.appendChild(body);
       list.appendChild(c);
     });
+    list.scrollLeft = 0;
   }
   ['All'].concat(site.levels).forEach((lv, i) => {
-    const b = el('button', 'chip', lv); b.type = 'button';
+    const b = el('button', '', lv === 'All' ? 'All programs' : lv); b.type = 'button';
     b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
     b.addEventListener('click', () => {
-      filters.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      filters.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
       showPrograms(lv);
     });
     filters.appendChild(b);
   });
   showPrograms('All');
 
-  // Feature 3: weekly timetable tabs
+  // Feature 3: weekly timetable as an app (day strip, live and next badges, sit in free)
   const tabs = $('dayTabs'), panel = $('dayPanel');
-  const days = Object.keys(site.timetable);
-  function showDay(day) {
-    tabs.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-selected', x.textContent === day ? 'true' : 'false'));
-    panel.innerHTML = '';
-    panel.setAttribute('aria-label', day + ' timetable');
-    site.timetable[day].forEach(([time, cls, subj, teacher]) => {
+  const days = Object.keys(tt);
+  const badge = $('todayBadge');
+  if (badge) badge.textContent = tt[todayName] ? `Today is ${todayName}` : `${todayName}: closed`;
+  function showDay(day, focus) {
+    tabs.querySelectorAll('.day').forEach((x) => {
+      const on = x.dataset.day === day;
+      x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+      if (on && focus) x.focus();
+    });
+    panel.replaceChildren();
+    panel.setAttribute('aria-label', day + ' classes');
+    const isToday = day === todayName;
+    let nextMarked = false;
+    tt[day].forEach(([time, cls, subj, teacher]) => {
+      const t = range(time);
       const r = el('div', 'slot');
-      r.appendChild(el('b', '', time));
-      const d = el('div');
-      d.appendChild(el('b', '', `${cls}: ${subj}`));
-      d.appendChild(document.createElement('br'));
-      d.appendChild(el('span', '', teacher));
-      r.appendChild(d);
+      const tm = el('div', 'slot-time', t.a); tm.appendChild(el('small', '', 'to ' + t.b)); r.appendChild(tm);
+      const c = el('div', 'slot-card');
+      c.style.setProperty('--sub', subjectColor(subj + ' ' + cls));
+      const top = el('div', 'slot-sub'); top.appendChild(el('b', '', subj));
+      if (isToday && t.s != null) {
+        let st = null;
+        if (t.e <= nowMin) { st = el('span', 'state', 'Done'); r.classList.add('done'); }
+        else if (t.s <= nowMin) st = el('span', 'state live', 'Live now');
+        else if (!nextMarked) { st = el('span', 'state next', 'Up next'); nextMarked = true; }
+        if (st) top.appendChild(st);
+      }
+      c.appendChild(top);
+      c.appendChild(el('span', 'slot-meta', `${cls} with ${teacher}`));
+      if (!/test|meeting|all classes/i.test(cls + ' ' + subj)) {
+        const f = el('div', 'slot-foot');
+        const s = el('button', 'sit'); s.type = 'button'; s.appendChild(icon('seat')); s.appendChild(document.createTextNode('Sit in free'));
+        s.setAttribute('aria-label', `Sit in free: ${cls} ${subj}, ${day} ${time}`);
+        s.addEventListener('click', () => openWa(`Hello ${site.name}, I would like to sit in a free demo class: ${cls} (${subj}) on ${day}, ${time}. Please confirm a seat.`));
+        f.appendChild(s); c.appendChild(f);
+      }
+      r.appendChild(c);
       panel.appendChild(r);
     });
+    panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
   }
-  const todayIdx = (new Date().getDay() + 6) % 7; // Monday = 0
-  days.forEach((d) => {
-    const b = el('button', 'chip', d); b.type = 'button'; b.setAttribute('role', 'tab');
+  function subjectColor(s) {
+    const m = [[/biolog|mdcat/i, '#2f9e63'], [/chem/i, '#13a3a3'], [/physic/i, '#3b6fd8'], [/math|ecat/i, '#e08a00'], [/english|speak|grammar/i, '#d04a72'], [/comput|office/i, '#7a55d6']];
+    const hit = m.find(([re]) => re.test(s)); return hit ? hit[1] : '#8b93a7';
+  }
+  days.forEach((d, i) => {
+    const b = el('button', 'day'); b.type = 'button'; b.dataset.day = d;
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-label', d);
+    b.appendChild(document.createTextNode(d.slice(0, 3))); b.appendChild(el('i'));
+    if (d === todayName) b.classList.add('is-today');
     b.addEventListener('click', () => showDay(d));
+    b.addEventListener('keydown', (e) => {
+      const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (k) { e.preventDefault(); showDay(days[(i + k + days.length) % days.length], true); }
+    });
     tabs.appendChild(b);
   });
-  showDay(days[todayIdx] || days[0]);
+  showDay(tt[todayName] ? todayName : days[0]);
 
-  // Feature 3b: free demo class button
-  const demoSel = $('demoProgram');
+  // Free demo class selector
   site.programs.forEach((p) => { const o = el('option', '', p.name); o.value = p.name; demoSel.appendChild(o); });
-  $('demoBtn').addEventListener('click', () => {
-    window.open(wa(`Hello ${site.name}, I would like to book a free demo class for: ${demoSel.value}. Please tell me the available time.`), '_blank', 'noopener');
-  });
+  $('demoBtn').addEventListener('click', () => openWa(`Hello ${site.name}, I would like to book a free demo class for: ${demoSel.value}. Please tell me the available time.`));
 
   // Teachers, facilities, results, reviews
   site.teachers.forEach((t) => {
-    const c = el('article', 'card');
-    c.appendChild(el('div', 'avatar', t.name.split(' ').slice(-1)[0].charAt(0)));
-    c.appendChild(el('h3', '', t.name));
-    c.appendChild(el('p', '', t.role));
-    c.appendChild(el('p', '', t.note));
-    $('teacherList').appendChild(c);
+    const li = el('li', 'teacher');
+    const parts = t.name.split(' ');
+    li.appendChild(el('span', 'mono', parts[parts.length - 1].charAt(0)));
+    const d = el('div'); d.appendChild(el('b', '', t.name)); d.appendChild(el('span', '', t.note)); li.appendChild(d);
+    li.appendChild(el('span', 'subject-tag', t.role));
+    $('teacherList').appendChild(li);
   });
   site.facilities.forEach((f) => {
-    const c = el('article', 'card');
-    c.appendChild(el('h3', '', f.title));
-    c.appendChild(el('p', '', f.text));
-    $('facilityList').appendChild(c);
+    const li = el('li', 'facility reveal');
+    const ic = el('span', 'fac-ic'); ic.appendChild(icon(f.icon || 'check', '')); li.appendChild(ic);
+    const d = el('div'); d.appendChild(el('h3', '', f.title)); d.appendChild(el('p', '', f.text)); li.appendChild(d);
+    $('facilityList').appendChild(li);
   });
-  site.results.forEach((r) => $('resultList').appendChild(el('li', '', r)));
+  site.results.forEach((r) => { const li = el('li'); li.appendChild(icon('check')); li.appendChild(el('span', '', r)); $('resultList').appendChild(li); });
+  const revList = $('reviewList');
   site.reviews.forEach((r) => {
-    const c = el('article', 'card review');
-    c.appendChild(el('p', '', '"' + r.text + '"'));
-    c.appendChild(el('p', '', r.who));
+    const c = el('article', 'review');
+    const st = el('div', 'stars'); const n = Math.max(0, Math.min(5, r.stars || 5));
+    st.setAttribute('role', 'img'); st.setAttribute('aria-label', `${n} out of 5 stars`);
+    for (let i = 0; i < 5; i++) st.appendChild(icon('star', i < n ? '' : 'off'));
+    c.appendChild(st);
+    c.appendChild(el('q', '', r.text));
+    c.appendChild(el('p', 'who', r.who));
     c.appendChild(el('p', 'flag', 'Sample review: replace with a real one'));
-    $('reviewList').appendChild(c);
+    revList.appendChild(c);
   });
+  const step = () => (revList.firstElementChild ? revList.firstElementChild.getBoundingClientRect().width + 16 : 300);
+  $('revPrev').addEventListener('click', () => revList.scrollBy({ left: -step() }));
+  $('revNext').addEventListener('click', () => revList.scrollBy({ left: step() }));
+
+  // Opening hours, with today's row marked
+  const hours = $('hours');
+  if (hours) {
+    const di = DAYS.indexOf(todayName);
+    site.hours.forEach(([d, t]) => {
+      const li = el('li'); li.appendChild(el('span', '', d)); li.appendChild(el('span', '', t));
+      const m = d.match(/(\w+day)\s+to\s+(\w+day)/i);
+      const hit = m ? (() => { const a = DAYS.indexOf(m[1]), b = DAYS.indexOf(m[2]); return a > -1 && b > -1 && di >= a && di <= b; })() : d.toLowerCase() === todayName.toLowerCase();
+      if (hit) li.classList.add('today');
+      hours.appendChild(li);
+    });
+  }
 
   // Feature 2: admission inquiry form (opens WhatsApp)
   const addOpts = (id, arr) => arr.forEach((v) => { const o = el('option', '', v); o.value = v; $(id).appendChild(o); });
@@ -152,9 +297,29 @@
     e.preventDefault();
     const f = e.target, v = (n) => f.elements[n].value.trim();
     const subs = [...f.querySelectorAll('input[name=subject]:checked')].map((i) => i.value);
-    const msg = `Admission inquiry for ${site.name}\nStudent name: ${v('student')}\nClass / level: ${v('level')}\nSubjects: ${subs.length ? subs.join(', ') : 'Not selected'}\nParent phone: ${v('parent')}\nPreferred batch: ${v('batch')}`;
-    window.open(wa(msg), '_blank', 'noopener');
+    const msg = `Admission inquiry for ${site.name}\nStudent name: ${v('student')}\nClass / program: ${v('level')}\nSubjects: ${subs.length ? subs.join(', ') : 'Not selected'}\nParent phone: ${v('parent')}\nPreferred batch: ${v('batch')}`;
+    openWa(msg);
+    $('formNote').textContent = 'WhatsApp opened with your inquiry. Press send there to reach the academy.';
   });
+
+  // Sticky header and floating WhatsApp appear after the hero; the button hides over the form and footer.
+  const bar = $('bar'), fl = $('waFloat');
+  if ('IntersectionObserver' in window) {
+    let pastHero = false; const covering = new Set();
+    const sync = () => { bar.classList.toggle('show', pastHero); fl.classList.toggle('show', pastHero && covering.size === 0); };
+    new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; sync(); }, { rootMargin: '-80px 0px 0px 0px' }).observe(document.querySelector('.hero'));
+    const io = new IntersectionObserver((ens) => { ens.forEach((en) => (en.isIntersecting ? covering.add(en.target) : covering.delete(en.target))); sync(); });
+    ['admForm', 'demo'].forEach((id) => io.observe($(id)));
+    io.observe(document.querySelector('.foot'));
+    document.querySelectorAll('#contact .actions').forEach((n) => io.observe(n));
+
+    // Reveal on scroll
+    const rv = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); rv.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach((n) => rv.observe(n));
+  } else {
+    bar.classList.add('show'); fl.classList.add('show');
+    document.querySelectorAll('.reveal').forEach((n) => n.classList.add('in'));
+  }
 
   window.SITE_LIVE = site;
 })();

@@ -2,104 +2,227 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sunrise Cafe &amp; Bakery</title>
 <meta name="description" content="Cafe and bakery menu, custom cakes and WhatsApp ordering. Demo website by ClientoraHQ Studio.">
+<meta name="theme-color" content="#2A1810">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero">
-  <nav class="top" aria-label="Sections">
-    <span class="brand" data-field="name">Sunrise Cafe &amp; Bakery</span>
-    <span class="links"><a href="#menu">Menu</a><a href="#cakes">Cakes</a><a href="#contact">Visit</a></span>
-  </nav>
-  <div class="hero-in">
-    <p class="kicker"><span data-field="city">Rawalpindi</span> · cafe &amp; bakery</p>
-    <h1 data-field="name">Sunrise Cafe &amp; Bakery</h1>
-    <p class="lead" data-field="tagline">Fresh coffee, chai, cakes and bread</p>
-    <p class="actions"><a class="btn" data-link="whatsapp" href="#">WhatsApp us</a> <a class="btn alt" data-link="call" href="#">Call now</a></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 9 19.1z"/><path d="M9.3 8.6c.2 2.6 2.4 4.9 5.1 5.3l1-1.3-1.9-.9-.8.8a4.400 4.400 0 0 1-2.300-2.300l.8-.8-.9-1.900z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.500l1.500 4-2 1.300a11 11 0 0 0 4.700 4.700L14 12l4 1.500V17a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 20h16v-6.500a1.500 1.500 0 0 0-1.500-1.500h-13A1.500 1.500 0 0 0 4 13.500z"/><path d="M4 16c1.300 1 2.700 1 4 0s2.700-1 4 0 2.700 1 4 0 2.700-1 4 0M12 12V8.500"/><path d="M12 3.500c-1 1.300-.9 2.400 0 3 .9-.6 1-1.700 0-3z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.500 8h13l-1 12h-11z"/><path d="M9 10V6.500a3 3 0 0 1 6 0V10"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.500 9.500a12.500 12.500 0 0 1 17 0M6.500 12.800a8 8 0 0 1 11 0M9.500 16a3.500 3.500 0 0 1 5 0"/><circle cx="12" cy="19" r=".6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></symbol>
+    <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21V8"/><path d="M12 8c-2-1-2.500-3-2-5 2 .5 2.500 3 2 5zM12 8c2-1 2.500-3 2-5-2 .5-2.500 3-2 5zM12 13c-2.200-.4-3.500-2.200-3.500-4.300 2.200.4 3.500 2.200 3.500 4.300zM12 13c2.200-.4 3.500-2.200 3.500-4.300-2.200.4-3.500 2.200-3.500 4.300zM12 18c-2.200-.4-3.500-2.200-3.500-4.300 2.200.4 3.500 2.200 3.500 4.300zM12 18c2.200-.4 3.500-2.200 3.500-4.300-2.200.4-3.500 2.200-3.500 4.300z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.500 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.500 6l6 6-6 6"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3.500 6.500l5.500-2 6 2 5.500-2v13l-5.500 2-6-2-5.500 2z"/><path d="M9 4.500v13M15 6.500v13"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar" aria-label="Site">
+  <div class="wrap bar-in">
+    <a class="bar-name" href="#top" data-field="name">Sunrise Cafe &amp; Bakery</a>
+    <nav class="bar-links" aria-label="Sections"><a href="#menu">Menu</a><a href="#cakes">Cakes</a><a href="#visit">Visit</a></nav>
+    <a class="btn btn-sm btn-primary" data-link="whatsapp" href="#"><svg class="ic"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
   </div>
-  <svg class="steam" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 105h60v-8a8 8 0 0 0-8-8H38a8 8 0 0 0-8 8zM36 85h48v-26a6 6 0 0 0-6-6H42a6 6 0 0 0-6 6z" fill="currentColor" opacity=".9"/><path d="M84 62h8a10 10 0 0 1 0 20h-8" fill="none" stroke="currentColor" stroke-width="6"/><path d="M50 44c-6-8 6-12 0-22M66 44c-6-8 6-12 0-22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".6"/></svg>
 </header>
 
-<main>
-  <section id="specials" class="band" aria-labelledby="sp-h">
-    <h2 id="sp-h">Today's specials</h2>
-    <div id="specials-list" class="strip"></div>
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="hero-photo"><img id="hero-img" data-img="hero" alt="" width="1600" height="1067" fetchpriority="high" decoding="async"></div>
+  <div class="hero-copy">
+    <nav class="hero-nav wrap-l" aria-label="Sections">
+      <span class="hero-mark"><svg class="ic"><use href="#i-wheat"/></svg><span data-field="name">Sunrise Cafe &amp; Bakery</span></span>
+      <span class="hero-links"><a href="#menu">Menu</a><a href="#cakes">Cakes</a><a href="#visit">Visit</a></span>
+    </nav>
+    <div class="hero-text wrap-l">
+      <p class="hero-place"><svg class="ic"><use href="#i-pin"/></svg>Cafe and bakery in <span data-field="city">Rawalpindi</span></p>
+      <h1 id="hero-h" data-field="name">Sunrise Cafe &amp; Bakery</h1>
+      <p class="hero-promise" data-field="promise">Slow-brewed chai, proper coffee and cakes baked to order.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" data-link="whatsapp" href="#"><svg class="ic"><use href="#i-chat"/></svg><span>Order on WhatsApp</span></a>
+        <a class="btn btn-ghost" data-link="call" href="#"><svg class="ic"><use href="#i-phone"/></svg><span>Call <span data-field="phone">0300</span></span></a>
+      </div>
+      <ul class="trust" id="trust"></ul>
+    </div>
+  </div>
+  <a class="hero-cake" href="#cakes">
+    <span class="hero-cake-img"><img data-img="heroCake" data-w="400" alt="" width="400" height="400" decoding="async"></span>
+    <span class="hero-cake-txt"><strong>Custom cakes</strong><span id="cake-from">from Rs 1,500 per lb</span></span>
+  </a>
+</section>
+
+<main id="main">
+  <section class="sec specials" id="specials" aria-labelledby="sp-h">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow"><svg class="ic"><use href="#i-clock"/></svg>Today at the counter</p>
+        <h2 id="sp-h">Today's specials</h2>
+        <p class="head-sub">Add a few, then send the order on WhatsApp. We confirm the time with you.</p>
+      </div>
+      <div id="specials-list" class="sp-row"></div>
+    </div>
   </section>
 
-  <section id="menu" aria-labelledby="menu-h">
-    <h2 id="menu-h">Menu</h2>
-    <div id="filters" class="filters" role="group" aria-label="Menu categories"></div>
-    <div id="menu-list" class="menu"></div>
-    <p class="note">Prices in PKR. Tap + to add items, then order on WhatsApp.</p>
-  </section>
-
-  <section id="cakes" class="band" aria-labelledby="cake-h">
-    <h2 id="cake-h">Build your cake</h2>
-    <p class="sub">Choose size and flavour, see the price, and send the order on WhatsApp.</p>
-    <form id="cake-form" class="card">
-      <fieldset>
-        <legend>Size</legend>
-        <div id="cake-sizes" class="chips"></div>
-      </fieldset>
-      <label>Flavour <select id="cake-flavour" name="Flavour"></select></label>
-      <label>Message on cake (optional) <input id="cake-msg" name="Message on cake" maxlength="40" placeholder="Happy Birthday Ayesha"></label>
-      <fieldset>
-        <legend>Pickup or delivery</legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="mode" value="Pickup" checked><span>Pickup</span></label>
-          <label class="chip"><input type="radio" name="mode" value="Delivery"><span>Delivery</span></label>
+  <section class="sec menu-sec" id="menu" aria-labelledby="menu-h">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow"><svg class="ic"><use href="#i-wheat"/></svg>Baked and brewed here</p>
+        <h2 id="menu-h">The menu</h2>
+      </div>
+      <div class="tabs" id="filters" role="tablist" aria-label="Menu categories"></div>
+      <div class="menu-grid">
+        <figure class="ph menu-photo" id="menu-photo"><img id="menu-img" alt="" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+        <div class="menu-card">
+          <div id="menu-list" class="menu-list" role="tabpanel" aria-labelledby="menu-h"></div>
+          <p class="menu-note">Prices in PKR. Tap + to add, then order on WhatsApp.</p>
         </div>
-      </fieldset>
-      <label>Your name <input id="cake-name" name="Your name" required autocomplete="name"></label>
-      <label>Date needed <input id="cake-date" name="Date" type="date" required></label>
-      <p class="price" aria-live="polite">Estimated price: <strong id="cake-price">Rs 0</strong></p>
-      <p class="note" id="cake-note"></p>
-      <button class="btn" type="submit">Order cake on WhatsApp</button>
-    </form>
+      </div>
+    </div>
   </section>
 
-  <section id="about" aria-labelledby="ab-h">
-    <h2 id="ab-h">About the place</h2>
-    <ul id="about-list" class="ticks"></ul>
+  <section class="sec cake-sec" id="cakes" aria-labelledby="cake-h">
+    <div class="wrap">
+      <div class="head head-light reveal">
+        <p class="eyebrow"><svg class="ic"><use href="#i-cake"/></svg>Made to order</p>
+        <h2 id="cake-h">Build your cake</h2>
+        <p class="head-sub">Pick the size and flavour and watch it come together. The price updates as you go.</p>
+      </div>
+      <div class="builder">
+        <div class="stage">
+          <svg id="cake-svg" viewBox="0 0 320 300" role="img"></svg>
+          <div class="stage-price">
+            <span class="sp-label">Estimated price</span>
+            <strong id="cake-price" aria-live="polite">Rs 0</strong>
+            <span id="cake-break" class="sp-break"></span>
+          </div>
+        </div>
+        <form id="cake-form" class="cake-form" novalidate>
+          <fieldset>
+            <legend>Size</legend>
+            <div id="cake-sizes" class="opts opts-3"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Flavour</legend>
+            <div id="cake-flavours" class="opts opts-fl"></div>
+          </fieldset>
+          <label class="fld"><span>Message on cake <span class="opt">(optional)</span></span>
+            <input id="cake-msg" name="Message on cake" maxlength="30" placeholder="Happy Birthday Ayesha">
+          </label>
+          <fieldset>
+            <legend>Pickup or delivery</legend>
+            <div class="opts opts-2">
+              <label class="opt-c"><input type="radio" name="mode" value="Pickup" checked><span>Pickup</span></label>
+              <label class="opt-c"><input type="radio" name="mode" value="Delivery"><span>Delivery</span></label>
+            </div>
+          </fieldset>
+          <div class="row2">
+            <label class="fld">Your name <input id="cake-name" name="Your name" required autocomplete="name"></label>
+            <label class="fld">Date needed <input id="cake-date" name="Date" type="date" required></label>
+          </div>
+          <p class="err" id="cake-err" role="alert" hidden></p>
+          <p class="fine" id="cake-note"></p>
+          <button class="btn btn-primary btn-wide" type="submit"><svg class="ic"><use href="#i-chat"/></svg><span>Send cake order on WhatsApp</span></button>
+        </form>
+      </div>
+      <div class="tiers-note reveal">
+        <span class="tn-img"><img data-img="tieredCake" data-w="600" alt="" width="600" height="600" loading="lazy" decoding="async"></span>
+        <p><strong>Bigger celebrations?</strong> Tiered wedding and party cakes are quoted on WhatsApp. Send a picture of the design you like.</p>
+      </div>
+    </div>
   </section>
 
-  <section id="reviews" class="band" aria-labelledby="rv-h">
-    <h2 id="rv-h">What guests say</h2>
-    <div id="review-list" class="reviews"></div>
+  <section class="sec place" id="about" aria-labelledby="ab-h">
+    <div class="wrap place-grid">
+      <div class="place-copy reveal">
+        <p class="eyebrow"><svg class="ic"><use href="#i-wifi"/></svg>Sit, work, meet</p>
+        <h2 id="ab-h">A warm table is waiting</h2>
+        <ul id="about-list" class="ticks"></ul>
+      </div>
+      <div class="mosaic">
+        <figure class="ph m1"><img data-img="interior" data-w="1000" alt="" width="1000" height="750" loading="lazy" decoding="async"></figure>
+        <figure class="ph m2"><img data-img="lattePour" data-w="600" alt="" width="600" height="750" loading="lazy" decoding="async"></figure>
+        <figure class="ph m3"><img data-img="breadBasket" data-w="600" alt="" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <figure class="ph m4"><img data-img="interior2" data-w="1000" alt="" width="1000" height="750" loading="lazy" decoding="async"></figure>
+        <figure class="ph m5"><img data-img="cappuccino" data-w="600" alt="" width="600" height="600" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
   </section>
 
-  <section id="contact" aria-labelledby="ct-h">
-    <h2 id="ct-h">Visit us</h2>
-    <p data-field="address">Address</p>
-    <p>Phone: <a data-link="call" href="#"><span data-field="phone">Phone</span></a><span id="email-line"> · Email: <a data-link="email" href="#"><span data-field="email">Email</span></a></span></p>
-    <h3>Opening hours</h3>
-    <ul id="hours" class="hours"></ul>
-    <p><a class="btn alt dark" id="map-link" href="#" target="_blank" rel="noopener">Open in Google Maps</a></p>
-    <form class="card" data-whatsapp="New enquiry from the website">
-      <label>Your name <input name="Name" required autocomplete="name"></label>
-      <label>Message <textarea name="Message" required rows="3"></textarea></label>
-      <button class="btn" type="submit">Send on WhatsApp</button>
-    </form>
+  <section class="sec reviews-sec" id="reviews" aria-labelledby="rv-h">
+    <div class="wrap">
+      <div class="head head-row reveal">
+        <div>
+          <p class="eyebrow"><svg class="ic"><use href="#i-check"/></svg>Guests</p>
+          <h2 id="rv-h">What guests say</h2>
+        </div>
+        <div class="car-btns">
+          <button type="button" class="round" id="rv-prev" aria-label="Previous review"><svg class="ic"><use href="#i-left"/></svg></button>
+          <button type="button" class="round" id="rv-next" aria-label="Next review"><svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div id="review-list" class="reviews" tabindex="0" aria-label="Reviews"></div>
+    </div>
+  </section>
+
+  <section class="sec visit" id="visit" aria-labelledby="ct-h">
+    <div class="wrap visit-grid">
+      <div class="visit-info reveal">
+        <p class="eyebrow"><svg class="ic"><use href="#i-pin"/></svg>Find us</p>
+        <h2 id="ct-h">Visit us</h2>
+        <p class="addr" data-field="address">Address</p>
+        <ul id="hours" class="hours"></ul>
+        <p class="contact-line"><a data-link="call" href="#"><svg class="ic"><use href="#i-phone"/></svg><span data-field="phone">Phone</span></a><span id="email-line"><a data-link="email" href="#"><span data-field="email">Email</span></a></span></p>
+        <p><a class="btn btn-outline" id="map-link" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-map"/></svg><span>Open in Google Maps</span></a></p>
+      </div>
+      <form class="enquiry reveal" data-whatsapp="New enquiry from the website">
+        <h3>Ask us anything</h3>
+        <p class="fine">Party orders, bulk bread, a table for a group. Your message opens in WhatsApp.</p>
+        <label class="fld">Your name <input name="Name" required autocomplete="name"></label>
+        <label class="fld">Message <textarea name="Message" required rows="3"></textarea></label>
+        <button class="btn btn-primary btn-wide" type="submit"><svg class="ic"><use href="#i-chat"/></svg><span>Send on WhatsApp</span></button>
+      </form>
+    </div>
   </section>
 </main>
 
-<footer>
-  <p>Website by ClientoraHQ Studio</p>
-  <p class="small">Demo website: details are samples</p>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-name" data-field="name">Sunrise Cafe &amp; Bakery</p>
+    <p>Website by ClientoraHQ Studio</p>
+    <p class="small">Demo website: details are samples</p>
+  </div>
 </footer>
 
-<div id="cart" class="cart" hidden>
-  <div class="cart-head"><strong>Your order</strong><button type="button" id="cart-clear" class="link">Clear</button></div>
-  <ul id="cart-lines"></ul>
-  <div class="cart-foot"><span>Total <strong id="cart-total">Rs 0</strong></span><button type="button" class="btn" id="cart-send">Order on WhatsApp</button></div>
+<div class="dock" id="dock">
+  <a class="btn btn-ghost-d" data-link="call" href="#"><svg class="ic"><use href="#i-phone"/></svg><span>Call</span></a>
+  <a class="btn btn-primary" data-link="whatsapp" href="#"><svg class="ic"><use href="#i-chat"/></svg><span>WhatsApp us</span></a>
 </div>
-<a class="wa-float" data-link="whatsapp" href="#" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.3-.1.6.2.3.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.800.9c.3.1.4.2.5.3.1.2.1.8-.2 1.400z"/></svg>
-  <span>WhatsApp</span></a>
+
+<div id="cart" class="cart" hidden>
+  <div id="cart-body" class="cart-body" hidden>
+    <ul id="cart-lines"></ul>
+    <button type="button" id="cart-clear" class="link">Clear order</button>
+  </div>
+  <div class="cart-bar">
+    <button type="button" class="cart-sum" id="cart-toggle" aria-expanded="false" aria-controls="cart-body">
+      <svg class="ic"><use href="#i-bag"/></svg><span><span id="cart-count">0 items</span><strong id="cart-total">Rs 0</strong></span>
+    </button>
+    <button type="button" class="btn btn-primary" id="cart-send"><svg class="ic"><use href="#i-chat"/></svg><span>Order</span></button>
+  </div>
+</div>
 
 <script src="config.js"></script>
 <script src="script.js"></script>

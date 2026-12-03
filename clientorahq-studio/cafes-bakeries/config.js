@@ -3,6 +3,7 @@
 window.SITE = {
   name: 'Sunrise Cafe & Bakery',
   tagline: 'Fresh coffee, chai, cakes and bread, baked every morning',
+  promise: 'Slow-brewed chai, proper coffee and cakes baked to order. Sit with us, or take a box home.',
   city: 'Rawalpindi',
   address: 'Shop 4, Main Commercial Road, Rawalpindi',
   phone: '03001234567',
@@ -12,10 +13,33 @@ window.SITE = {
     ['Monday to Thursday', '8:00 am to 11:00 pm'],
     ['Friday to Sunday', '8:00 am to 12:00 midnight'],
   ],
-  colors: { primary: '#b5651d', dark: '#2e1a10', light: '#fbf4ea' },
+  // Short facts shown under the hero buttons. Keep them true for the shop.
+  trust: ['Open daily from 8 am', 'Cakes with a day\'s notice', 'Pickup and local delivery', 'Free Wi-Fi'],
+  // primary: buttons and accents; primaryInk: accent text on cream; dark: espresso base; light: cream page.
+  colors: { primary: '#D0924A', primaryInk: '#8A521C', dark: '#2A1810', light: '#F7EEDF' },
   social: { facebook: '#', instagram: '#' },
 
+  // Photos. Swap any URL for the shop's own photo. Unsplash links get size settings added by script.js.
+  images: {
+    hero: { src: 'https://images.unsplash.com/photo-1612846213933-916a1f56d859', alt: 'Chai being poured from a copper pot into two cups' },
+    heroCake: { src: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62', alt: 'Layered chocolate cake with cherries' },
+    tieredCake: { src: 'https://images.unsplash.com/photo-1764380746142-b35392fe7428', alt: 'Three-tier white cake with cherries' },
+    interior: { src: 'https://images.unsplash.com/photo-1453614512568-c4024d13c247', alt: 'Cafe counter with an espresso machine and warm hanging lights' },
+    interior2: { src: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814', alt: 'Cafe seating with wooden tables' },
+    breadBasket: { src: 'https://images.unsplash.com/photo-1608198093002-ad4e005484ec', alt: 'Fresh bread in a wicker basket' },
+    lattePour: { src: 'https://images.unsplash.com/photo-1541167760496-1628856ab772', alt: 'Milk poured into a latte' },
+    cappuccino: { src: 'https://images.unsplash.com/photo-1497636577773-f1231844b336', alt: 'Cappuccino with latte art' },
+  },
+
   categories: ['Coffee & chai', 'Cakes & pastries', 'Bread & bakery', 'Savoury', 'Cold drinks'],
+  // One photo per menu category (shown beside the list).
+  categoryImages: {
+    'Coffee & chai': { src: 'https://images.unsplash.com/photo-1583836632332-53825ce55a03', alt: 'Glass of milky chai' },
+    'Cakes & pastries': { src: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d', alt: 'Slice of layered cake' },
+    'Bread & bakery': { src: 'https://images.unsplash.com/photo-1509440159596-0249088772ff', alt: 'Rustic bread loaves with wheat' },
+    'Savoury': { src: 'https://images.unsplash.com/photo-1601050690597-df0568f70950', alt: 'Samosas with green chilli' },
+    'Cold drinks': { src: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5', alt: 'Iced coffee with milk' },
+  },
 
   // cat must match one of the categories above. price is in PKR.
   menu: [
@@ -44,20 +68,24 @@ window.SITE = {
 
   // Today's specials: edit this list each day. price is the special price in PKR.
   specials: [
-    { id: 'sp1', name: 'Chai + Samosa combo', desc: 'Doodh patti chai with 2 samosas', price: 260 },
-    { id: 'sp2', name: 'Latte + Croissant', desc: 'Morning pair, until noon', price: 780 },
-    { id: 'sp3', name: 'Brownie + Iced Coffee', desc: 'Afternoon treat', price: 720 },
+    { id: 'sp1', name: 'Chai + Samosa combo', desc: 'Doodh patti chai with 2 samosas', price: 260,
+      img: { src: 'https://images.unsplash.com/photo-1601050690597-df0568f70950', alt: 'Samosas with green chilli' } },
+    { id: 'sp2', name: 'Latte + Croissant', desc: 'Morning pair, until noon', price: 780,
+      img: { src: 'https://images.unsplash.com/photo-1623334044303-241021148842', alt: 'Fresh butter croissants' } },
+    { id: 'sp3', name: 'Brownie + Iced Coffee', desc: 'Afternoon treat', price: 720,
+      img: { src: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c', alt: 'Chocolate brownies with sauce' } },
   ],
 
   // Custom cake builder. Price = pricePerLb x pounds (+ delivery fee if delivery).
+  // sponge and frosting are the colours drawn in the live cake picture.
   cake: {
     sizes: [1, 2, 3],
     flavours: [
-      { name: 'Vanilla', pricePerLb: 1500 },
-      { name: 'Chocolate', pricePerLb: 1700 },
-      { name: 'Red Velvet', pricePerLb: 2000 },
-      { name: 'Pineapple', pricePerLb: 1600 },
-      { name: 'Coffee Mocha', pricePerLb: 1900 },
+      { name: 'Vanilla', pricePerLb: 1500, sponge: '#F1D59A', frosting: '#FFF7E8' },
+      { name: 'Chocolate', pricePerLb: 1700, sponge: '#5E3520', frosting: '#3A2014' },
+      { name: 'Red Velvet', pricePerLb: 2000, sponge: '#A1262F', frosting: '#FBF2E6' },
+      { name: 'Pineapple', pricePerLb: 1600, sponge: '#F3D26A', frosting: '#FFF9E4' },
+      { name: 'Coffee Mocha', pricePerLb: 1900, sponge: '#8A5A3C', frosting: '#D9B892' },
     ],
     deliveryFee: 300,
     leadDays: 1, // earliest date = today + this many days
@@ -72,9 +100,11 @@ window.SITE = {
     'Baked fresh through the day',
   ],
 
+  // Sample reviews: replace with real ones from Google or Facebook. rating is 1 to 5.
   reviews: [
-    { name: 'Sample customer', text: 'Warm place, strong chai and the croissant was still hot.' },
-    { name: 'Sample customer', text: 'Ordered a 2 lb chocolate cake for my sister. It arrived on time.' },
-    { name: 'Sample customer', text: 'Good Wi-Fi and a quiet table for work in the afternoon.' },
+    { name: 'Sample customer', rating: 5, text: 'Warm place, strong chai and the croissant was still hot.' },
+    { name: 'Sample customer', rating: 5, text: 'Ordered a 2 lb chocolate cake for my sister. It arrived on time.' },
+    { name: 'Sample customer', rating: 4, text: 'Good Wi-Fi and a quiet table for work in the afternoon.' },
+    { name: 'Sample customer', rating: 5, text: 'The Kashmiri chai is the reason we come back on Sundays.' },
   ],
 };

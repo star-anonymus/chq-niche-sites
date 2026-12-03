@@ -15,12 +15,41 @@
     site.whatsapp = d;
   }
 
-  document.title = `${site.name} · ${site.city}`;
-  document.querySelectorAll('[data-field]').forEach((el) => {
-    const v = site[el.dataset.field];
-    if (v != null) el.textContent = v; // textContent: link values can never inject HTML
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const SVG = 'http://www.w3.org/2000/svg';
+  const icon = (name) => { const s = document.createElementNS(SVG, 'svg'); s.setAttribute('class', 'ico'); s.setAttribute('aria-hidden', 'true'); const u = document.createElementNS(SVG, 'use'); u.setAttribute('href', '#i-' + name); s.appendChild(u); return s; };
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const money = (n) => 'Rs ' + fmt(n);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Photos: Unsplash URLs get width options; any other URL is used as it is.
+  const sized = (src, w) => (/images\.unsplash\.com/.test(src) ? `${src}${src.includes('?') ? '&' : '?'}w=${w}&q=70&auto=format&fit=crop` : src);
+  const photo = (o, widths, sizes, opts = {}) => {
+    const img = document.createElement('img');
+    img.src = sized(o.src, widths[1] || widths[0]);
+    if (/images\.unsplash\.com/.test(o.src)) img.srcset = widths.map((w) => `${sized(o.src, w)} ${w}w`).join(', ');
+    img.sizes = sizes;
+    img.alt = o.alt || '';
+    img.width = opts.w || 1600; img.height = opts.h || 1067;
+    img.decoding = 'async';
+    if (opts.eager) { img.loading = 'eager'; img.setAttribute('fetchpriority', 'high'); } else img.loading = 'lazy';
+    img.addEventListener('load', () => img.classList.add('in'));
+    if (img.complete) img.classList.add('in');
+    return img;
+  };
+  const imgs = site.images || {};
+  if (imgs.hero) $('hero-media').appendChild(photo(imgs.hero, [600, 1000, 1600], '100vw', { eager: true }));
+  if (imgs.workshop) $('workshop-media').appendChild(photo(imgs.workshop, [600, 1000, 1600], '(min-width: 900px) 50vw, 100vw', { w: 1000, h: 1500 }));
+  if (imgs.tools) $('tools-media').appendChild(photo(imgs.tools, [600, 1000], '(min-width: 900px) 40vw, 100vw', { w: 1000, h: 667 }));
+
+  // Text and links
+  document.title = `${site.name}, ${site.city}`;
+  document.querySelectorAll('[data-field]').forEach((n) => {
+    const v = site[n.dataset.field];
+    if (v != null) n.textContent = v; // textContent: link values can never inject HTML
   });
-  const emailRow = document.getElementById('email-row');
+  const emailRow = $('email-row');
   if (emailRow && (fromLinkName || !site.email)) emailRow.hidden = true;
 
   const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -30,76 +59,89 @@
     if (kind === 'call') a.href = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
     if (kind === 'email') a.href = `mailto:${site.email}`;
   });
-  const map = document.getElementById('map-link');
-  if (map) map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${site.name} ${site.city}`);
+  $('map-link').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${site.name} ${site.city}`);
+  if (site.colors && site.colors.signal) document.documentElement.style.setProperty('--signal', site.colors.signal);
 
-  const root = document.documentElement.style;
-  root.setProperty('--primary', site.colors.primary);
-  root.setProperty('--dark', site.colors.dark);
-  root.setProperty('--light', site.colors.light);
-
-  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const money = (n) => 'Rs ' + Number(n).toLocaleString('en-US');
-
-  // Hours
-  const hours = document.getElementById('hours');
-  if (hours) (site.hours || []).forEach(([d, t]) => hours.appendChild(el('li', '', `${d}: ${t}`)));
-
-  // Feature 1: services with starting prices
-  const ICONS = {
-    oil: '<path d="M6 30h22l8-8h6M14 30v8h20v-8M20 10l-4 8h10z"/>',
-    engine: '<path d="M8 18h8v-4h14v4h6v6h4v8h-4v4H14l-6-6zM18 24h12"/>',
-    brake: '<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="5"/><path d="M24 10v4M24 34v4M10 24h4M34 24h4"/>',
-    ac: '<path d="M24 6v36M8 15l32 18M8 33l32-18"/>',
-    paint: '<path d="M10 8h24v10H10zM34 13h4v12H22v6M20 31h4v10h-4z"/>',
-    scan: '<rect x="6" y="12" width="36" height="24" rx="3"/><path d="M12 28l6-6 5 5 7-9 6 8"/>',
-  };
-  const svc = site.services || [];
-  const list = document.getElementById('service-list');
-  svc.forEach((s) => {
-    const c = el('article', 'card svc');
-    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    icon.setAttribute('viewBox', '0 0 48 48');
-    icon.setAttribute('aria-hidden', 'true');
-    icon.setAttribute('fill', 'none');
-    icon.setAttribute('stroke', 'currentColor');
-    icon.setAttribute('stroke-width', '2.5');
-    icon.setAttribute('stroke-linecap', 'round');
-    icon.setAttribute('stroke-linejoin', 'round');
-    icon.innerHTML = ICONS[s.icon] || ICONS.engine; // fixed strings written in this file, not link data
-    const body = el('div');
-    body.appendChild(el('h3', '', s.name));
-    body.appendChild(el('p', '', s.note));
-    const p = el('div', 'price');
-    p.appendChild(document.createTextNode('From '));
-    p.appendChild(el('b', '', money(s.from)));
-    if (s.unit) p.appendChild(document.createTextNode(' ' + s.unit));
-    body.appendChild(p);
-    c.append(icon, body);
-    list.appendChild(c);
+  // Hours, and the "open today" line for the hero
+  const today = new Date().getDay();
+  const hoursList = $('hours');
+  let todayLine = null;
+  (site.hours || []).forEach((h) => {
+    const isToday = (h.on || []).includes(today);
+    if (isToday) todayLine = h;
+    const li = el('li', isToday ? 'today' : '');
+    li.append(el('span', '', h.days), el('span', '', h.time));
+    if (isToday) li.appendChild(el('em', '', 'Today'));
+    hoursList.appendChild(li);
   });
 
-  // Feature 2: booking form
-  const makeSel = document.querySelector('#book-form select[name="Car make"]');
-  (site.makes || []).forEach((m) => { const o = el('option', '', m); o.value = m; makeSel.appendChild(o); });
-  const checks = document.getElementById('service-checks');
-  svc.forEach((s) => {
-    const l = el('label', 'chk');
-    const i = document.createElement('input');
-    i.type = 'checkbox'; i.name = 'svc'; i.value = s.id;
-    l.append(i, document.createTextNode(' ' + s.name));
+  // Hero trust strip
+  const trust = $('trust');
+  const trustItems = [];
+  if (todayLine) trustItems.push({ icon: 'clock', text: todayLine.closes ? `Open today till ${todayLine.closes}` : 'Closed today, book for tomorrow' });
+  (site.trust || []).forEach((t) => trustItems.push(t));
+  trustItems.forEach((t) => { const li = el('li'); li.append(icon(t.icon || 'check'), el('span', '', t.text)); trust.appendChild(li); });
+  const makes = (site.makes || []).filter((m) => m !== 'Other');
+  if (makes.length) $('makes').textContent = makes.length > 1 ? `${makes.slice(0, -1).join(', ')} and ${makes[makes.length - 1]}` : makes[0];
+
+  // Feature 1: services as photo cards. "Add to job card" ticks the service in the booking form.
+  const svc = site.services || [];
+  const list = $('service-list');
+  const checks = $('service-checks');
+  const boxes = {};
+  const addBtns = {};
+  svc.forEach((s, i) => {
+    const c = el('article', 'svc reveal');
+    const fig = el('figure', 'svc-media media');
+    if (s.img) fig.appendChild(photo({ src: s.img, alt: s.alt }, [600, 1000], i === 0 ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 33vw, (min-width: 640px) 50vw, 100vw', { w: 1000, h: 700 }));
+    const body = el('div', 'svc-body');
+    const price = el('p', 'price');
+    price.append(el('span', '', 'From'), el('b', '', money(s.from)));
+    if (s.unit) price.appendChild(el('span', '', s.unit));
+    body.append(price, el('h3', '', s.name), el('p', 'svc-note', s.note));
+    const add = el('button', 'svc-add');
+    add.type = 'button';
+    add.setAttribute('aria-pressed', 'false');
+    add.append(icon('plus'), el('span', '', 'Add to job card'));
+    add.addEventListener('click', () => { const b = boxes[s.id]; b.checked = !b.checked; b.dispatchEvent(new Event('change')); });
+    addBtns[s.id] = add;
+    body.appendChild(add);
+    c.append(fig, body);
+    list.appendChild(c);
+
+    // the matching chip in the job card
+    const l = el('label', 'chip');
+    const inp = document.createElement('input');
+    inp.type = 'checkbox'; inp.name = 'svc'; inp.value = s.id;
+    inp.addEventListener('change', () => {
+      const on = inp.checked;
+      add.setAttribute('aria-pressed', String(on));
+      add.lastChild.textContent = on ? 'On your job card' : 'Add to job card';
+      add.firstChild.firstChild.setAttribute('href', on ? '#i-check' : '#i-plus');
+      if (on) $('book-err').hidden = true;
+    });
+    boxes[s.id] = inp;
+    l.append(inp, el('span', '', s.name));
     checks.appendChild(l);
   });
+
+  // Feature 2: booking form (job card) that opens WhatsApp
+  const makeSel = document.querySelector('#book-form select[name="Car make"]');
+  (site.makes || []).forEach((m) => { const o = el('option', '', m); o.value = m; makeSel.appendChild(o); });
   const day = document.querySelector('#book-form input[type="date"]');
   const t = new Date();
   day.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
-  document.getElementById('book-form').addEventListener('submit', (e) => {
+  $('jc-date').textContent = t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const showErr = (box, msg, field) => { box.textContent = msg; box.hidden = false; if (field) field.focus(); };
+  $('book-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const f = e.target;
+    const err = $('book-err');
+    const bad = [...f.querySelectorAll('input[required]:not([type=radio]), select[required]')].find((i) => !i.checkValidity());
+    if (bad) return showErr(err, `Please fill in "${bad.name}".`, bad);
     const picked = [...f.querySelectorAll('input[name="svc"]:checked')].map((i) => i.value);
-    const err = document.getElementById('book-err');
-    err.hidden = picked.length > 0;
-    if (!picked.length) return;
+    if (!picked.length) return showErr(err, 'Please choose at least one service.', f.querySelector('input[name="svc"]'));
+    err.hidden = true;
     const g = (n) => (new FormData(f).get(n) || '').toString().trim();
     const text = [
       `Booking request for ${site.name}`,
@@ -112,44 +154,151 @@
     window.open(wa(text), '_blank', 'noopener');
   });
 
-  // Feature 3: oil change reminder
+  // Feature 3: oil change reminder as a dashboard gauge
   const interval = Number(site.oilIntervalKm) || 5000;
-  const num = (id) => Number(document.getElementById(id).value.replace(/[^\d]/g, ''));
-  document.getElementById('oil-form').addEventListener('submit', (e) => {
-    e.preventDefault();
+  const max = interval * 1.2;
+  $('oil-interval').textContent = fmt(interval);
+  const CX = 160, CY = 160, R = 122, A0 = -120, SWEEP = 240;
+  const ang = (v) => A0 + SWEEP * Math.min(Math.max(v / max, 0), 1);
+  const pt = (a, r) => { const rad = (a * Math.PI) / 180; return [CX + r * Math.sin(rad), CY - r * Math.cos(rad)]; };
+  const arc = (v1, v2, r = R) => {
+    const a1 = ang(v1), a2 = ang(v2);
+    if (a2 - a1 < 0.01) return '';
+    const [x1, y1] = pt(a1, r), [x2, y2] = pt(a2, r);
+    return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${a2 - a1 > 180 ? 1 : 0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  };
+  $('g-track').setAttribute('d', arc(0, max));
+  $('g-warn').setAttribute('d', arc(interval - interval * 0.1, interval));
+  $('g-bad').setAttribute('d', arc(interval, max));
+  const ticks = $('g-ticks');
+  const step = interval / 10;
+  for (let v = 0; v <= max + 0.1; v += step) {
+    const major = Math.round(v / step) % 2 === 0;
+    const a = ang(v);
+    const [x1, y1] = pt(a, R - (major ? 22 : 14)), [x2, y2] = pt(a, R - 8);
+    const ln = document.createElementNS(SVG, 'line');
+    ln.setAttribute('x1', x1.toFixed(1)); ln.setAttribute('y1', y1.toFixed(1));
+    ln.setAttribute('x2', x2.toFixed(1)); ln.setAttribute('y2', y2.toFixed(1));
+    ln.setAttribute('class', major ? 'g-tick major' : 'g-tick');
+    ticks.appendChild(ln);
+    if (major) {
+      const [tx, ty] = pt(a, R - 38);
+      const tx2 = document.createElementNS(SVG, 'text');
+      tx2.setAttribute('x', tx.toFixed(1)); tx2.setAttribute('y', (ty + 6).toFixed(1));
+      tx2.setAttribute('text-anchor', 'middle'); tx2.setAttribute('class', 'g-num');
+      tx2.textContent = String(Math.round(v / 100) / 10).replace(/\.0$/, '');
+      ticks.appendChild(tx2);
+    }
+  }
+  const needle = $('g-needle'), fill = $('g-fill'), gauge = $('gauge');
+  const setNeedle = (v) => { needle.style.transform = `rotate(${ang(v)}deg)`; };
+  setNeedle(0);
+  const num = (id) => { const s = $(id).value.replace(/[^\d]/g, ''); return s === '' ? null : Number(s); };
+  const oilText = $('oil-text'), oilBook = $('oil-book'), read = $('g-read'), unit = $('g-unit');
+  const updateOil = () => {
     const last = num('oil-last'), now = num('oil-now');
-    const out = document.getElementById('oil-result'), txt = document.getElementById('oil-text');
-    const bar = document.getElementById('oil-bar'), btn = document.getElementById('oil-book');
-    out.hidden = false;
-    if (!(now >= last)) {
-      bar.style.width = '0'; btn.hidden = true;
-      txt.textContent = 'The current km must be the same as or higher than the km at the last oil change.';
-      return;
+    gauge.classList.remove('is-warn', 'is-bad');
+    if (last == null || now == null) {
+      setNeedle(0); fill.setAttribute('d', ''); read.textContent = '- - -'; unit.textContent = 'km left';
+      oilText.textContent = 'Enter both readings and the needle moves.'; oilBook.hidden = true; return;
+    }
+    if (now < last) {
+      setNeedle(0); fill.setAttribute('d', ''); read.textContent = 'Check'; unit.textContent = 'the readings';
+      oilText.textContent = 'The km now must be the same as or higher than the km at the last oil change.'; oilBook.hidden = true; return;
     }
     const used = now - last, left = interval - used;
-    bar.className = left <= 0 ? 'bad' : left <= 500 ? 'warn' : '';
-    bar.style.width = Math.min(100, Math.round((used / interval) * 100)) + '%';
-    txt.textContent = left > 0
-      ? `${left.toLocaleString('en-US')} km left until your next oil change (due at ${(last + interval).toLocaleString('en-US')} km). Interval: every ${interval.toLocaleString('en-US')} km.`
-      : `Your oil change is overdue by ${(-left).toLocaleString('en-US')} km. Please book it soon.`;
-    btn.hidden = false;
-    btn.href = wa(`Hello ${site.name}, I would like to book an oil change. My last change was at ${last} km and the car is now at ${now} km.`);
-  });
+    setNeedle(used);
+    fill.setAttribute('d', arc(0, Math.min(used, max)));
+    if (left <= 0) gauge.classList.add('is-bad'); else if (left <= interval * 0.1) gauge.classList.add('is-warn');
+    read.textContent = fmt(Math.abs(left));
+    unit.textContent = left > 0 ? 'km left' : 'km overdue';
+    oilText.textContent = left > 0
+      ? `${fmt(left)} km to go. Next oil change due at ${fmt(last + interval)} km on your meter.`
+      : `Your oil change is overdue by ${fmt(-left)} km. Book it soon to protect the engine.`;
+    oilBook.hidden = false;
+    oilBook.href = wa(`Hello ${site.name}, I would like to book an oil change. My last change was at ${fmt(last)} km and the car is now at ${fmt(now)} km.`);
+  };
+  ['oil-last', 'oil-now'].forEach((id) => $(id).addEventListener('input', updateOil));
+  $('oil-form').addEventListener('submit', (e) => { e.preventDefault(); updateOil(); });
 
   // Promises and reviews
-  const pl = document.getElementById('promise-list');
-  (site.promises || []).forEach((p) => { const c = el('div', 'card promise'); c.append(el('h3', '', p.title), el('p', '', p.text)); pl.appendChild(c); });
-  const rl = document.getElementById('review-list');
-  (site.reviews || []).forEach((r) => { const c = el('blockquote', 'card review'); c.style.margin = '0'; c.append(el('p', '', '"' + r.text + '"'), el('span', '', r.name + ' (sample review: replace with a real one)')); rl.appendChild(c); });
+  const pl = $('promise-list');
+  (site.promises || []).forEach((p) => {
+    const li = el('li', 'promise');
+    const ic = el('span', 'promise-ico'); ic.appendChild(icon(p.icon || 'check'));
+    const tx = el('div'); tx.append(el('h3', '', p.title), el('p', '', p.text));
+    li.append(ic, tx); pl.appendChild(li);
+  });
+  const starRow = (n) => {
+    const s = document.createElementNS(SVG, 'svg');
+    s.setAttribute('viewBox', '0 0 120 22'); s.setAttribute('class', 'stars'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${n} out of 5 stars`);
+    for (let i = 0; i < 5; i++) {
+      const p = document.createElementNS(SVG, 'path');
+      p.setAttribute('d', 'M11 1.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L11 16.4l-5.9 3.1 1.2-6.5L1.5 8.4l6.6-.9z');
+      p.setAttribute('transform', `translate(${i * 24} 0)`);
+      p.setAttribute('class', i < n ? 'on' : 'off');
+      s.appendChild(p);
+    }
+    return s;
+  };
+  const rl = $('review-list');
+  (site.reviews || []).forEach((r) => {
+    const c = el('figure', 'review');
+    const bq = el('blockquote', '', r.text);
+    const cap = el('figcaption');
+    cap.append(el('strong', '', r.name), el('span', '', r.car || ''), el('small', '', 'Sample review: replace with a real one'));
+    c.append(starRow(Math.max(0, Math.min(5, Number(r.stars) || 5))), bq, cap);
+    rl.appendChild(c);
+  });
+  const slide = (dir) => {
+    const card = rl.querySelector('.review');
+    const by = card ? card.getBoundingClientRect().width + 16 : rl.clientWidth;
+    rl.scrollBy({ left: dir * by, behavior: reduced ? 'auto' : 'smooth' });
+  };
+  $('rev-prev').addEventListener('click', () => slide(-1));
+  $('rev-next').addEventListener('click', () => slide(1));
 
   // Forms with data-whatsapp send every filled field as one WhatsApp message.
   document.querySelectorAll('form[data-whatsapp]').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const err = form.querySelector('.err');
+      const bad = [...form.querySelectorAll('[required]')].find((i) => !i.value.trim());
+      if (bad) return showErr(err, `Please fill in "${bad.name}".`, bad);
+      err.hidden = true;
       const lines = [...new FormData(form)].filter(([, v]) => String(v).trim()).map(([k, v]) => `${k}: ${v}`);
       window.open(wa(`${form.dataset.whatsapp}\n${lines.join('\n')}`), '_blank', 'noopener');
     });
   });
+
+  // Sticky header and floating button appear after the hero
+  const bar = $('bar'), fab = $('fab'), hero = $('top');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => {
+      const past = !en.isIntersecting;
+      bar.classList.toggle('show', past);
+      fab.classList.toggle('show', past);
+    }, { rootMargin: '-35% 0px 0px 0px' }).observe(hero);
+  } else { bar.classList.add('show'); fab.classList.add('show'); }
+
+  // Reveal on scroll; the gauge does a start-up sweep the first time it is seen
+  const revealEls = document.querySelectorAll('.reveal');
+  if (!reduced && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach((n) => io.observe(n));
+    let swept = false;
+    new IntersectionObserver(([en], obs) => {
+      if (!en.isIntersecting || swept) return;
+      swept = true; obs.disconnect();
+      if (num('oil-last') != null) return;
+      gauge.classList.add('sweep');
+      setNeedle(max);
+      setTimeout(() => { if (num('oil-last') == null && num('oil-now') == null) setNeedle(0); gauge.classList.remove('sweep'); }, 900);
+    }, { threshold: 0.6 }).observe(gauge);
+  }
 
   window.SITE_LIVE = site;
 })();
