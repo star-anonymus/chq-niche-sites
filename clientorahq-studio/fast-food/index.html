@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smash &amp; Crunch</title>
+<meta name="description" content="Burgers, pizza, broast, shawarma and rolls. Menu, deals, combo builder and WhatsApp ordering. Demo website by ClientoraHQ Studio.">
+<meta name="theme-color" content="#1E0F0B">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://videos.pexels.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Bowlby+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 9 19.1z"/><path d="M9.3 8.6c.2 2.6 2.4 4.9 5.1 5.3l1-1.3-1.9-.9-.8.8a4.4 4.4 0 0 1-2.3-2.3l.8-.8-.9-1.9z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 4.7 4.7L14 12l4 1.5V17a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-scooter" viewBox="0 0 24 24"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M15 17l-2-8h-3M13 9h3l2.5 5.5"/><path d="M3 11h6v3H4.5z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.1 0-3.4 2.6-5.2 3.6-8.4 1.9 1.3 2.6 3 2.6 4.6 1-.6 1.6-1.6 1.7-3 2.2 1.8 3.6 4.3 3.6 6.8 0 3.5-2.6 6.1-5 6.1z"/><path d="M12 21c-1.5 0-2.6-1.1-2.6-2.6 0-1.6 1.4-2.4 2-3.9 1.4 1 2.4 2.2 2.4 3.9 0 1.5-.8 2.6-1.8 2.6z"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12h-11z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar" aria-label="Site">
+  <div class="wrap bar-in">
+    <a class="bar-name" href="#top" data-field="name">Smash &amp; Crunch</a>
+    <nav class="bar-links" aria-label="Sections"><a href="#menu">Menu</a><a href="#combo">Combo</a><a href="#visit">Order info</a></nav>
+    <a class="btn btn-sm btn-primary" data-link="whatsapp" href="#"><svg class="ic"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
+  </div>
+</header>
+
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="hero-photo" data-video="hero"><img id="hero-img" alt="" width="1600" height="1067" fetchpriority="high" decoding="async"><video class="bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-place"><svg class="ic"><use href="#i-pin"/></svg><span><span data-field="kind">Burgers, pizza, broast and rolls</span> in <span data-field="city">your city</span></span></p>
+      <h1 id="hero-h" data-field="name">Smash &amp; Crunch</h1>
+      <p class="hero-promise" data-field="promise">Order on WhatsApp in a minute, we bring it to your door.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#menu"><svg class="ic"><use href="#i-bag"/></svg><span>Start an order</span></a>
+        <a class="btn btn-ghost" data-link="call" href="#"><svg class="ic"><use href="#i-phone"/></svg><span>Call <span data-field="phone">0300</span></span></a>
+      </div>
+      <div class="proof" id="proof"></div>
+      <ul class="trust" id="trust"></ul>
+    </div>
+
+    <article class="ticket" id="dod" aria-labelledby="dod-h">
+      <div class="ticket-ph"><img id="dod-img" alt="" width="800" height="560" decoding="async"></div>
+      <div class="ticket-body">
+        <p class="ticket-tag"><svg class="ic"><use href="#i-flame"/></svg>Deal of the day</p>
+        <h2 id="dod-h"></h2>
+        <p class="ticket-desc" id="dod-desc"></p>
+        <div class="ticket-foot">
+          <p class="ticket-price"><s id="dod-was"></s><strong id="dod-price"></strong></p>
+          <button type="button" class="btn btn-dark" id="dod-add"><svg class="ic"><use href="#i-plus"/></svg><span>Add to order</span></button>
+        </div>
+        <p class="ticket-ends" id="dod-ends" aria-live="off"></p>
+      </div>
+    </article>
+  </div>
+  <nav class="rail wrap" aria-label="Menu categories" id="rail"></nav>
+</section>
+
+<main id="main">
+  <section class="sec menu-sec" id="menu" aria-labelledby="menu-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="menu-h">The menu</h2>
+        <p class="head-sub">Prices in PKR. Tap Add, then send the whole order on WhatsApp.</p>
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Menu categories"></div>
+      <div class="menu-grid">
+        <figure class="ph menu-photo" id="menu-photo"><img id="menu-img" alt="" width="1000" height="1000" loading="lazy" decoding="async"><figcaption id="menu-cap"></figcaption></figure>
+        <div id="menu-list" class="menu-list" role="tabpanel" aria-labelledby="menu-h"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec combo-sec" id="combo" aria-labelledby="combo-h">
+    <div class="wrap">
+      <div class="head head-light">
+        <h2 id="combo-h">Build your combo</h2>
+        <p class="head-sub">One burger, one side, one drink. Pick yours and see the price drop.</p>
+      </div>
+      <div class="combo">
+        <div class="tray" aria-live="polite">
+          <div class="tray-slots">
+            <figure class="slot"><span class="ph"><img data-combo="burger" alt="" width="400" height="400" loading="lazy" decoding="async"></span><figcaption id="slot-burger"></figcaption></figure>
+            <figure class="slot"><span class="ph"><img data-combo="side" alt="" width="400" height="400" loading="lazy" decoding="async"></span><figcaption id="slot-side"></figcaption></figure>
+            <figure class="slot"><span class="ph"><img data-combo="drink" alt="" width="400" height="400" loading="lazy" decoding="async"></span><figcaption id="slot-drink"></figcaption></figure>
+          </div>
+          <div class="tray-price">
+            <p><s id="combo-was"></s><strong id="combo-price">Rs 0</strong></p>
+            <p class="save" id="combo-save"></p>
+          </div>
+          <button type="button" class="btn btn-primary btn-wide" id="combo-add"><svg class="ic"><use href="#i-plus"/></svg><span>Add combo to order</span></button>
+        </div>
+        <form class="combo-form" id="combo-form" onsubmit="return false">
+          <fieldset><legend>Burger</legend><div class="chips" id="pick-burger"></div></fieldset>
+          <fieldset><legend>Side</legend><div class="chips" id="pick-side"></div></fieldset>
+          <fieldset><legend>Drink</legend><div class="chips" id="pick-drink"></div></fieldset>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec kitchen" id="kitchen" aria-labelledby="kt-h">
+    <div class="wrap kitchen-grid">
+      <figure class="ph kt-big" data-video="kitchen"><img data-img="kitchen" data-w="1000" alt="" width="1000" height="1250" loading="lazy" decoding="async"><video class="bg-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption class="kt-cap">Fries go in the fryer when your order comes in</figcaption></figure>
+      <div class="kt-copy">
+        <h2 id="kt-h">Hot from our kitchen, not a warmer</h2>
+        <ul id="about-list" class="ticks"></ul>
+        <div class="kt-pair">
+          <figure class="ph"><img data-img="plate" data-w="600" alt="" width="600" height="450" loading="lazy" decoding="async"></figure>
+          <figure class="ph"><img data-img="fries2" data-w="600" alt="" width="600" height="450" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec reviews-sec" id="reviews" aria-labelledby="rv-h">
+    <div class="wrap">
+      <div class="head head-row">
+        <h2 id="rv-h">What customers say</h2>
+        <div class="car-btns">
+          <button type="button" class="round" id="rv-prev" aria-label="Previous review"><svg class="ic"><use href="#i-left"/></svg></button>
+          <button type="button" class="round" id="rv-next" aria-label="Next review"><svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div id="review-list" class="reviews" tabindex="0" aria-label="Reviews"></div>
+    </div>
+  </section>
+
+  <section class="sec visit" id="visit" aria-labelledby="ct-h">
+    <div class="wrap visit-grid">
+      <div class="visit-info">
+        <h2 id="ct-h">Delivery, pickup and hours</h2>
+        <ul class="facts" id="facts"></ul>
+        <p class="addr"><svg class="ic"><use href="#i-pin"/></svg><span id="addr">Address</span></p>
+        <ul id="hours" class="hours"></ul>
+        <p class="contact-line"><a data-link="call" href="#"><svg class="ic"><use href="#i-phone"/></svg><span data-field="phone">Phone</span></a><span id="email-line"><a data-link="email" href="#"><span data-field="email">Email</span></a></span></p>
+        <p><a class="btn btn-outline" id="map-link" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-map"/></svg><span>Open in Google Maps</span></a></p>
+      </div>
+      <form class="enquiry" data-whatsapp="Party or office order enquiry from the website" novalidate>
+        <h3>Party or office order?</h3>
+        <p class="fine">Birthdays, office lunches, cricket nights. Tell us the numbers and we reply with a quote on WhatsApp.</p>
+        <label class="fld">Your name <input name="Name" required autocomplete="name" data-err="your name"></label>
+        <div class="row2">
+          <label class="fld">People <input name="People" inputmode="numeric" placeholder="20"></label>
+          <label class="fld">Date <input name="Date" type="date"></label>
+        </div>
+        <label class="fld">What you need <textarea name="Order" required rows="3" placeholder="Pizzas, zinger burgers, drinks..." data-err="what you need"></textarea></label>
+        <button class="btn btn-primary btn-wide" type="submit"><svg class="ic"><use href="#i-chat"/></svg><span>Send on WhatsApp</span></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-name" data-field="name">Smash &amp; Crunch</p>
+    <p>Website by ClientoraHQ Studio</p>
+    <p class="small">Demo website: details are samples</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn btn-ghost-d" data-link="call" href="#"><svg class="ic"><use href="#i-phone"/></svg><span>Call</span></a>
+  <a class="btn btn-primary" data-link="whatsapp" href="#"><svg class="ic"><use href="#i-chat"/></svg><span>WhatsApp us</span></a>
+</div>
+
+<div class="cartbar" id="cartbar" hidden>
+  <button type="button" class="btn btn-primary btn-wide cartbar-btn" id="cart-open" aria-controls="sheet" aria-expanded="false">
+    <svg class="ic"><use href="#i-bag"/></svg><span id="cart-count">0 items</span><strong id="cart-total">Rs 0</strong><span class="cb-go">View order</span>
+  </button>
+</div>
+
+<div class="sheet-wrap" id="sheet-wrap" hidden>
+  <div class="sheet-bg" id="sheet-bg"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h">
+    <div class="sheet-head">
+      <h2 id="sheet-h">Your order</h2>
+      <button type="button" class="round" id="sheet-close" aria-label="Close order"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <ul class="lines" id="lines"></ul>
+    <form id="order-form" class="order-form" novalidate>
+      <div class="seg" role="radiogroup" aria-label="Delivery or pickup">
+        <label><input type="radio" name="mode" value="Delivery" checked><span><svg class="ic"><use href="#i-scooter"/></svg>Delivery</span></label>
+        <label><input type="radio" name="mode" value="Pickup"><span><svg class="ic"><use href="#i-bag"/></svg>Pickup</span></label>
+      </div>
+      <div class="free" id="free"><p id="free-txt"></p><span class="free-bar"><i id="free-fill"></i></span></div>
+      <label class="fld" id="addr-fld">Delivery address <textarea id="o-addr" rows="2" autocomplete="street-address" placeholder="House, street, block, area"></textarea></label>
+      <div class="row2">
+        <label class="fld">Your name <input id="o-name" autocomplete="name"></label>
+        <label class="fld"><span>Note <span class="opt">(optional)</span></span><input id="o-note" placeholder="Extra spicy, no onion"></label>
+      </div>
+      <dl class="sum">
+        <div><dt>Food</dt><dd id="s-food">Rs 0</dd></div>
+        <div id="s-del-row"><dt>Delivery</dt><dd id="s-del">Rs 0</dd></div>
+        <div class="sum-total"><dt>Total</dt><dd id="s-total">Rs 0</dd></div>
+      </dl>
+      <p class="err" id="o-err" role="alert" hidden></p>
+      <button class="btn btn-primary btn-wide" type="submit"><svg class="ic"><use href="#i-chat"/></svg><span>Send order on WhatsApp</span></button>
+      <p class="fine">We confirm the total and time on WhatsApp. Pay cash on delivery or by bank transfer.</p>
+      <button type="button" class="link" id="cart-clear">Clear order</button>
+    </form>
+  </section>
+</div>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

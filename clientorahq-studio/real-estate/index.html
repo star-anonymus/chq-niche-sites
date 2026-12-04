@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property Advisors</title>
+<meta name="description" content="Property dealer website: buy, sell and rent plots, houses and apartments. Demo website by ClientoraHQ Studio.">
+<meta name="theme-color" content="#0e2a22">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://videos.pexels.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 9.5c.3 1.8 1.7 3.4 3.6 4l1-1.1 1.9.8-.3 1.5c-3.3.2-6.6-2.9-6.6-6.3l1.5-.3.8 1.9z"/></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-area" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path d="M9 9h6v6H9z"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V7M3 13h18v5M21 13v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="10.5" r="1.8"/></symbol>
+    <symbol id="i-bath" viewBox="0 0 24 24"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l2 2M14 8l2 2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17z"/><path d="M4 6.5l8 6.5 8-6.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar" aria-label="Site header">
+  <div class="bar-in">
+    <a class="bar-name" href="#top" data-field="name">Property Advisors</a>
+    <nav class="bar-nav" aria-label="Sections">
+      <a href="#listings">Properties</a><a href="#tools">Calculators</a><a href="#sell">Sell or rent out</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-wa btn-sm" data-link="whatsapp" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <img class="hero-img" id="hero-img" src="https://images.unsplash.com/photo-1746787752295-197a929ab487?w=1600&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1746787752295-197a929ab487?w=600&q=70&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1746787752295-197a929ab487?w=1000&q=70&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1746787752295-197a929ab487?w=1600&q=70&auto=format&fit=crop 1600w" sizes="100vw" width="1600" height="1067" alt="A modern two-storey family house with a wide front lawn" fetchpriority="high" decoding="async">
+  <video class="hero-vid" id="hero-vid" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1746787752295-197a929ab487?w=1600&q=70&auto=format&fit=crop" aria-hidden="true" tabindex="-1"></video>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-top wrap">
+    <span class="mark" aria-hidden="true"><svg class="ic"><use href="#i-home"/></svg></span>
+    <span class="hero-brand" data-field="name">Property Advisors</span>
+    <a class="hero-call" data-link="call" href="#"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><span data-field="phone">Phone</span></a>
+  </div>
+  <div class="hero-body wrap">
+    <p class="hero-where"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Property dealers in <span data-field="city">City</span></p>
+    <h1 id="hero-title" data-field="name">Property Advisors</h1>
+    <p class="hero-tag" data-field="tagline">Plots, houses and apartments</p>
+    <p class="hero-promise" data-field="promise"></p>
+    <p class="actions">
+      <a class="btn btn-wa" data-link="whatsapp" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Message on WhatsApp</a>
+      <a class="btn btn-ghost" data-link="call" href="#"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg>Call now</a>
+    </p>
+    <ul class="proof" id="proof" aria-label="At a glance"></ul>
+    <ul class="trust" id="trust"></ul>
+  </div>
+
+  <form class="finder wrap" id="finder" aria-label="Search properties">
+    <div class="finder-in">
+      <div class="seg" role="group" aria-label="Buy or rent">
+        <button type="button" class="seg-btn on" data-mode="buy" aria-pressed="true">Buy</button>
+        <button type="button" class="seg-btn" data-mode="rent" aria-pressed="false">Rent</button>
+      </div>
+      <label class="fld">Property type<select id="f-type"><option value="">All types</option></select></label>
+      <label class="fld">Society<select id="f-soc"><option value="">All societies</option></select></label>
+      <label class="fld">Budget<select id="f-budget"></select></label>
+      <button class="btn btn-gold finder-go" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Show properties</button>
+    </div>
+  </form>
+</section>
+
+<main id="main">
+  <section id="listings" class="sec wrap" aria-labelledby="l-title">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Properties</p>
+        <h2 id="l-title">Homes, plots and rentals</h2>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+    <p class="note">Sample listings: they show how your own properties will look.</p>
+    <div id="cards" class="grid-props"></div>
+    <div id="none" class="empty" hidden>
+      <p>No sample listing matches these filters. We may still have it: ask us on WhatsApp.</p>
+      <button type="button" class="btn btn-line" id="reset">Clear filters</button>
+    </div>
+  </section>
+
+  <section id="tools" class="sec-dark" aria-labelledby="t-title">
+    <div class="wrap sec">
+      <p class="eyebrow on-dark">Calculators</p>
+      <h2 id="t-title">Size and price helper</h2>
+      <p class="lede">Convert marla, kanal and square feet, and get a rough monthly instalment before you visit.</p>
+      <div class="tools">
+        <form class="panel reveal" id="conv" onsubmit="return false">
+          <h3>Area converter</h3>
+          <div class="row">
+            <label class="fld">Size<input id="c-val" type="number" inputmode="decimal" min="0" step="any" value="5"></label>
+            <label class="fld">Unit<select id="c-unit"><option value="marla">Marla</option><option value="kanal">Kanal</option><option value="sqft">Sq ft</option></select></label>
+          </div>
+          <dl class="out" id="c-out" aria-live="polite"></dl>
+          <p class="fine">1 marla = 272.25 sq ft, 1 kanal = 20 marla. Some societies measure slightly differently, so confirm on the file.</p>
+        </form>
+        <form class="panel reveal" id="inst" onsubmit="return false">
+          <div class="panel-head"><h3>Monthly instalment</h3><span class="badge-est">Estimate only</span></div>
+          <label class="fld">Price (Rs)<input id="i-price" type="number" inputmode="numeric" min="0" step="any" value="21500000"></label>
+          <div class="row">
+            <label class="fld">Down payment %<input id="i-down" type="number" inputmode="decimal" min="0" max="100" step="any" value="30"></label>
+            <label class="fld">Years<input id="i-years" type="number" inputmode="numeric" min="1" max="30" step="1" value="5"></label>
+          </div>
+          <label class="fld">Yearly profit rate % (optional)<input id="i-rate" type="number" inputmode="decimal" min="0" max="60" step="any" value="0"></label>
+          <div class="big" id="i-big" aria-live="polite"></div>
+          <dl class="out" id="i-out"></dl>
+          <p class="fine"><strong>Estimate only.</strong> This is not an offer. Real instalment plans, rates and charges are set by the owner, developer or bank.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="sell" class="sec wrap split" aria-labelledby="s-title">
+    <div class="split-media reveal">
+      <div class="m1 ph-load"><img id="img-interior" width="1000" height="667" loading="lazy" decoding="async" alt=""><video class="m1-vid" id="interior-vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+      <img id="img-poolside" class="m2" width="600" height="400" loading="lazy" decoding="async" alt="">
+    </div>
+    <div class="split-body reveal">
+      <p class="eyebrow">Sell or rent out</p>
+      <h2 id="s-title">List your property with us</h2>
+      <p class="lede">Selling a plot or renting out a house? Fill this in and it opens WhatsApp with every detail ready to send.</p>
+      <form class="form" data-whatsapp="I want to list my property." novalidate>
+        <div class="row">
+          <label class="fld">Owner name<input name="Owner name" required autocomplete="name" data-err="Add the owner's name."></label>
+          <label class="fld">Phone<input name="Phone" type="tel" required autocomplete="tel" inputmode="tel" data-err="Add a phone number with at least 10 digits." data-kind="phone"></label>
+        </div>
+        <div class="row">
+          <label class="fld">I want to<select name="Purpose" required><option>Sell</option><option>Rent out</option></select></label>
+          <label class="fld">Property type<select name="Property type" required><option>House</option><option>Plot</option><option>Apartment</option><option>Shop</option></select></label>
+        </div>
+        <div class="row">
+          <label class="fld">Society<select name="Society" id="l-soc" required></select></label>
+          <label class="fld">Size (e.g. 10 marla)<input name="Size" required data-err="Add the size, for example 10 marla."></label>
+        </div>
+        <label class="fld">Demand (Rs)<input name="Demand" required inputmode="numeric" data-err="Add your demand in rupees."></label>
+        <button class="btn btn-wa btn-block" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="societies" class="socs-band" aria-labelledby="so-title">
+    <img id="img-aerial" class="socs-img" width="1600" height="1067" loading="lazy" decoding="async" alt="">
+    <div class="socs-shade" aria-hidden="true"></div>
+    <div class="wrap sec socs-in">
+      <p class="eyebrow on-dark">Where we work</p>
+      <h2 id="so-title">Societies we cover</h2>
+      <ul class="socs" id="socs"></ul>
+    </div>
+  </section>
+
+  <section id="how" class="sec wrap" aria-labelledby="h-title">
+    <p class="eyebrow">How we work</p>
+    <h2 id="h-title">From first message to handover</h2>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section id="reviews" class="sec-stone" aria-labelledby="r-title">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Reviews</p>
+          <h2 id="r-title">What clients say</h2>
+        </div>
+        <div class="car-nav">
+          <button type="button" class="round" id="rv-prev" aria-label="Previous review"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button type="button" class="round" id="rv-next" aria-label="Next review"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div class="revs" id="revs" tabindex="0" aria-label="Sample reviews"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="sec wrap contact" aria-labelledby="c-title">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2 id="c-title">Visit or contact us</h2>
+      <ul class="clist">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><span data-field="address">Address</span><br><a data-link="map" href="#" target="_blank" rel="noopener">Open in Google Maps</a></span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><a data-link="call" href="#"><span data-field="phone">Phone</span></a></li>
+        <li id="email-line"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><a data-link="email" href="#"><span data-field="email">Email</span></a></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><dl class="hours" id="hours"></dl></li>
+      </ul>
+    </div>
+    <form class="form card-form reveal" data-whatsapp="New enquiry from the website" novalidate>
+      <h3>Send an enquiry</h3>
+      <label class="fld">Your name<input name="Name" required autocomplete="name" data-err="Add your name."></label>
+      <label class="fld">What are you looking for?<textarea name="Message" required data-err="Tell us what you are looking for." placeholder="e.g. 10 marla house to buy, budget 4 crore"></textarea></label>
+      <button class="btn btn-wa btn-block" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</button>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-name" data-field="name">Property Advisors</p>
+    <p>Website by ClientoraHQ Studio</p>
+    <p class="fine">Demo website: details are samples</p>
+  </div>
+</footer>
+<nav class="mbar" id="mbar" aria-label="Quick contact">
+  <a class="mbar-call" data-link="call" href="#"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg>Call</a>
+  <a class="mbar-wa" data-link="whatsapp" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a>
+</nav>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
