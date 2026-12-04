@@ -277,3 +277,30 @@
 
   window.SITE_LIVE = site;
 })();
+
+// When the link names another city (?city=Karachi), the demo's own sample places (an address or a review
+// "from Rawalpindi") must not show the demo city: they read as the link's city instead (4 Dec 2026).
+(function () {
+  var city = (new URLSearchParams(location.search).get('city') || '').trim();
+  if (!city || /^(rawalpindi|islamabad)$/i.test(city)) return;
+  var rx = /\b(Rawalpindi|Islamabad)(\s*(\/|and|&|,)\s*(Rawalpindi|Islamabad))?\b/g;
+  function fix(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.parentNode && /^(SCRIPT|STYLE|NOSCRIPT)$/.test(node.parentNode.nodeName)) continue;
+      if (rx.test(node.nodeValue)) { rx.lastIndex = 0; node.nodeValue = node.nodeValue.replace(rx, city); }
+      rx.lastIndex = 0;
+    }
+    var t = document.title.replace(rx, city);
+    if (t !== document.title) document.title = t;
+  }
+  function start() {
+    fix(document.body);
+    // Tabs, carousels and forms render text later: fix what they add too
+    new MutationObserver(function (list) {
+      list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) fix(n); else if (n.nodeType === 3 && n.parentNode) fix(n.parentNode); }); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
