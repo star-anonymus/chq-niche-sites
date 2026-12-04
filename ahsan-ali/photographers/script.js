@@ -9,16 +9,35 @@
     if (v) site[key] = v;
   }
 
-  if (q.get('phone')) {
-    const digits = site.phone.replace(/\D/g, '');
-    if (digits.startsWith('00')) {
-      site.whatsapp = digits.slice(2);
-    } else if (digits.startsWith('0')) {
-      site.whatsapp = '92' + digits.slice(1);
-    } else {
-      site.whatsapp = digits;
+  const normalizePhone = (raw) => {
+    const digits = String(raw || '').replace(/\D/g, '');
+    if (/^03\d{9}$/.test(digits)) {
+      return { valid: true, whatsapp: '92' + digits.slice(1), tel: digits };
     }
+    if (/^3\d{9}$/.test(digits)) {
+      return { valid: true, whatsapp: '92' + digits, tel: '0' + digits };
+    }
+    if (/^92\d{10}$/.test(digits)) {
+      return { valid: true, whatsapp: digits, tel: '+' + digits };
+    }
+    if (/^0092\d{10}$/.test(digits)) {
+      const normalized = digits.slice(2);
+      return { valid: true, whatsapp: normalized, tel: '+' + normalized };
+    }
+    return { valid: false, whatsapp: '', tel: '' };
+  };
+
+  let phoneCheck = normalizePhone(site.phone);
+  if (q.get('phone')) {
+    if (phoneCheck.valid) {
+      site.whatsapp = phoneCheck.whatsapp;
+    } else {
+      site.whatsapp = '';
+    }
+  } else if (!phoneCheck.valid && site.whatsapp) {
+    phoneCheck = normalizePhone(site.whatsapp);
   }
+  const hasValidPhone = phoneCheck.valid && Boolean(site.whatsapp);
 
   // Apply theme colors before inserting dynamic grids
   if (site.colors) {
@@ -37,29 +56,50 @@
       .replace(/\{city\}/g, site.city)
       .replace(/\{phone\}/g, site.phone);
 
-  site.address = fillTokens(site.address);
+  site.address = q.get('city') && !q.get('address') ? site.city : fillTokens(site.address);
   document.title = `${site.name} · ${site.city}`;
 
   const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) {
-    metaDesc.setAttribute('content', `${site.tagline} in ${site.city}. Book weddings, portraits, product shoots, and events with ${site.name}.`);
-  }
+  const descText = `${site.tagline} in ${site.city}. Book weddings, portraits, product shoots, and events with ${site.name}.`;
+  if (metaDesc) metaDesc.setAttribute('content', descText);
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.setAttribute('content', `${site.name} · ${site.city}`);
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) ogDesc.setAttribute('content', descText);
 
   document.querySelectorAll('[data-field]').forEach((el) => {
     const v = site[el.dataset.field];
     if (v != null) el.textContent = fillTokens(v);
   });
 
-  const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
-  const telHref = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
+  const wa = (text) => (hasValidPhone ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : '#');
+  const telHref = hasValidPhone ? `tel:${phoneCheck.tel}` : '#';
   const cleanEmail = (site.email || '').trim();
   const emailRow = document.getElementById('email-row');
   if (emailRow) emailRow.hidden = !cleanEmail;
+  const phoneRow = document.getElementById('phone-row');
+  if (phoneRow) phoneRow.hidden = !hasValidPhone;
 
   document.querySelectorAll('[data-link]').forEach((a) => {
     const kind = a.dataset.link;
-    if (kind === 'whatsapp') a.href = wa(`Hello ${site.name}, I found you on your website (${site.city}).`);
-    if (kind === 'call') a.href = telHref;
+    if (kind === 'whatsapp') {
+      if (hasValidPhone) {
+        a.href = wa(`Hello ${site.name}, I found you on your website (${site.city}).`);
+        a.hidden = false;
+      } else {
+        a.removeAttribute('href');
+        a.hidden = true;
+      }
+    }
+    if (kind === 'call') {
+      if (hasValidPhone) {
+        a.href = telHref;
+        a.hidden = false;
+      } else {
+        a.removeAttribute('href');
+        a.hidden = true;
+      }
+    }
     if (kind === 'email') {
       if (cleanEmail) {
         a.href = `mailto:${cleanEmail}`;
@@ -96,7 +136,8 @@
   // Google Maps embed synced to resolved address/city
   const mapFrame = document.getElementById('map-embed');
   if (mapFrame) {
-    const mapQuery = site.address || site.city;
+    const hasStreetAddress = site.address && site.address.trim().toLowerCase() !== site.city.trim().toLowerCase();
+    const mapQuery = hasStreetAddress ? site.address : `${site.name} ${site.city}`;
     mapFrame.src = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`;
     mapFrame.title = `${site.name} location map in ${site.city}`;
   }
@@ -347,10 +388,10 @@
       card.className = pkg.featured ? 'pkg-card featured' : 'pkg-card';
 
       const top = document.createElement('div');
-      if (pkg.featured) {
+      if (pkg.badge && String(pkg.badge).trim()) {
         const badge = document.createElement('span');
         badge.className = 'pkg-badge';
-        badge.textContent = 'Most Booked';
+        badge.textContent = pkg.badge.trim();
         top.appendChild(badge);
       }
 
@@ -402,8 +443,12 @@
 
       const waLink = document.createElement('a');
       waLink.className = 'pkg-wa-link';
-      waLink.href = wa(`Hello ${site.name} (${site.city}), I'm interested in the ${pkg.name} package (${pkg.price}).`);
-      waLink.textContent = 'Ask on WhatsApp';
+      if (hasValidPhone) {
+        waLink.href = wa(`Hello ${site.name} (${site.city}), I'm interested in the ${pkg.name} package (${pkg.price}).`);
+        waLink.textContent = 'Ask on WhatsApp';
+      } else {
+        waLink.hidden = true;
+      }
 
       actions.append(selectBtn, waLink);
       card.append(top, actions);
@@ -470,8 +515,11 @@
   // Special Feature 3: Booking Form -> WhatsApp
   const bookingStatus = document.getElementById('booking-status');
   document.querySelectorAll('form[data-whatsapp]').forEach((form) => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn && !hasValidPhone) submitBtn.hidden = true;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!hasValidPhone) return;
       const lines = [...new FormData(form)]
         .filter(([, v]) => String(v).trim())
         .map(([k, v]) => `${k}: ${String(v).trim()}`);

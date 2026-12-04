@@ -22,6 +22,7 @@ body {
   overflow-x: clip;
 }
 body.lb-open { overflow: hidden; }
+[hidden] { display: none !important; }
 
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }

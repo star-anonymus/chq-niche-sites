@@ -4,7 +4,7 @@ window.SITE = {
   name: 'Lens & Light Photography',
   tagline: 'Timeless black & white photography',
   city: 'Rawalpindi',
-  address: 'Studio 14, Bank Road, Saddar, {city}',
+  address: '{city}',
   phone: '03001234567',        // shown on the page and used for the Call button
   whatsapp: '923001234567',    // international format, no + or spaces
   email: '',                   // optional — leave empty to hide the Email line
@@ -208,6 +208,7 @@ window.SITE = {
       summary: 'Complete ceremony & couple portraits',
       eventType: 'Wedding',
       featured: true,
+      badge: '', // optional badge label, e.g. 'Most Booked'
       promise: '',
       included: [
         '8 hours full-day documentary coverage',

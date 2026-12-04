@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreshPress Laundry · Rawalpindi</title>
+<meta name="description" content="Crisp wash, steam press &amp; dry cleaning in Rawalpindi. Calculate your laundry order and book doorstep pickup on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FreshPress Laundry · Rawalpindi">
+<meta property="og:description" content="Crisp wash, steam press &amp; dry cleaning in Rawalpindi. Calculate your laundry order and book doorstep pickup on WhatsApp.">
+<meta property="og:image" content="images/hero.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e7490' stroke-width='2'%3E%3Cpath d='M12 2.5C12 2.5 6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.5-6-11.5z'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="images/hero.webp" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="topbar" aria-label="Primary navigation">
+  <div class="container topbar-inner">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M12 2.5C12 2.5 6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.5-6-11.5z"/>
+        <path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>
+      </svg>
+      <span data-field="name">FreshPress Laundry</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#prices">Prices</a></li>
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#pickup">Pickup</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <img id="hero-img" class="hero-media" src="images/hero.webp" width="1400" height="934" alt="Clean modern laundry room with front-loading washer and dryer" fetchpriority="high" decoding="async">
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="container hero-content">
+    <p class="eyebrow"><span id="hero-eyebrow">Wash, Dry Clean &amp; Steam Press</span> · <span data-field="city">Rawalpindi</span></p>
+    <h1 data-field="name">FreshPress Laundry</h1>
+    <p class="hero-tagline"><span data-field="tagline">Crisp wash, steam press &amp; dry cleaning</span> in <span data-field="city">Rawalpindi</span></p>
+    <div class="actions">
+      <a class="btn btn-primary" data-link="whatsapp" href="#">WhatsApp us</a>
+      <a class="btn btn-outline-light" data-link="call" href="#">Call now</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section id="prices" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Transparent Per-Item Rates</p>
+          <h2>Prices &amp; Order Calculator</h2>
+        </div>
+        <div id="price-filters" class="filter-bar" role="group" aria-label="Filter items by category"></div>
+      </div>
+
+      <div class="calculator-layout">
+        <div id="items-grid" class="items-grid"></div>
+
+        <aside class="order-card" aria-label="Order summary">
+          <div class="order-card-head">
+            <div>
+              <p class="order-kicker">Your Estimate</p>
+              <h3>Order Summary</h3>
+            </div>
+            <button id="clear-order" class="btn-text" type="button" hidden>Clear all</button>
+          </div>
+
+          <div id="order-empty" class="order-empty">
+            <p>Tap <strong>+</strong> on any garment to calculate your laundry total and attach it to a pickup request.</p>
+          </div>
+
+          <ul id="order-lines" class="order-lines" hidden></ul>
+
+          <div class="order-totals">
+            <div class="order-total-row">
+              <span>Total items</span>
+              <strong id="order-count">0</strong>
+            </div>
+            <div class="order-total-row grand">
+              <span>Estimated total</span>
+              <strong id="order-total">PKR 0</strong>
+            </div>
+          </div>
+
+          <div class="order-actions">
+            <a class="btn btn-primary btn-full" href="#pickup">Request Pickup with Order</a>
+            <a id="order-wa-direct" class="btn btn-outline btn-full" href="#" target="_blank" rel="noopener noreferrer" hidden>Send Estimate on WhatsApp</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="section section-tint">
+    <div class="container">
+      <div class="section-head compact">
+        <div>
+          <p class="section-kicker">Simple 4-Step Care</p>
+          <h2>How It Works</h2>
+        </div>
+      </div>
+      <div id="steps-grid" class="steps-grid"></div>
+    </div>
+  </section>
+
+  <section id="why-us" class="section">
+    <div class="container">
+      <div class="section-head compact">
+        <div>
+          <p class="section-kicker">Why Choose <span data-field="name">FreshPress Laundry</span></p>
+          <h2>Clean, Fresh &amp; Reliable</h2>
+        </div>
+      </div>
+      <div id="why-grid" class="why-grid"></div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section section-tint">
+    <div class="container">
+      <div class="section-head compact">
+        <div>
+          <p class="section-kicker">Inside Our Care Process</p>
+          <h2>Gallery</h2>
+        </div>
+        <p class="section-note">Select any photo for a larger view</p>
+      </div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </div>
+  </section>
+
+  <section id="reviews" class="section">
+    <div class="container">
+      <div class="section-head compact">
+        <div>
+          <p class="section-kicker">Customer Feedback</p>
+          <h2>Sample Reviews</h2>
+        </div>
+      </div>
+      <div id="reviews-grid" class="reviews-grid"></div>
+    </div>
+  </section>
+
+  <section id="pickup" class="section section-dark">
+    <div class="container pickup-grid">
+      <div class="pickup-intro">
+        <p class="section-kicker">Doorstep Service</p>
+        <h2>Request a Pickup</h2>
+        <p class="pickup-copy">Enter your pickup address and preferred time in <span data-field="city">Rawalpindi</span>. Your calculated order opens directly in WhatsApp with no forms lost.</p>
+
+        <div class="pickup-summary-box" aria-live="polite">
+          <p class="pickup-summary-label">Attached Order Estimate</p>
+          <p id="pickup-order-summary" class="pickup-summary-text">No items selected yet — general pickup request (<a href="#prices">add items above</a>)</p>
+        </div>
+      </div>
+
+      <form id="pickup-form" class="pickup-form" data-whatsapp="New laundry pickup request">
+        <label for="pickup-address">Pickup Address
+          <input id="pickup-address" name="Pickup Address" type="text" placeholder="House / Flat, Street, Sector or Area" required>
+        </label>
+        <div class="form-row">
+          <label for="pickup-date">Preferred Date
+            <input id="pickup-date" name="Preferred Date" type="date" required>
+          </label>
+          <label for="pickup-slot">Preferred Time
+            <select id="pickup-slot" name="Time Slot" required></select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label for="pickup-name">Your Name <span class="opt">(optional)</span>
+            <input id="pickup-name" name="Name" type="text" placeholder="Your full name">
+          </label>
+          <label for="pickup-notes">Care Notes <span class="opt">(optional)</span>
+            <input id="pickup-notes" name="Notes" type="text" placeholder="e.g. Delicate silk, starch">
+          </label>
+        </div>
+        <button class="btn btn-accent btn-full" type="submit">Send Pickup Request on WhatsApp</button>
+        <p id="pickup-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <p class="section-kicker">Visit &amp; Hours</p>
+        <h2>Shop Details</h2>
+        <dl class="details-list">
+          <div>
+            <dt>Address</dt>
+            <dd data-field="address">Rawalpindi</dd>
+          </div>
+          <div id="phone-row">
+            <dt>Phone</dt>
+            <dd><a class="text-link" data-link="call" href="#"><span data-field="phone">03001234567</span></a></dd>
+          </div>
+          <div id="email-row" hidden>
+            <dt>Email</dt>
+            <dd><a class="text-link" data-link="email" href="#"><span data-field="email"></span></a></dd>
+          </div>
+          <div>
+            <dt>Hours</dt>
+            <dd><ul id="hours" class="hours-list"></ul></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="map-wrap">
+        <iframe id="map-embed" title="Laundry shop location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="about:blank"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong data-field="name">FreshPress Laundry</strong>
+      <span> · <span data-field="city">Rawalpindi</span></span>
+    </div>
+    <ul id="social-links" class="social-links" aria-label="Social links"></ul>
+    <p class="credit">Website by ClientoraHQ Studio</p>
+  </div>
+</footer>
+
+<a class="wa-float" data-link="whatsapp" href="#" aria-label="Chat on WhatsApp">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.8 2 .9 2.1.1.1.1.3 0 .5-.1.2-.2.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.3.7-.2.3.1 1.8.8 2.1 1 .3.2.5.3.6.4.1.2.1.8-.1 1.5z"/>
+  </svg>
+  <span>WhatsApp</span>
+</a>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+  <div class="lightbox-backdrop" data-lb-close></div>
+  <div class="lightbox-shell">
+    <div class="lightbox-top">
+      <p id="lightbox-counter" class="lightbox-counter">1 / 1</p>
+      <button id="lb-close" class="lb-icon-btn" type="button" aria-label="Close full-screen view">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="lightbox-stage">
+      <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="Previous photo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+      <figure class="lightbox-figure">
+        <img id="lb-img" src="" alt="">
+        <figcaption class="lightbox-caption">
+          <span id="lb-tag" class="lb-tag"></span>
+          <strong id="lightbox-title"></strong>
+        </figcaption>
+      </figure>
+      <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="Next photo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
