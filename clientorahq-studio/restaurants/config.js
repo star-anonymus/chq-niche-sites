@@ -30,6 +30,22 @@ window.SITE = {
   // Silent looping clips from Pexels (see CREDITS.md). sd plays on phones, hd on laptops.
   // The photo above with the same name shows first, and stays if the clip cannot play.
   videos: {
+    // Hero playlist (video-kit.js): the clips take turns in the hero, cross-fading every few seconds
+    // 1 chicken tikka over charcoal (same as hero below), 2 a karahi sizzling, 3 a pan on the coals, 4 a busy desi eatery
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/35594347/15083904_640_360_60fps.mp4', hd: 'https://videos.pexels.com/video-files/35594347/15083914_1280_720_60fps.mp4' },
+      { sd: 'https://videos.pexels.com/video-files/40776110/17416911_640_360_30fps.mp4', hd: 'https://videos.pexels.com/video-files/40776110/17416913_1280_720_30fps.mp4' },
+      { sd: 'https://videos.pexels.com/video-files/30088157/12904618_640_360_30fps.mp4', hd: 'https://videos.pexels.com/video-files/30088157/12904623_1280_720_30fps.mp4' },
+      { sd: 'https://videos.pexels.com/video-files/27505039/12155276_640_360_25fps.mp4', hd: 'https://videos.pexels.com/video-files/27505039/12155278_1280_720_25fps.mp4' },
+    ],
+    // Section clips (video-kit.js): each plays over the photo with the same name in images above,
+    // loads only when scrolled near, pauses off screen. Remove a line to keep just the photo.
+    sections: {
+      // "Deals for families and groups": curry served in karahi bowls
+      deals: { sd: 'https://videos.pexels.com/video-files/40342178/17234153_640_360_30fps.mp4', hd: 'https://videos.pexels.com/video-files/40342178/17234168_1280_720_30fps.mp4' },
+      // "Bring the whole family": a family sharing bread at the table
+      booking: { sd: 'https://videos.pexels.com/video-files/36587262/15511668_640_360_25fps.mp4', hd: 'https://videos.pexels.com/video-files/36587262/15511682_1280_720_25fps.mp4' },
+    },
     hero: {
       sd: 'https://videos.pexels.com/video-files/35594347/15083904_640_360_60fps.mp4',
       hd: 'https://videos.pexels.com/video-files/35594347/15083914_1280_720_60fps.mp4',

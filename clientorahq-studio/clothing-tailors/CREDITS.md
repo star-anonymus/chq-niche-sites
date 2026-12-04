@@ -32,4 +32,10 @@ Every video URL lives in `config.js` (`videos`). With reduced motion or data sav
 |---|---|---|
 | Hero: hands stitching fabric on a machine | Pavel Danilyuk | https://www.pexels.com/video/woman-sewing-cloth-with-machine-6460113/ |
 | Workshop: embroidery on a hoop, close-up | 23 Audiovisual | https://www.pexels.com/video/close-up-of-a-woman-working-on-an-embroidery-design-14891239/ |
-| Alternative in config.js (not shown by default): tailor cutting fabric | Tima Miroshnichenko | https://www.pexels.com/video/a-person-cutting-a-fabric-6765465/ |
+| Stitching section, "Your order" card: tailor cutting fabric | Tima Miroshnichenko | https://www.pexels.com/video/a-person-cutting-a-fabric-6765465/ |
+| Hero playlist, clip 2: tailor cutting black fabric with shears | Pavel Danilyuk | https://www.pexels.com/video/tailor-cutting-black-fabric-6459917/ |
+| Hero playlist, clip 3: dressmaker tracing a pattern | Pavel Danilyuk | https://www.pexels.com/video/dressmaker-tracing-pattern-on-fabric-6460176/ |
+| Hero playlist, clip 4: the tailor's work table | Pavel Danilyuk | https://www.pexels.com/video/close-up-of-tailor-s-work-table-6459910/ |
+| Rate card: mannequin with a measuring tape | Pavel Danilyuk | https://www.pexels.com/video/a-mannequin-with-a-tape-measure-around-it-6459952/ |
+
+The hero clip above is clip 1 of the hero playlist (`videos.heroPlaylist`); `video-kit.js` cross-fades between the clips. Section videos are in `videos.sections`.

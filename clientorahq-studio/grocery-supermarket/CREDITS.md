@@ -22,5 +22,10 @@ Clip links live in `config.js` (`videos`). The photo underneath shows first and 
 |---|---|---|
 | Hero: a market stall of tomatoes, beans and coriander | Karma Rayshar | https://www.pexels.com/video/vibrant-vegetable-market-scene-36701227/ |
 | "Packed by hand" tile: groceries packed into a delivery box (its still frame is the tile photo) | cottonbro studio | https://www.pexels.com/video/box-of-groceries-6590938/ |
+| Hero playlist, clip 2: a fruit seller with crates of apples | Prime Media Photography | https://www.pexels.com/video/a-male-vendor-selling-fruits-5709962/ |
+| Hero playlist, clip 3: an indoor fruit and vegetable market | Doğan Alpaslan Demir | https://www.pexels.com/video/vibrant-indoor-farmers-market-with-fresh-produce-40535919/ |
+| Shelf banner, Fruit and veg: a sabzi market with fresh greens | Somogro Bangladesh | https://www.pexels.com/video/bustling-market-scene-with-fresh-produce-in-south-asia-37284461/ |
+| Shelf banner, Meat and chicken: a butcher preparing mutton on a clean steel table | TP Motion | https://www.pexels.com/video/a-person-slicing-a-meat-8551710/ |
+| Shelf banner, Dairy: fresh milk poured from a milk can | Prakash Chavda | https://www.pexels.com/video/a-person-pouring-milk-on-a-gray-container-8720277/ |
 
 Icons, price tags, the order slip and the delivery ring map are CSS and inline SVG made for this demo.

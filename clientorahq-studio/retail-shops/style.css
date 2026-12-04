@@ -336,3 +336,15 @@ legend { font-weight: 600; margin-bottom: 10px; padding: 0; }
   .js .reveal { opacity: 1; transform: none; }
 }
 .gf-wait { border-radius: var(--arch); aspect-ratio: 4 / 4.4; max-width: 440px; margin-left: auto; box-shadow: var(--sh-2); }
+
+/* Section videos (video-kit.js): a looping clip over the frame's photo; it fades in only once it really plays */
+.vk-video { position: absolute; inset: -1px; z-index: 2; width: calc(100% + 2px); height: calc(100% + 2px); object-fit: cover; opacity: 0; transition: opacity 1s var(--ease); }
+.vk-video.vk-playing { opacity: 1; }
+.vtile { aspect-ratio: 16 / 9; max-height: 60vh; width: 100%; border-radius: var(--r-md); box-shadow: var(--sh-2); }
+.vtile::after { content: ''; position: absolute; inset: 8px; z-index: 3; border-radius: 11px; box-shadow: inset 0 0 0 1px rgba(226,196,140,.6); pointer-events: none; }
+.shop-top { display: grid; gap: 24px; margin-bottom: 28px; }
+.shop-top .head { margin-bottom: 0; }
+.vtile-visit { margin-bottom: 28px; }
+@media (min-width: 960px) {
+  .shop-top { grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 36px; }
+}

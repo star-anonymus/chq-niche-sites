@@ -26,5 +26,12 @@ videos.pexels.com, not saved in this folder. The links live in `config.js` under
 |---|---|---|
 | Hero: pharmacist handing a medicine bottle from the shelf to a customer | cottonbro studio | https://www.pexels.com/video/woman-handing-the-medicine-bottle-from-the-shelf-to-an-elderly-woman-8657617/ |
 | Optician: eye examination with an autorefractor | Pavel Danilyuk | https://www.pexels.com/video/girl-having-an-eye-examination-5995772/ |
+| Hero playlist, clip 2: pharmacist serving a customer at the counter | cottonbro studio | https://www.pexels.com/video/pharmacist-talking-to-a-customer-8667835/ |
+| Hero playlist, clip 3: medicine strips on a desk | Tima Miroshnichenko | https://www.pexels.com/video/variety-of-medicines-and-a-stethoscope-5406013/ |
+| Hero playlist, clip 4: eye test with a phoropter | kaboompics | https://www.pexels.com/video/person-having-eye-examination-5241181/ |
+| Prescription band (`videos.sections.shelves`): arranging medicines on the shelves | cottonbro studio | https://www.pexels.com/video/woman-arranging-bottles-of-medicines-on-a-rack-8657654/ |
+| Pharmacist on duty (`videos.sections.counter`): pharmacist explaining a medicine | cottonbro studio | https://www.pexels.com/video/a-pharmacist-assisting-a-customer-8657620/ |
+
+The hero playlist (clip 1 is the hero clip above) and the section videos are played by `video-kit.js`.
 
 Icons and the pharmacy cross mark are inline SVG and CSS made for this demo.

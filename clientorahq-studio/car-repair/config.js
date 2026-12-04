@@ -40,6 +40,29 @@ window.SITE = {
       sd: 'https://videos.pexels.com/video-files/8470295/8470295-sd_640_360_25fps.mp4',
       hd: 'https://videos.pexels.com/video-files/8470295/8470295-hd_1280_720_25fps.mp4',
     },
+    // Hero clips that take turns (about 7 seconds each, cross-faded). The first is the hero clip above.
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/8987075/8987075-sd_960_540_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/8987075/8987075-hd_1280_720_30fps.mp4' }, // wheel off a car on the lift
+      { sd: 'https://videos.pexels.com/video-files/8987078/8987078-sd_960_540_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/8987078/8987078-hd_1280_720_30fps.mp4' }, // mechanic under the car
+      { sd: 'https://videos.pexels.com/video-files/8986894/8986894-sd_960_540_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/8986894/8986894-hd_1280_720_30fps.mp4' }, // engine on a stand
+      { sd: 'https://videos.pexels.com/video-files/8986892/8986892-sd_960_540_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/8986892/8986892-hd_1280_720_30fps.mp4' }, // picking tools at the workbench
+    ],
+    // Videos inside the page sections. The photo (poster) shows first and stays if the video is off.
+    sections: {
+      services: { // beside the "Services and starting prices" heading
+        sd: 'https://videos.pexels.com/video-files/6870338/6870338-sd_960_540_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/6870338/6870338-hd_1280_720_30fps.mp4',
+        poster: { src: 'https://images.unsplash.com/photo-1780558852670-3f49298ecc1f', alt: 'Car bonnet being polished with a machine buffer' },
+      },
+      book: { // next to the job card, on wider screens
+        sd: 'https://videos.pexels.com/video-files/8986890/8986890-sd_960_540_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/8986890/8986890-hd_1280_720_30fps.mp4',
+      },
+    },
   },
   // "Starting from" prices in PKR. Final price depends on the car; we confirm after inspection.
   services: [

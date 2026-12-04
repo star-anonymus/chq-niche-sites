@@ -26,3 +26,9 @@ If a video does not load, the photo in the same frame shows instead.
 |---|---|---|---|
 | hero | A modern treatment room with a dental chair and light | Pavel Danilyuk | https://www.pexels.com/video/video-of-a-dental-clinic-6763242/ |
 | prep | A gloved hand setting up the dental unit before treatment | Gustavo Fring | https://www.pexels.com/video/dentist-setting-up-the-machine-to-start-working-5099642/ |
+| heroPlaylist 1 | Same clip as hero (treatment room) | Pavel Danilyuk | https://www.pexels.com/video/video-of-a-dental-clinic-6763242/ |
+| heroPlaylist 2 | A dentist and an assistant working with a patient | Tima Miroshnichenko | https://www.pexels.com/video/female-dentist-and-assistant-working-with-patient-5356404/ |
+| heroPlaylist 3 | A patient in the chair for a smile check | Cedric Fauntleroy | https://www.pexels.com/video/woman-having-a-dental-check-up-4489274/ |
+| heroPlaylist 4 | Gloved hands taking sterilised instruments out of their pouch | Gustavo Fring | https://www.pexels.com/video/woman-taking-out-dental-equipments-with-gloves-on-5099635/ |
+| sections.clinic | Clean dental instruments on a tray ("Inside the clinic", large photo) | Cedric Fauntleroy | https://www.pexels.com/video/tools-dentist-dental-care-dental-hygiene-4488843/ |
+| sections.doctors | A dentist checking a patient ("Our doctors" photo) | Gustavo Fring | https://www.pexels.com/video/a-dentist-checking-her-patient-5892117/ |

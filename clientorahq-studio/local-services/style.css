@@ -243,6 +243,12 @@ section[id], .slip { scroll-margin-top: 76px; }
 .hero-video.on { opacity: 1; }
 .how-video { opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; }
 .how-video.on { opacity: .5; }
+/* Section videos (services photo, why-us photo): over the photo, fade in once playing; video-kit.js loads them */
+.rates-photo { position: relative; }
+.sec-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; }
+.about-media .m1v { width: 88%; height: auto; aspect-ratio: 3 / 2; border-radius: var(--r-lg); }
+.sec-video.vk-playing { opacity: 1; }
+.sec-video.vk-failed { display: none; }
 
 /* Proof row: rating and open now */
 .proof { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }

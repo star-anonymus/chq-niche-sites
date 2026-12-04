@@ -171,6 +171,20 @@
   };
   if (im.sell) setImg(document.getElementById('img-sell'), im.sell.src, im.sell.alt, '(min-width: 900px) 45vw, 92vw');
 
+  // Section videos (config videos.sections): video-kit.js loads each one only when it nears the screen.
+  // The photo underneath is the poster and stays when the video is off (reduced motion, data saver, error).
+  const secs = vids.sections || {};
+  const sellVid = document.getElementById('sell-video');
+  if (sellVid) {
+    const c = secs.sell;
+    if (!c || !(c.sd || c.hd)) sellVid.remove();
+    else {
+      sellVid.dataset.sd = c.sd || ''; sellVid.dataset.hd = c.hd || '';
+      const p = document.getElementById('img-sell');
+      if (p && p.getAttribute('src')) sellVid.dataset.poster = sized(p.getAttribute('src'), 1000);
+    }
+  }
+
   // Trust strip under the hero buttons.
   const trust = document.getElementById('trust');
   (site.trust || []).forEach((t) => {

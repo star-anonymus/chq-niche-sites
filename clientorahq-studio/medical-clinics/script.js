@@ -650,6 +650,19 @@
   });
 })();
 
+// Section videos (video-kit.js plays any <video data-vk>). config.js videos.sections.<data-key> wins over the
+// URLs written in index.html; a key removed from config.js leaves only the photo (4 Dec 2026).
+(function () {
+  var secs = (window.SITE && window.SITE.videos && window.SITE.videos.sections) || null;
+  if (!secs) return;
+  document.querySelectorAll('video[data-vk][data-key]').forEach(function (v) {
+    var c = secs[v.dataset.key];
+    if (!c || !(c.sd || c.hd)) { v.remove(); return; }
+    if (c.sd) v.dataset.sd = c.sd;
+    if (c.hd) v.dataset.hd = c.hd;
+  });
+})();
+
 // When the link names another city (?city=Karachi), the demo's own sample places (an address or a review
 // "from Rawalpindi") must not show the demo city: they read as the link's city instead (4 Dec 2026).
 (function () {

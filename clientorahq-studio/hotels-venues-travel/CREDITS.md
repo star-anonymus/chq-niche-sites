@@ -39,5 +39,12 @@ Every video URL lives in `config.js` (`videos`). With reduced motion or data sav
 | Hero: decorated wedding hall with blossom trees and lights | Ammad Rasool | https://www.pexels.com/video/decorations-in-wedding-hall-11918022/ |
 | Tours section: Saif ul Malook lake | Awan Cine | https://www.pexels.com/video/saif-ul-maluk-lake-in-pakistan-8898104/ |
 | Alternative in config.js (not shown by default): hotel room | Alex Kad | https://www.pexels.com/video/bed-and-furniture-in-hotel-room-11051002/ |
+| Hero playlist, clip 2: hotel room | isgandar Ganbarov | https://www.pexels.com/video/hotel-interior-hotel-rooms-19403230/ |
+| Hero playlist, clip 3: Hunza valley in autumn | Asif khan | https://www.pexels.com/video/pakistan-hunza-valley-19150353/ |
+| Hero playlist, clip 4: mosque dome and minaret at dusk | Ahmet Enes Yetgin | https://www.pexels.com/video/majestic-mosque-silhouette-at-sunset-29693438/ |
+| Booking section background: front-desk bell | cottonbro studio | https://www.pexels.com/video/close-up-video-of-a-hotel-desk-bell-5378937/ |
+| Gallery, big lobby tile: hotel lounge with chandeliers | Pixabay | https://www.pexels.com/video/video-of-hotel-lounge-855139/ |
+
+The hero clip above is clip 1 of the hero playlist (`videos.heroPlaylist`); `video-kit.js` cross-fades between the clips. Section videos are in `videos.sections`.
 
 Hero poster photo: the banquet hall photo by Lalit Jakhar (listed above). Tours poster: the Naran lake photo by Ahmed Saleem (listed above).

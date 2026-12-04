@@ -125,6 +125,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes shine { to { background-position: -200% 0; } }
 .js .fade-img { opacity: 0; }
 .js .fade-img.ok { opacity: 1; }
+/* Section videos (played by video-kit.js): over the photo, shown once playing */
+.vk-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s var(--ease); }
+.vk-vid.vk-playing { opacity: 1; }
 .p1-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s var(--ease); }
 .p1-vid.on { opacity: 1; }
 
@@ -221,6 +224,11 @@ legend { font-weight: 500; margin-bottom: 8px; padding: 0; }
 .sent { background: #E3EFE5; color: #1E5233; border-left: 3px solid #3E8A5A; padding: 10px 12px; border-radius: var(--r-sm); font-size: .95rem; font-weight: 500; animation: fade .35s var(--ease); }
 .err { background: #F6E3DC; color: #7A2A14; border-left: 3px solid #A9553A; padding: 10px 12px; border-radius: var(--r-sm); font-size: .95rem; }
 
+/* Clip beside the calculator heading: fixed ratio, never taller than 60% of the screen */
+.calc-top { margin-bottom: clamp(28px, 4vw, 48px); }
+.calc-top .head { margin-bottom: 20px; }
+.calc-media { aspect-ratio: 16 / 9; max-height: 60vh; width: 100%; border-radius: var(--r-lg); box-shadow: var(--sh-2); }
+
 /* Quotation */
 .quote-grid { display: grid; gap: 32px; }
 .quote-photo { margin-top: 28px; aspect-ratio: 4 / 3; border-radius: var(--r-lg); box-shadow: var(--sh-1); }
@@ -303,6 +311,8 @@ legend { font-weight: 500; margin-bottom: 8px; padding: 0; }
   .ask { justify-self: end; }
   .ask-more { display: inline; }
   .calc-grid { grid-template-columns: 7fr 5fr; gap: 36px; align-items: start; }
+  .calc-top { display: grid; grid-template-columns: 7fr 5fr; gap: 36px; align-items: end; }
+  .calc-top .head { margin-bottom: 0; }
   .quote-grid { grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
   .quote-side { position: sticky; top: 96px; }
   .why-grid { grid-template-columns: 1fr 1fr; gap: 64px; }

@@ -53,6 +53,38 @@ window.SITE = {
       sd: 'https://videos.pexels.com/video-files/5995772/5995772-sd_960_540_30fps.mp4',
       hd: 'https://videos.pexels.com/video-files/5995772/5995772-hd_1280_720_30fps.mp4',
     },
+    // Hero playlist: the hero cross-fades through these clips (3 or 4). Keep the first one the same as hero above.
+    heroPlaylist: [
+      { // pharmacist hands a medicine bottle from the shelf
+        sd: 'https://videos.pexels.com/video-files/8657617/8657617-sd_640_338_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/8657617/8657617-hd_1366_720_25fps.mp4',
+      },
+      { // pharmacist serving a customer at the counter
+        sd: 'https://videos.pexels.com/video-files/8667835/8667835-sd_640_338_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/8667835/8667835-hd_1366_720_25fps.mp4',
+      },
+      { // medicine strips on the desk
+        sd: 'https://videos.pexels.com/video-files/5406013/5406013-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/5406013/5406013-hd_1920_1080_25fps.mp4',
+      },
+      { // eye test at the optician
+        sd: 'https://videos.pexels.com/video-files/5241181/5241181-sd_640_360_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/5241181/5241181-hd_1920_1080_25fps.mp4',
+      },
+    ],
+    // Videos inside the page sections. Each loads only when its section comes near the screen. null = photo only.
+    sections: {
+      // Prescription band: medicines being arranged on the shelves, behind the dark overlay
+      shelves: {
+        sd: 'https://videos.pexels.com/video-files/8657654/8657654-sd_640_338_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/8657654/8657654-hd_1366_720_25fps.mp4',
+      },
+      // Pharmacist on duty: the pharmacist explains a medicine to a customer
+      counter: {
+        sd: 'https://videos.pexels.com/video-files/8657620/8657620-sd_640_338_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/8657620/8657620-hd_1366_720_25fps.mp4',
+      },
+    },
   },
 
   // Order on WhatsApp

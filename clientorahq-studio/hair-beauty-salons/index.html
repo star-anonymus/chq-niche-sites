@@ -93,10 +93,15 @@
 
   <section id="bridal" class="sec sec-plum">
     <div class="wrap">
-      <div class="head head-center reveal">
-        <p class="eyebrow">Bridal lookbook</p>
-        <h2>Three events, three looks</h2>
-        <p class="sub">Each package covers the whole look for one day. Choose one and we reply on WhatsApp with open dates.</p>
+      <!-- Video band: the section title over a looping clip (video-kit.js loads it near the screen; the photo stays under it) -->
+      <div class="vband ph reveal">
+        <img data-img="bridalBand" alt="" width="1600" height="900" loading="lazy" decoding="async">
+        <video class="vk-video" data-vk data-vk-key="bridal" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <div class="head head-center vband-in">
+          <p class="eyebrow">Bridal lookbook</p>
+          <h2>Three events, three looks</h2>
+          <p class="sub">Each package covers the whole look for one day. Choose one and we reply on WhatsApp with open dates.</p>
+        </div>
       </div>
       <div id="looks" class="looks"></div>
       <div class="jewel reveal">
@@ -118,6 +123,7 @@
       <div class="bento reveal" id="why-list">
         <figure class="bento-photo ph">
           <img data-img="interior" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+          <video class="vk-video" data-vk data-vk-key="promises" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         </figure>
       </div>
     </div>
@@ -143,6 +149,7 @@
     <div class="wrap book-grid">
       <figure class="book-photo ph reveal">
         <img data-img="booking" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+        <video class="vk-video" data-vk data-vk-key="booking" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       </figure>
       <div class="book-card reveal">
         <p class="eyebrow">Appointments</p>
@@ -232,5 +239,6 @@
 
 <script src="config.js"></script>
 <script src="script.js"></script>
+<script src="video-kit.js" defer></script>
 </body>
 </html>

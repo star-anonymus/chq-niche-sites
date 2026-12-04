@@ -141,6 +141,7 @@
   setImg(document.getElementById('img-aerial'), im.aerial, '', '100vw');
   setImg(document.getElementById('img-interior'), im.interior, im.interiorAlt, '(min-width: 900px) 45vw, 90vw');
   setImg(document.getElementById('img-poolside'), im.poolside, im.poolsideAlt, '(min-width: 900px) 25vw, 50vw');
+  setImg(document.getElementById('img-exterior'), im.exterior, im.exteriorAlt, '(min-width: 900px) 1170px, 100vw');
 
   // Trust strip under the hero buttons.
   const trust = document.getElementById('trust');
@@ -173,6 +174,17 @@
   }
   startVideo(document.getElementById('hero-vid'), vids.hero, im.hero);
   startVideo(document.getElementById('interior-vid'), vids.interior, im.interior && sized(im.interior, 1000));
+  // Section videos: the URLs come from config.js (videos.sections); video-kit.js plays them only when they are
+  // near the screen and never under reduced motion or data saving. Without a clip the photo underneath stays.
+  const secVids = vids.sections || {};
+  const secPoster = { societies: im.aerial && sized(im.aerial, 1000), how: im.exterior && sized(im.exterior, 1000) };
+  document.querySelectorAll('video[data-vk-key]').forEach((v) => {
+    const c = secVids[v.dataset.vkKey];
+    if (!c || !(c.sd || c.hd)) { v.remove(); return; }
+    v.dataset.sd = c.sd || '';
+    v.dataset.hd = c.hd || '';
+    if (secPoster[v.dataset.vkKey]) v.dataset.poster = secPoster[v.dataset.vkKey];
+  });
 
   // ---------- at-a-glance row: sample rating and open now ----------
   const proof = document.getElementById('proof');

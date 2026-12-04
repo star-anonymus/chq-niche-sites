@@ -76,10 +76,13 @@
 <main id="main">
   <section class="sec sec-services" id="services">
     <div class="wrap">
-      <div class="head reveal">
-        <p class="eyebrow">What we fix</p>
-        <h2>Services and starting prices</h2>
-        <p class="sub">Prices in PKR. "From" is the lowest price; we confirm the exact amount after looking at your car. Tap a service to add it to your job card.</p>
+      <div class="svc-top">
+        <div class="head reveal">
+          <p class="eyebrow">What we fix</p>
+          <h2>Services and starting prices</h2>
+          <p class="sub">Prices in PKR. "From" is the lowest price; we confirm the exact amount after looking at your car. Tap a service to add it to your job card.</p>
+        </div>
+        <figure class="svc-film media" id="svc-film"><video class="bg-video" id="svc-video" data-vk muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure>
       </div>
       <div class="svc-grid" id="service-list"></div>
     </div>
@@ -134,7 +137,7 @@
         <p class="eyebrow">Book a service</p>
         <h2>Fill the job card, send it on WhatsApp</h2>
         <p class="sub">Your details go into a WhatsApp message to <span data-field="name">the workshop</span>. Nothing is sent until you press send in WhatsApp.</p>
-        <figure class="book-media media" id="tools-media"></figure>
+        <figure class="book-media media" id="tools-media"><video class="bg-video" id="book-video" data-vk muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure>
       </div>
       <form id="book-form" class="jobcard reveal" novalidate>
         <div class="jc-head"><span>Job card</span><span class="jc-no" id="jc-date"></span></div>
@@ -228,5 +231,6 @@
 
 <script src="config.js"></script>
 <script src="script.js"></script>
+<script src="video-kit.js" defer></script>
 </body>
 </html>

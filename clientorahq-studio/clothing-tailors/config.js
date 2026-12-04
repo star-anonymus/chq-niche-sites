@@ -41,9 +41,6 @@ window.SITE = {
 
   // Background videos from Pexels (free licence, hotlinked, credits in CREDITS.md).
   // sd plays on phones, hd on bigger screens. Delete a video (or set it to null) and the photo shows instead.
-  // Another clip that fits the hero: a tailor cutting fabric (Tima Miroshnichenko on Pexels)
-  //   sd: 'https://videos.pexels.com/video-files/6765465/6765465-sd_960_540_25fps.mp4'
-  //   hd: 'https://videos.pexels.com/video-files/6765465/6765465-hd_1280_720_25fps.mp4'
   videos: {
     hero: {
       sd: 'https://videos.pexels.com/video-files/6460113/6460113-sd_960_540_25fps.mp4',
@@ -53,6 +50,28 @@ window.SITE = {
     workshop: {
       sd: 'https://videos.pexels.com/video-files/14891239/14891239-sd_960_540_30fps.mp4',
       hd: 'https://videos.pexels.com/video-files/14891239/14891239-hd_1280_720_30fps.mp4',
+    },
+    // Hero playlist (video-kit.js): these clips take turns in the hero, cross-fading every 7-8 seconds.
+    // The first one is the hero clip above. Delete lines to show fewer; one clip (or none) and the hero stays still.
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/6460113/6460113-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/6460113/6460113-hd_1920_1080_25fps.mp4' },   // stitching on the machine
+      { sd: 'https://videos.pexels.com/video-files/6459917/6459917-sd_960_406_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/6459917/6459917-hd_1366_576_25fps.mp4' },    // cutting fabric with shears
+      { sd: 'https://videos.pexels.com/video-files/6460176/6460176-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/6460176/6460176-hd_1920_1080_25fps.mp4' },   // tracing a pattern, clothes on rails behind
+      { sd: 'https://videos.pexels.com/video-files/6459910/6459910-hd_1366_576_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/6459910/6459910-hd_2048_864_25fps.mp4' },    // the work table: scissors and pins
+    ],
+    // Videos inside sections (video-kit.js loads each one only when it comes near the screen).
+    // The section's own photo stays underneath and shows instead with reduced motion or data saver.
+    sections: {
+      // On the "Your order" card in the stitching section.
+      order: { sd: 'https://videos.pexels.com/video-files/6765465/6765465-sd_960_540_25fps.mp4',
+               hd: 'https://videos.pexels.com/video-files/6765465/6765465-hd_1280_720_25fps.mp4' },   // tailor cutting fabric
+      // Beside the rate card.
+      rates: { sd: 'https://videos.pexels.com/video-files/6459952/6459952-sd_540_960_30fps.mp4',
+               hd: 'https://videos.pexels.com/video-files/6459952/6459952-hd_720_1280_30fps.mp4' },   // mannequin with a measuring tape
     },
   },
   // The look shown on the small card in the hero (laptops): its number in the list below, from 0.

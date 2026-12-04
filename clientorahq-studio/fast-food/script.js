@@ -127,6 +127,21 @@
     }, { rootMargin: '200px 0px' }).observe(box);
   });
 
+  // ---------- section videos (played by video-kit.js) ----------
+  // Each <video data-vk data-clip="name"> takes its files from SITE.videos.sections[name] and the photo
+  // beside it as poster. video-kit.js loads it near the screen and pauses it when it leaves.
+  const secClips = vids.sections || {};
+  // The menu band is full width: ask for a big enough photo
+  document.querySelectorAll('.vband > img').forEach((i) => { if (i.sizes) i.sizes = '(min-width: 1232px) 1200px, 100vw'; });
+  document.querySelectorAll('video[data-vk][data-clip]').forEach((v) => {
+    const c = secClips[v.dataset.clip];
+    if (!c || !(c.sd || c.hd)) { v.remove(); return; } // no clip set: the photo stays
+    v.dataset.sd = c.sd || c.hd;
+    v.dataset.hd = c.hd || c.sd;
+    const photo = v.parentNode.querySelector('img');
+    if (photo && (photo.currentSrc || photo.src)) v.dataset.poster = photo.currentSrc || photo.src;
+  });
+
   // ---------- proof row: rating from the reviews and open now from the hours ----------
   const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
   const toMin = (t) => {

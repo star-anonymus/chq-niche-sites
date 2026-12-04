@@ -24,10 +24,17 @@ Icons, the ticket edge and patterns are inline SVG and CSS made for this demo.
 
 ## Videos
 
-Both clips are from Pexels (Pexels License, free for commercial use). They are hotlinked from videos.pexels.com,
+All clips are from Pexels (Pexels License, free for commercial use). They are hotlinked from videos.pexels.com,
 not saved in this folder. The URLs live in `config.js` (`videos`); phones get the SD file, bigger screens the HD file.
 
 | Used for | Videographer | Video page |
 |---|---|---|
 | Hero: burger patty sizzling on the grill | Christoper Esperanza | https://www.pexels.com/video/cooking-a-patty-5081458/ |
 | Kitchen: fries in the deep fryer | Rathaphon Nanthapreecha | https://www.pexels.com/video/deep-frying-cut-potatoes-in-boiling-oil-2922562/ |
+| Hero playlist, clip 2: burgers assembled | Los Muertos Crew | https://www.pexels.com/video/person-making-hamburger-8477404/ |
+| Hero playlist, clip 3: pizza out of the oven | Be The Observer | https://www.pexels.com/video/pizza-being-taken-out-of-oven-10802656/ |
+| Menu band: cheeseburger close-up | Ron Lach | https://www.pexels.com/video/cheeseburger-sandwich-with-ketchup-8879537/ |
+| Kitchen tile: shawarma sliced off the spit | sadiq Padela | https://www.pexels.com/video/person-slicing-the-meat-5528182/ |
+
+The hero clips take turns (video-kit.js, `videos.heroPlaylist` in config.js); clip 1 is the hero clip above.
+The menu band photo (behind the clip) is the Burgers menu photo already credited above.

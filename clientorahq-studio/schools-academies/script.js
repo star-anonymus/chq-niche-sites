@@ -89,6 +89,17 @@
   const vids = site.videos || {};
   mountVideo($('heroVideo'), vids.hero, hero);
   mountVideo($('teacherVideo'), vids.teacher, $('teacherImg'));
+  // Section videos (config.js videos.sections): video-kit.js loads each one when it nears the screen.
+  // The photo next to it is the poster; no clip, reduced motion or data saver leaves the photo alone.
+  const secClips = vids.sections || {};
+  document.querySelectorAll('video[data-vk][data-clip]').forEach((v) => {
+    const clip = secClips[v.dataset.clip];
+    if (!clip || !(clip.sd || clip.hd) || reduce || saveData) { v.remove(); return; }
+    v.dataset.sd = clip.sd || clip.hd;
+    v.dataset.hd = clip.hd || clip.sd;
+    const photo = v.parentNode.querySelector('img');
+    if (photo) v.dataset.poster = photo.currentSrc || photo.src;
+  });
 
   // Time helpers for the timetable ("9:00 to 10:00 am", "11:00 am to 12:00 pm").
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

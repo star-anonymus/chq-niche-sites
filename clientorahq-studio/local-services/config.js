@@ -50,6 +50,31 @@ window.SITE = {
       hd: 'https://videos.pexels.com/video-files/7647713/7647713-hd_1280_720_24fps.mp4',
     },
   },
+  // More video (Pexels, hotlinked, see CREDITS.md). Read by video-kit.js.
+  // heroPlaylist: the hero cross-fades through these clips (the first one is the hero clip above).
+  // sections: short loops on top of a photo; each plays only while it is on screen. The photo stays
+  // underneath and shows instead when motion is off or data saving is on. Delete a line for photo only.
+  // (The "How it works" band video is `video.band` above.)
+  videos: {
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/8426047/8426047-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/8426047/8426047-hd_1920_1080_25fps.mp4' }, // handshake at an office desk
+      { sd: 'https://videos.pexels.com/video-files/7584762/7584762-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/7584762/7584762-hd_1280_720_25fps.mp4' }, // pipe fitting under a sink
+      { sd: 'https://videos.pexels.com/video-files/5391403/5391403-sd_960_540_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/5391403/5391403-hd_1280_720_30fps.mp4' }, // fitting a ceiling light
+      { sd: 'https://videos.pexels.com/video-files/7308230/7308230-sd_960_540_24fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/7308230/7308230-hd_1280_720_24fps.mp4' }, // folding clothes on a table
+    ],
+    sections: {
+      // Services, the photo under the heading
+      services: { sd: 'https://videos.pexels.com/video-files/6079417/6079417-sd_960_540_24fps.mp4',
+                  hd: 'https://videos.pexels.com/video-files/6079417/6079417-hd_1280_720_24fps.mp4' },
+      // "Why people call us back", the large photo
+      about: { sd: 'https://videos.pexels.com/video-files/8256124/8256124-sd_640_338_24fps.mp4',
+               hd: 'https://videos.pexels.com/video-files/8256124/8256124-hd_1366_720_24fps.mp4' },
+    },
+  },
   // Your services. `from` is the starting price in rupees; `unit` says what it covers.
   // Icons: wrench, bolt, drop, snow, spark, roller, hammer, shield, doc, scale, calc, ruler,
   // print, shirt, paw, flower, child, leaf, brick, home, office.

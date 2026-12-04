@@ -153,6 +153,16 @@
   setImg(document.getElementById('img-band'), im.band, '', '100vw');
   setImg(document.getElementById('img-office'), im.office, im.officeAlt, '(min-width: 960px) 45vw, 90vw');
   setImg(document.getElementById('img-docs'), im.docs, im.docsAlt, '(min-width: 960px) 22vw, 50vw');
+  // Section videos: video-kit.js plays them when they come on screen. The URLs come from config.js.
+  const secVids = (site.videos || {}).sections || {};
+  document.querySelectorAll('video[data-sec]').forEach((v) => {
+    const c = secVids[v.dataset.sec];
+    if (!c || !(c.sd || c.hd)) { v.remove(); return; }
+    if (c.sd) v.dataset.sd = c.sd;
+    if (c.hd) v.dataset.hd = c.hd;
+    const photo = document.getElementById(v.dataset.photo);
+    if (photo && photo.src) v.dataset.poster = photo.src;
+  });
 
   // Trust strip under the hero buttons.
   const trust = document.getElementById('trust');

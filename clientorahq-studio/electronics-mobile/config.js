@@ -45,6 +45,31 @@ window.SITE = {
     },
   },
 
+  // More video (Pexels, hotlinked, see CREDITS.md). Read by video-kit.js.
+  // heroPlaylist: the hero cross-fades through these clips (the first one is the hero clip above).
+  // sections: short loops on top of a photo; each plays only while it is on screen. The photo stays
+  // underneath and shows instead when motion is off or data saving is on. Delete a line for photo only.
+  videos: {
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/6754825/6754825-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/6754825/6754825-hd_1280_720_25fps.mp4' }, // phone board under a microscope
+      { sd: 'https://videos.pexels.com/video-files/6756650/6756650-sd_960_540_24fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/6756650/6756650-hd_1280_720_24fps.mp4' }, // hands scrolling a smartphone
+      { sd: 'https://videos.pexels.com/video-files/6611947/6611947-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/6611947/6611947-hd_1280_720_25fps.mp4' }, // typing on a laptop in blue light
+      { sd: 'https://videos.pexels.com/video-files/6755160/6755160-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/6755160/6755160-hd_1280_720_25fps.mp4' }, // technician at the repair bench
+    ],
+    sections: {
+      // Repairs section, the large photo tile (tall 4:5 clip)
+      repair: { sd: 'https://videos.pexels.com/video-files/6754831/6754831-sd_540_960_25fps.mp4',
+                hd: 'https://videos.pexels.com/video-files/6754831/6754831-hd_720_1280_25fps.mp4' },
+      // "Come in and try it first", the wide photo tile
+      shop: { sd: 'https://videos.pexels.com/video-files/5281595/5281595-sd_960_540_30fps.mp4',
+              hd: 'https://videos.pexels.com/video-files/5281595/5281595-hd_1280_720_30fps.mp4' },
+    },
+  },
+
   // Catalogue categories. Each has a photo and the default icon for its items.
   categories: [
     { name: 'Phones', blurb: 'Smartphones, tablets and basic phones. New, box-packed and checked used sets.',

@@ -363,6 +363,12 @@ form[hidden]{display:none}
   .dock-cart{box-shadow:0 18px 40px -12px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.2) inset}
 }
 
+/* Section clips (video-kit.js): fade in over the photo once playing; the photo stays if a clip fails */
+.deals-photo,.arch{position:relative}
+.vk-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease);pointer-events:none}
+.vk-media.vk-playing{opacity:1}
+.vk-media.vk-failed{display:none}
+
 /* Reveal on scroll (only when JS runs) */
 .js .reveal{opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}

@@ -26,6 +26,7 @@ window.SITE = {
     living: { src: 'https://images.unsplash.com/photo-1763827513396-5917fc6c84f3', alt: 'Living room with a green sofa and a wooden chest' },
     marble: { src: 'https://images.unsplash.com/photo-1782805153016-c2b9f4f02c11', alt: 'Bathroom with marble wall tiles, two basins and a brass towel rail' },
     swatches: { src: 'https://images.unsplash.com/photo-1716471330475-f0669db8947a', alt: 'Fan of paint colour cards' },
+    tiling: { src: 'https://images.unsplash.com/photo-1782805180061-3d131e792074', alt: 'Bathroom with green wall tiles, a grey vanity and a brass tap' },
   },
 
   // Silent looping videos from Pexels (free licence, hotlinked; see CREDITS.md). sd plays on phones, hd on
@@ -39,6 +40,30 @@ window.SITE = {
     sofa: {
       sd: 'https://videos.pexels.com/video-files/5824193/5824193-sd_360_640_24fps.mp4',
       hd: 'https://videos.pexels.com/video-files/5824193/5824193-hd_720_1280_24fps.mp4',
+    },
+    // Hero clips that take turns (video-kit.js cross-fades every 7-8 s). Clip 1 is the hero clip above.
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/18366463/18366463-sd_960_540_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/18366463/18366463-hd_1280_720_30fps.mp4' }, // craftsman sanding wood
+      { sd: 'https://videos.pexels.com/video-files/34955003/14807003_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/34955003/14807005_1280_720_25fps.mp4' }, // styled living room
+      { sd: 'https://videos.pexels.com/video-files/4729560/4729560-sd_640_360_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/4729560/4729560-hd_1280_720_60fps.mp4' }, // floor tiles being laid
+      { sd: 'https://videos.pexels.com/video-files/9823147/9823147-sd_640_360_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/9823147/9823147-hd_1280_720_25fps.mp4' }, // paint roller on a wall
+    ],
+    // Videos further down the page, loaded only when scrolled near. The photo shows before and under them.
+    sections: {
+      // Beside the calculator heading.
+      tiling: {
+        sd: 'https://videos.pexels.com/video-files/40773985/17415567_960_540_60fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/40773985/17415569_1280_720_60fps.mp4',
+      },
+      // In the quotation section, over the living room photo.
+      living: {
+        sd: 'https://videos.pexels.com/video-files/34955010/14806982_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/34955010/14806983_1280_720_25fps.mp4',
+      },
     },
   },
 

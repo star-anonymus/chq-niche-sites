@@ -110,14 +110,28 @@
       } else if (started) video.pause();
     }, { rootMargin: '120px 0px' }).observe(video);
     if (toggle) toggle.addEventListener('click', () => {
-      userPaused = !video.paused;
-      if (userPaused) video.pause(); else play();
+      // With a hero playlist (video-kit.js) another clip may be showing: the kit pauses/plays the right one
+      if (video.vkToggle) userPaused = video.vkToggle();
+      else { userPaused = !video.paused; if (userPaused) video.pause(); else play(); }
       toggle.setAttribute('aria-label', (userPaused ? 'Play' : 'Pause') + (video.id === 'heroVideo' ? ' the background video' : ' the workshop video'));
       toggle.querySelector('use').setAttribute('href', userPaused ? '#i-play' : '#i-pause');
     });
   }
   bgVideo(document.getElementById('heroVideo'), vids.hero, photos.hero ? sized(photos.hero, 1000) : '');
   bgVideo(document.getElementById('workVideo'), useWorkVideo ? vids.workshop : null, useWorkVideo ? sized(atelierPhotos[0].src, 1000) : '');
+
+  // Section videos (played by video-kit.js): clips come from config.js videos.sections; the photo under
+  // each one is its poster and stays visible until the clip plays. No clip in config: no video.
+  const secClips = vids.sections || {};
+  const secPosters = { order: photos.measure, rates: photos.fabrics };
+  document.querySelectorAll('video[data-section]').forEach((v) => {
+    const clip = secClips[v.dataset.section];
+    if (!clip || !(clip.sd || clip.hd)) { v.remove(); return; }
+    if (clip.sd) v.dataset.sd = clip.sd;
+    if (clip.hd) v.dataset.hd = clip.hd;
+    const poster = secPosters[v.dataset.section];
+    if (poster) v.dataset.poster = sized(poster, 1000);
+  });
 
   // Soft placeholder until each photo has loaded (no flash of half-drawn images).
   function markLoaded(img) {

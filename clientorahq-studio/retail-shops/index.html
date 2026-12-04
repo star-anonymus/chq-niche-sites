@@ -98,9 +98,16 @@
 
   <section class="sec shop" id="shop" aria-labelledby="shop-h">
     <div class="wrap">
-      <div class="head reveal">
-        <h2 id="shop-h">The shop</h2>
-        <p class="head-sub">Prices in PKR. Pick a size if there is one, then tap Order on WhatsApp. We reply with photos and the delivery time.</p>
+      <div class="shop-top reveal">
+        <div class="head">
+          <h2 id="shop-h">The shop</h2>
+          <p class="head-sub">Prices in PKR. Pick a size if there is one, then tap Order on WhatsApp. We reply with photos and the delivery time.</p>
+        </div>
+        <!-- Section video (video-kit.js loads it near the screen; the photo stays under it as the poster) -->
+        <figure class="vtile ph">
+          <img data-img="sandalWall" alt="" width="800" height="450" loading="lazy" decoding="async">
+          <video class="vk-video" data-vk data-vk-key="shop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </figure>
       </div>
       <div class="chips" id="filters" role="group" aria-label="Departments"></div>
       <p class="count" id="count" aria-live="polite"></p>
@@ -168,6 +175,10 @@
   <section class="sec visit" id="visit" aria-labelledby="ct-h">
     <div class="wrap visit-grid">
       <div class="visit-info reveal">
+        <figure class="vtile vtile-visit ph">
+          <img data-img="scent" alt="" width="800" height="450" loading="lazy" decoding="async">
+          <video class="vk-video" data-vk data-vk-key="visit" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </figure>
         <h2 id="ct-h">Visit the shop</h2>
         <p class="addr"><span data-field="address">Address</span>, <span data-field="city">your city</span></p>
         <ul id="hours" class="hours"></ul>
@@ -219,5 +230,6 @@
 
 <script src="config.js"></script>
 <script src="script.js"></script>
+<script src="video-kit.js" defer></script>
 </body>
 </html>

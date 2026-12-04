@@ -33,6 +33,23 @@ window.SITE = {
 
   // Silent looping clips from Pexels (see CREDITS.md). sd plays on phones, hd on laptops.
   videos: {
+    // Hero playlist (video-kit.js): the clips take turns in the hero, cross-fading every few seconds.
+    // 1 tomatoes and greens on a stall (same as hero below), 2 a fruit seller with apples, 3 an indoor sabzi market
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/36701227/15556858_640_360_30fps.mp4', hd: 'https://videos.pexels.com/video-files/36701227/15556860_1280_720_30fps.mp4' },
+      { sd: 'https://videos.pexels.com/video-files/5709962/5709962-sd_640_360_25fps.mp4', hd: 'https://videos.pexels.com/video-files/5709962/5709962-hd_1280_720_50fps.mp4' },
+      { sd: 'https://videos.pexels.com/video-files/40535919/17320116_640_360_60fps.mp4', hd: 'https://videos.pexels.com/video-files/40535919/17320118_1280_720_60fps.mp4' },
+    ],
+    // Section clips. shelf: one clip per category, played in the banner over the category photo
+    // while that category is open and the banner is on screen. A category with no clip shows its photo.
+    sections: {
+      shelf: {
+        'Fruit & veg': { sd: 'https://videos.pexels.com/video-files/37284461/15794898_640_360_60fps.mp4', hd: 'https://videos.pexels.com/video-files/37284461/15794900_1280_720_60fps.mp4' },
+        'Meat & chicken': { sd: 'https://videos.pexels.com/video-files/8551710/8551710-sd_640_360_25fps.mp4', hd: 'https://videos.pexels.com/video-files/8551710/8551710-hd_1280_720_25fps.mp4' },
+        'Dairy': { sd: 'https://videos.pexels.com/video-files/8720277/8720277-sd_640_360_25fps.mp4', hd: 'https://videos.pexels.com/video-files/8720277/8720277-hd_1280_720_25fps.mp4' },
+      },
+      // The "Packed by hand" tile under "How we shop for you" uses videos.packing below.
+    },
     hero: {
       sd: 'https://videos.pexels.com/video-files/36701227/15556858_640_360_30fps.mp4',
       hd: 'https://videos.pexels.com/video-files/36701227/15556860_1280_720_30fps.mp4',
