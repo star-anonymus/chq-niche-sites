@@ -56,6 +56,28 @@ window.SITE = {
       hd: 'https://videos.pexels.com/video-files/8898104/8898104-hd_1920_1080_25fps.mp4',
       poster: 'https://images.unsplash.com/photo-1709634483655-c0384d8a100f?w=1000&q=70&auto=format&fit=crop',
     },
+    // Hero playlist (video-kit.js): these clips take turns in the hero, cross-fading every 7-8 seconds.
+    // The first one is the hero clip above. Delete lines to show fewer; one clip (or none) and the hero stays still.
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/11918022/11918022-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/11918022/11918022-hd_1920_1080_50fps.mp4' },  // decorated wedding hall
+      { sd: 'https://videos.pexels.com/video-files/19403230/19403230-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/19403230/19403230-hd_1280_720_25fps.mp4' },   // hotel room
+      { sd: 'https://videos.pexels.com/video-files/19150353/19150353-sd_960_540_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/19150353/19150353-hd_1280_720_60fps.mp4' },   // Hunza valley in autumn
+      { sd: 'https://videos.pexels.com/video-files/29693438/12769987_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/29693438/12769988_1280_720_25fps.mp4' },      // mosque dome and minaret at dusk
+    ],
+    // Videos inside sections (video-kit.js loads each one only when it comes near the screen).
+    // The section's own photo stays underneath and shows instead with reduced motion or data saver.
+    sections: {
+      // Behind the booking form (under the dark shade).
+      booking: { sd: 'https://videos.pexels.com/video-files/5378937/5378937-sd_960_506_25fps.mp4',
+                 hd: 'https://videos.pexels.com/video-files/5378937/5378937-hd_2048_1080_25fps.mp4' },   // front-desk bell
+      // In the big first tile of the gallery (the lobby photo).
+      gallery: { sd: 'https://videos.pexels.com/video-files/855139/855139-sd_960_540_30fps.mp4',
+                 hd: 'https://videos.pexels.com/video-files/855139/855139-hd_1920_1080_30fps.mp4' },     // hotel lounge with chandeliers
+    },
   },
   // Feature 1: rooms, halls and packages. capacity = guests per room / per hall / per group.
   // minGuests (halls): the smallest booking you take, the estimate never goes below it.

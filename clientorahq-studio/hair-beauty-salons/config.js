@@ -35,6 +35,25 @@ window.SITE = {
     // The clip is mirrored so the artist and bride sit on the right, away from the headline
     mirror: true,
   },
+  // More video (video-kit.js, 4 Dec 2026). heroPlaylist: the hero clips take turns, cross-fading every few
+  // seconds; the first one is the hero video above. sections: looping clips in three sections below, each
+  // over a photo that stays as the poster. Leave a section's sd and hd empty to show only the photo there.
+  videos: {
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/39885037/17009913_960_540_60fps.mp4', hd: 'https://videos.pexels.com/video-files/39885037/17009915_1920_1080_60fps.mp4' },
+      { sd: 'https://videos.pexels.com/video-files/34109993/14466029_960_540_24fps.mp4', hd: 'https://videos.pexels.com/video-files/34109993/14466031_1920_1080_24fps.mp4' },
+      { sd: 'https://videos.pexels.com/video-files/39885040/17009918_960_540_60fps.mp4', hd: 'https://videos.pexels.com/video-files/39885040/17009921_1920_1080_60fps.mp4' },
+      { sd: 'https://videos.pexels.com/video-files/10318429/10318429-sd_640_338_25fps.mp4', hd: 'https://videos.pexels.com/video-files/10318429/10318429-hd_1366_720_25fps.mp4' },
+    ],
+    sections: {
+      // Bridal lookbook: a band with the section title, mehndi being applied
+      bridal: { sd: 'https://videos.pexels.com/video-files/36750683/15575506_960_540_50fps.mp4', hd: 'https://videos.pexels.com/video-files/36750683/15575508_1920_1080_50fps.mp4' },
+      // Why women choose us: the big bento tile, a stylist blow-drying with a round brush
+      promises: { sd: 'https://videos.pexels.com/video-files/31950931/13612840_640_360_25fps.mp4', hd: 'https://videos.pexels.com/video-files/31950931/13612842_1280_720_25fps.mp4' },
+      // Appointments: beside the form, a face mask going on during a facial
+      booking: { sd: 'https://videos.pexels.com/video-files/3741666/3741666-sd_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/3741666/3741666-hd_1920_1080_25fps.mp4' },
+    },
+  },
 
   // Photos (hotlinked from Unsplash; see CREDITS.md). Swap any URL for the salon's own photo.
   images: {
@@ -43,6 +62,8 @@ window.SITE = {
     // 4 Dec 2026: the old interior photo had neon words on the wall; this one has none
     interior: { src: 'https://images.unsplash.com/photo-1781450090585-1a511b7066d9', alt: 'A calm salon with arched mirrors and styling chairs' },
     booking: { src: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348', alt: 'Makeup brushes, lipstick and powder laid out on a peach background' },
+    // Under the bridal video band (the poster and the photo when video is off)
+    bridalBand: { src: 'https://images.unsplash.com/photo-1730003873829-09b4b16444c1', alt: '' },
     jewellery: [
       { src: 'https://images.unsplash.com/photo-1758995115857-2de1eb6283d0', alt: 'Gold bridal necklace and earrings on a display stand' },
       { src: 'https://images.unsplash.com/photo-1758995116383-f51775896add', alt: 'A stack of ornate gold bangles' },

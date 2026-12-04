@@ -128,6 +128,19 @@
   if (heroVideo && imgs.hero && isU(imgs.hero.src)) heroVideo.poster = sized(imgs.hero.src, 1000);
   playVideo(heroVideo, site.video, document.getElementById('hero-media'));
 
+  // Section videos: video-kit.js plays any <video data-vk> near the screen. The files come from
+  // config.js (videos.sections); the photo in the same frame is the poster. No file: no video.
+  const secVids = (site.videos && site.videos.sections) || {};
+  document.querySelectorAll('video[data-vk-key]').forEach((v) => {
+    const c = secVids[v.dataset.vkKey] || {};
+    if (!c.sd && !c.hd) { v.remove(); return; }
+    v.dataset.sd = c.sd || c.hd;
+    v.dataset.hd = c.hd || c.sd;
+    const img = v.parentNode.querySelector('img[data-img]');
+    const ph = img && imgs[img.dataset.img];
+    if (ph && ph.src) v.dataset.poster = sized(ph.src, 1000);
+  });
+
   // Hero proof: the average of the reviews below, and a live open or closed note from openTimes
   const reviewsList = site.reviews || [];
   const rating = document.getElementById('proof-rating');

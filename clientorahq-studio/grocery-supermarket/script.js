@@ -282,6 +282,35 @@
   const banner = document.getElementById('cat-banner');
   const catImg = document.getElementById('cat-img');
   let current = cats[0];
+  // Banner clip per category (config.videos.sections.shelf): plays over the category photo only while the
+  // banner is on screen; none under reduced motion or data saver; the photo stays if a clip is missing or fails.
+  const shelfClips = ((site.videos || {}).sections || {}).shelf || {};
+  let catVid = document.getElementById('cat-video');
+  let catSeen = false;
+  if (catVid && (calm || !('IntersectionObserver' in window) || !Object.keys(shelfClips).length)) { catVid.remove(); catVid = null; }
+  if (catVid) {
+    catVid.muted = true;
+    catVid.addEventListener('playing', () => catVid.classList.add('on'));
+    catVid.addEventListener('error', () => catVid.classList.remove('on'));
+    new IntersectionObserver(([en]) => {
+      catSeen = en.isIntersecting;
+      if (catSeen) catClip(); else if (!catVid.paused) catVid.pause();
+    }, { rootMargin: '200px 0px' }).observe(catVid);
+  }
+  function catClip() {
+    if (!catVid) return;
+    const c = shelfClips[current];
+    const src = c ? (innerWidth < 768 ? (c.sd || c.hd) : (c.hd || c.sd)) : '';
+    if (!src) {
+      catVid.classList.remove('on');
+      if (catVid.getAttribute('src')) { catVid.pause(); catVid.removeAttribute('src'); catVid.load(); }
+      return;
+    }
+    if (!catSeen) return;
+    if (catVid.getAttribute('src') !== src) { catVid.classList.remove('on'); catVid.src = src; }
+    const p = catVid.play();
+    if (p && p.catch) p.catch(() => {});
+  }
   function tagCard(p) {
     const t = el('article', 'pt');
     t.append(el('h3', null, p.name), el('p', 'pt-desc', p.desc || ''));
@@ -307,6 +336,7 @@
         }, 180);
       }
     }
+    catClip();
     if (animate) { tagsBox.classList.remove('fade'); void tagsBox.offsetWidth; tagsBox.classList.add('fade'); }
     render(false);
   }

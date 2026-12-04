@@ -34,6 +34,20 @@ window.SITE = {
   // Background videos from Pexels (free licence), credited in CREDITS.md. sd plays on phones, hd on bigger
   // screens; the photo above shows first and stays when a video cannot play. Delete a line to use the photo only.
   videos: {
+    // Hero playlist (video-kit.js): these clips take turns in the hero, cross-fading every few seconds.
+    // Clip 1 is the same as hero below. Delete lines to show fewer; one line or none = the hero clip only.
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/34201374/14496426_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/34201374/14496427_1280_720_25fps.mp4' }, // chai poured
+      { sd: 'https://videos.pexels.com/video-files/6758573/6758573-sd_960_540_24fps.mp4', hd: 'https://videos.pexels.com/video-files/6758573/6758573-hd_1280_720_24fps.mp4' }, // latte art
+      { sd: 'https://videos.pexels.com/video-files/4656674/4656674-sd_960_540_30fps.mp4', hd: 'https://videos.pexels.com/video-files/4656674/4656674-hd_1280_720_60fps.mp4' }, // honey on a croissant
+      { sd: 'https://videos.pexels.com/video-files/32710205/13944589_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/32710205/13944590_1280_720_25fps.mp4' }, // pastries on the table
+    ],
+    // Section videos: menu = band behind the menu title, about = big tile in the photo mosaic.
+    // The cake clip stays under cakes below. Delete a line to show the photo only.
+    sections: {
+      menu: { sd: 'https://videos.pexels.com/video-files/37294912/15798082_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/37294912/15798086_1280_720_25fps.mp4' }, // bread in a wood-fired oven
+      about: { sd: 'https://videos.pexels.com/video-files/36830551/15604851_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/36830551/15604852_1280_720_25fps.mp4' }, // barista steaming milk
+    },
     hero: { sd: 'https://videos.pexels.com/video-files/34201374/14496426_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/34201374/14496427_1280_720_25fps.mp4' },
     cakes: { sd: 'https://videos.pexels.com/video-files/6942763/6942763-sd_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/6942763/6942763-hd_1280_720_25fps.mp4' },
   },

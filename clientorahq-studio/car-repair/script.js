@@ -72,7 +72,22 @@
   bgVideo($('hero-video'), vids.hero, $('hero-img'), false);
   if (imgs.workshop) $('workshop-media').prepend(photo(imgs.workshop, [600, 1000, 1600], '(min-width: 900px) 50vw, 100vw', { w: 1000, h: 1500 }));
   bgVideo($('why-video'), vids.why, $('workshop-media').querySelector('img'), true);
-  if (imgs.tools) $('tools-media').appendChild(photo(imgs.tools, [600, 1000], '(min-width: 900px) 40vw, 100vw', { w: 1000, h: 667 }));
+  if (imgs.tools) $('tools-media').prepend(photo(imgs.tools, [600, 1000], '(min-width: 900px) 40vw, 100vw', { w: 1000, h: 667 }));
+
+  // Section videos (config videos.sections): video-kit.js loads each one only when it nears the screen.
+  // The photo underneath is the poster and stays when the video is off (reduced motion, data saver, error).
+  const secVid = (v, cfg, holder, posterCfg, widths, sizes) => {
+    if (!v) return;
+    if (!cfg || !(cfg.sd || cfg.hd)) { v.remove(); return; }
+    if (posterCfg && posterCfg.src && holder && !holder.querySelector('img')) holder.prepend(photo(posterCfg, widths, sizes, { w: 1600, h: 900 }));
+    const img = holder && holder.querySelector('img');
+    v.dataset.sd = cfg.sd || ''; v.dataset.hd = cfg.hd || '';
+    if (img) v.dataset.poster = img.currentSrc || img.src;
+  };
+  const secs = vids.sections || {};
+  secVid($('svc-video'), secs.services, $('svc-film'), secs.services && secs.services.poster, [600, 1000, 1600], '(min-width: 900px) 45vw, 100vw');
+  if (!$('svc-video') && $('svc-film') && !$('svc-film').querySelector('img')) $('svc-film').remove();
+  secVid($('book-video'), secs.book, $('tools-media'));
 
   // Text and links
   document.title = `${site.name}, ${site.city}`;

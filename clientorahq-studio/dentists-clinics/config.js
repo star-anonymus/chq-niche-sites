@@ -53,6 +53,18 @@ window.SITE = {
       sd: 'https://videos.pexels.com/video-files/5099642/5099642-sd_960_540_30fps.mp4',
       hd: 'https://videos.pexels.com/video-files/5099642/5099642-hd_1280_720_30fps.mp4',
     },
+    // Hero playlist: the hero cross-fades through these clips (about 7 s each). Clip 1 is the hero clip above.
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/6763242/6763242-sd_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/6763242/6763242-hd_1280_720_25fps.mp4' },   // treatment room
+      { sd: 'https://videos.pexels.com/video-files/5356404/5356404-sd_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/5356404/5356404-hd_1280_720_25fps.mp4' },   // dentist and assistant at work
+      { sd: 'https://videos.pexels.com/video-files/4489274/4489274-sd_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/4489274/4489274-hd_1920_1080_25fps.mp4' }, // smile check
+      { sd: 'https://videos.pexels.com/video-files/5099635/5099635-sd_960_540_30fps.mp4', hd: 'https://videos.pexels.com/video-files/5099635/5099635-hd_1280_720_30fps.mp4' },   // sterilised instruments unpacked
+    ],
+    // Videos inside page sections (start when scrolled to, pause when scrolled away). Remove one to show only its photo.
+    sections: {
+      clinic: { sd: 'https://videos.pexels.com/video-files/4488843/4488843-sd_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/4488843/4488843-hd_1920_1080_25fps.mp4' },  // "Inside the clinic": clean instruments on a tray
+      doctors: { sd: 'https://videos.pexels.com/video-files/5892117/5892117-sd_960_540_30fps.mp4', hd: 'https://videos.pexels.com/video-files/5892117/5892117-hd_1280_720_30fps.mp4' }, // "Our doctors": dentist with a patient
+    },
   },
   treatments: [
     { name: 'Checkup and consultation', from: 1000, time: '20 to 30 min', text: 'The dentist looks at your teeth and gums, asks about your pain or worries, and explains what is needed and what it may cost.' },

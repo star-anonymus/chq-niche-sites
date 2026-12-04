@@ -36,12 +36,28 @@ window.SITE = {
   // is left out, fails, or the visitor has reduced motion or data saver on.
   videos: {
     hero: {
-      sd: 'https://videos.pexels.com/video-files/7154208/7154208-sd_960_540_25fps.mp4',
-      hd: 'https://videos.pexels.com/video-files/7154208/7154208-hd_1280_720_50fps.mp4',
+      sd: 'https://videos.pexels.com/video-files/7154212/7154212-sd_960_540_25fps.mp4',
+      hd: 'https://videos.pexels.com/video-files/7154212/7154212-hd_1280_720_50fps.mp4',
     },
     services: {
       sd: 'https://videos.pexels.com/video-files/8987207/8987207-sd_640_360_30fps.mp4',
       hd: 'https://videos.pexels.com/video-files/8987207/8987207-hd_1280_720_30fps.mp4',
+    },
+    // Hero clips that take turns (about 7 seconds each, cross-faded). The first is the hero clip above.
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/7154212/7154212-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/7154212/7154212-hd_1280_720_50fps.mp4' }, // keys handed to the buyers
+      { sd: 'https://videos.pexels.com/video-files/6870347/6870347-sd_960_540_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/6870347/6870347-hd_1280_720_30fps.mp4' }, // a tyre fitted
+      { sd: 'https://videos.pexels.com/video-files/7154224/7154224-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/7154224/7154224-hd_1280_720_50fps.mp4' }, // new owner with the key
+    ],
+    // Videos inside the page sections (the services band above is one). The photo shows first.
+    sections: {
+      sell: { // over the photo in "Sell to us": a car being washed
+        sd: 'https://videos.pexels.com/video-files/6873151/6873151-sd_640_360_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/6873151/6873151-hd_1280_720_25fps.mp4',
+      },
     },
   },
   // Shown in the hero next to the star rating.

@@ -26,3 +26,17 @@ No video files are stored here. The URLs live in `config.js` (`videos`).
 |---|---|---|
 | Hero: craftsman sanding a carved wooden panel | Yusif Jalil | https://www.pexels.com/video/mastering-woodwork-a-carpenter-s-craft-18366463/ |
 | Why buy here: wooden-frame sofa with cushions | Charlotte May | https://www.pexels.com/video/video-of-a-sofa-5824193/ |
+
+### Hero playlist and section videos (added 4 Dec 2026)
+
+The hero takes turns between four clips (`videos.heroPlaylist`); clip 1 is the craftsman clip above.
+
+| Used for | Videographer | Video page |
+|---|---|---|
+| Hero clip 2: styled living room | Owen Mathias | https://www.pexels.com/video/cozy-modern-living-room-with-fireplace-34955003/ |
+| Hero clip 3: floor tiles being laid | Martina Tomšič | https://www.pexels.com/video/a-person-installing-floor-tiles-4729560/ |
+| Hero clip 4: paint roller on a wall | Afonso Oliveira | https://www.pexels.com/video/rear-view-on-woman-painting-wall-with-white-paint-9823147/ |
+| Calculator: floor tiling with levelling clips | Kuiyibo Campos | https://www.pexels.com/video/professional-floor-tiling-in-progress-40773985/ |
+| Quotation: living room with a green wall | Owen Mathias | https://www.pexels.com/video/modern-stylish-living-room-with-cozy-vibes-34955010/ |
+
+The photo under the calculator clip is the Tiles and sanitary catalogue photo (Tile Merchant Ireland, above).

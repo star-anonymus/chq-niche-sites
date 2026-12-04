@@ -34,6 +34,23 @@ window.SITE = {
   },
   // Plays in the gift finder on wide screens while it waits for answers. The box is small, so one file serves.
   giftVideo: { sd: 'https://videos.pexels.com/video-files/3927678/3927678-sd_960_506_25fps.mp4' },
+  // More video (video-kit.js, 4 Dec 2026). heroPlaylist: the hero arch shows these clips in turn, cross-fading
+  // every few seconds; the first one is the hero video above. sections: looping clips in the shop and visit
+  // sections, each over a photo that stays as the poster. Leave a section's sd and hd empty for the photo only.
+  videos: {
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/36353836/15419548_960_540_50fps.mp4', hd: 'https://videos.pexels.com/video-files/36353836/15419550_1280_720_50fps.mp4' },
+      { sd: 'https://videos.pexels.com/video-files/5556434/5556434-sd_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/5556434/5556434-hd_1280_720_50fps.mp4' },
+      { sd: 'https://videos.pexels.com/video-files/8447664/8447664-sd_960_506_25fps.mp4', hd: 'https://videos.pexels.com/video-files/8447664/8447664-hd_1366_720_25fps.mp4' },
+      { sd: 'https://videos.pexels.com/video-files/11208309/11208309-sd_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/11208309/11208309-hd_1280_720_50fps.mp4' },
+    ],
+    sections: {
+      // The shop: beside the heading, a shopper looking along a rail (the tile is small, so 960 px is the large file)
+      shop: { sd: 'https://videos.pexels.com/video-files/7679423/7679423-sd_640_338_25fps.mp4', hd: 'https://videos.pexels.com/video-files/7679423/7679423-sd_960_506_25fps.mp4' },
+      // Visit the shop: a bottle of scent beside white roses
+      visit: { sd: 'https://videos.pexels.com/video-files/8447668/8447668-sd_960_506_25fps.mp4', hd: 'https://videos.pexels.com/video-files/8447668/8447668-hd_1366_720_25fps.mp4' },
+    },
+  },
 
   // Photos. Swap any URL for the shop's own photo. Unsplash links get size settings added by script.js.
   images: {

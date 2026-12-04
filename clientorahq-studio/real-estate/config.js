@@ -27,6 +27,8 @@ window.SITE = {
     interiorAlt: 'A bright double-height living room with a staircase',
     poolside: 'https://images.unsplash.com/photo-1751395465583-0977b7f49a5c?w=1000&q=70&auto=format&fit=crop',
     poolsideAlt: 'A modern house with a covered terrace beside a pool',
+    exterior: 'https://images.unsplash.com/photo-1751395465170-301bb0a482a8?w=1600&q=70&auto=format&fit=crop',
+    exteriorAlt: 'A modern double-storey house with a garage',
   },
   // Silent looping videos from Pexels (free licence, hotlinked; see CREDITS.md). sd plays on phones, hd on
   // wider screens. Remove a block (or leave sd and hd empty) to show the photo only.
@@ -38,6 +40,30 @@ window.SITE = {
     interior: {
       sd: 'https://videos.pexels.com/video-files/7578540/7578540-sd_640_360_30fps.mp4',
       hd: 'https://videos.pexels.com/video-files/7578540/7578540-hd_1280_720_30fps.mp4',
+    },
+    // Hero clips that take turns (video-kit.js cross-fades every 7-8 s). Clip 1 is the hero clip above.
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/2478388/2478388-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/2478388/2478388-hd_1280_720_25fps.mp4' }, // drone over a housing society
+      { sd: 'https://videos.pexels.com/video-files/39024336/16605540_960_540_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/39024336/16605545_1280_720_30fps.mp4' }, // modern house at dusk, from above
+      { sd: 'https://videos.pexels.com/video-files/19227878/19227878-sd_960_540_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/19227878/19227878-hd_1280_720_30fps.mp4' }, // bright kitchen with an island
+      { sd: 'https://videos.pexels.com/video-files/34874524/14777092_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/34874524/14777094_1280_720_25fps.mp4' }, // bright living room
+    ],
+    // Videos further down the page, loaded only when scrolled near. poster: the photo shown before it plays.
+    sections: {
+      // "Societies we cover" band, behind a dark overlay.
+      societies: {
+        sd: 'https://videos.pexels.com/video-files/34613350/14669134_640_360_60fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/34613350/14669138_1280_720_60fps.mp4',
+      },
+      // Wide clip under "How we work".
+      how: {
+        sd: 'https://videos.pexels.com/video-files/39105099/16638009_960_540_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/39105099/16638011_1280_720_30fps.mp4',
+      },
     },
   },
   // Neutral list: no phase or sector claims. Replace with the areas you really deal in.

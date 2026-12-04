@@ -47,6 +47,18 @@ window.SITE = {
       sd: 'https://videos.pexels.com/video-files/6290535/6290535-sd_960_540_30fps.mp4',
       hd: 'https://videos.pexels.com/video-files/6290535/6290535-hd_1280_720_30fps.mp4',
     },
+    // Hero playlist: the hero cross-fades through these clips (about 7 s each). Clip 1 is the hero clip above.
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/5998352/5998352-sd_960_540_30fps.mp4', hd: 'https://videos.pexels.com/video-files/5998352/5998352-hd_1280_720_30fps.mp4' }, // doctor with a patient
+      { sd: 'https://videos.pexels.com/video-files/4352135/4352135-sd_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/4352135/4352135-hd_1280_720_25fps.mp4' }, // blood pressure check
+      { sd: 'https://videos.pexels.com/video-files/6290543/6290543-sd_960_540_30fps.mp4', hd: 'https://videos.pexels.com/video-files/6290543/6290543-hd_1280_720_30fps.mp4' }, // lab technician with samples
+      { sd: 'https://videos.pexels.com/video-files/6997941/6997941-sd_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/6997941/6997941-hd_1280_720_25fps.mp4' }, // clinic reception
+    ],
+    // Videos inside page sections (start when scrolled to, pause when scrolled away). Remove one to show only its photo.
+    sections: {
+      book: { sd: 'https://videos.pexels.com/video-files/5998350/5998350-sd_960_540_30fps.mp4', hd: 'https://videos.pexels.com/video-files/5998350/5998350-hd_1280_720_30fps.mp4' },   // "Book a visit": doctor checking a child
+      about: { sd: 'https://videos.pexels.com/video-files/6997951/6997951-sd_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/6997951/6997951-hd_1280_720_25fps.mp4' },  // "A calm place to be seen": reception desk
+    },
   },
 
   // Services and specialities. from = consultation or service fee in PKR (shown as "from Rs ...").

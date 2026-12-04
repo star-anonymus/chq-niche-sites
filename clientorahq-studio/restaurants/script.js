@@ -107,6 +107,17 @@
     }, { threshold: 0.05 }).observe(v);
   });
 
+  // Section clips (config.videos.sections): video-kit.js plays them over the photo of the same name,
+  // only near the screen. No clip in config (or reduced motion): the element goes and the photo stays.
+  document.querySelectorAll('video[data-clip]').forEach((v) => {
+    const cfg = ((site.videos || {}).sections || {})[v.dataset.clip];
+    if (!cfg || !(cfg.sd || cfg.hd) || calm) { v.remove(); return; }
+    v.dataset.sd = cfg.sd || '';
+    v.dataset.hd = cfg.hd || '';
+    const ph = (site.images || {})[v.dataset.clip];
+    if (ph && ph.src) v.dataset.poster = sized(ph.src, 1000);
+  });
+
   // ---- Open-now pill and the hero trust row: rating from the sample reviews, delivery time, config.trust ----
   const today = new Date().getDay();
   const todayHours = (site.hours || []).find((h) => (h.days || []).includes(today));

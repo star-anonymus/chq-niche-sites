@@ -32,12 +32,26 @@ window.SITE = {
     hero: { src: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd', alt: 'Cheese burger with lettuce, tomato and onion' },
     kitchen: { src: 'https://images.unsplash.com/photo-1530469912745-a215c6b256ea', alt: 'Chicken shawarma roasting on the spit' },
     plate: { src: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783', alt: 'Shawarma with garlic sauce and pickles' },
+    menuBand: { src: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add', alt: 'Beef burger with cheese on a dark board' },
     fries2: { src: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d', alt: 'Basket of golden fries' },
   },
 
   // Background videos from Pexels (free licence), credited in CREDITS.md. sd plays on phones, hd on bigger
   // screens; the photo above shows first and stays when a video cannot play. Delete a line to use the photo only.
   videos: {
+    // Hero playlist (video-kit.js): these clips take turns in the hero, cross-fading every few seconds.
+    // Clip 1 is the same as hero below. Delete lines to show fewer; one line or none = the hero clip only.
+    heroPlaylist: [
+      { sd: 'https://videos.pexels.com/video-files/5081458/5081458-sd_960_540_24fps.mp4', hd: 'https://videos.pexels.com/video-files/5081458/5081458-hd_1920_1080_24fps.mp4' }, // patty on the grill
+      { sd: 'https://videos.pexels.com/video-files/8477404/8477404-sd_960_540_24fps.mp4', hd: 'https://videos.pexels.com/video-files/8477404/8477404-hd_1280_720_24fps.mp4' }, // burgers assembled
+      { sd: 'https://videos.pexels.com/video-files/10802656/10802656-sd_960_540_24fps.mp4', hd: 'https://videos.pexels.com/video-files/10802656/10802656-hd_1280_720_24fps.mp4' }, // pizza out of the oven
+    ],
+    // Section videos: menu = band behind the menu title, kitchen2 = small tile in the kitchen section.
+    // The fryer clip stays under kitchen below. Delete a line to show the photo only.
+    sections: {
+      menu: { sd: 'https://videos.pexels.com/video-files/8879537/8879537-sd_960_506_25fps.mp4', hd: 'https://videos.pexels.com/video-files/8879537/8879537-hd_1366_720_25fps.mp4' }, // cheeseburger close-up
+      kitchen2: { sd: 'https://videos.pexels.com/video-files/5528182/5528182-sd_640_360_25fps.mp4', hd: 'https://videos.pexels.com/video-files/5528182/5528182-hd_1280_720_50fps.mp4' }, // shawarma sliced off the spit
+    },
     hero: { sd: 'https://videos.pexels.com/video-files/5081458/5081458-sd_960_540_24fps.mp4', hd: 'https://videos.pexels.com/video-files/5081458/5081458-hd_1920_1080_24fps.mp4' },
     kitchen: { sd: 'https://videos.pexels.com/video-files/2922562/2922562-sd_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/2922562/2922562-hd_1280_720_25fps.mp4' },
   },

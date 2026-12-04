@@ -121,6 +121,17 @@
   }
   startVideo(document.getElementById('hero-vid'), vids.hero, imgs.hero && sized(imgs.hero.src, 1600));
   startVideo(document.getElementById('sofa-vid'), vids.sofa, imgs.marble && sized(imgs.marble.src, 600));
+  // Section videos: the URLs come from config.js (videos.sections); video-kit.js plays them only when they are
+  // near the screen and never under reduced motion or data saving. Without a clip the photo underneath stays.
+  const secVids = vids.sections || {};
+  document.querySelectorAll('video[data-vk-key]').forEach((v) => {
+    const key = v.dataset.vkKey;
+    const c = secVids[key];
+    if (!c || !(c.sd || c.hd)) { v.remove(); return; }
+    v.dataset.sd = c.sd || '';
+    v.dataset.hd = c.hd || '';
+    if (imgs[key] && imgs[key].src) v.dataset.poster = sized(imgs[key].src, 1000);
+  });
 
   // ---------- at-a-glance row: sample rating and open now ----------
   const proof = document.getElementById('proof');

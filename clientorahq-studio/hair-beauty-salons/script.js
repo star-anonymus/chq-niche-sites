@@ -124,6 +124,19 @@
     }
   }
 
+  // Section videos: video-kit.js plays any <video data-vk> near the screen. The files come from
+  // config.js (videos.sections); the photo in the same frame is the poster. No file: no video.
+  const secVids = (site.videos && site.videos.sections) || {};
+  document.querySelectorAll('video[data-vk-key]').forEach((v) => {
+    const c = secVids[v.dataset.vkKey] || {};
+    if (!c.sd && !c.hd) { v.remove(); return; }
+    v.dataset.sd = c.sd || c.hd;
+    v.dataset.hd = c.hd || c.sd;
+    const img = v.parentNode.querySelector('img[data-img]');
+    const ph = img && site.images[img.dataset.img];
+    if (ph && ph.src) v.dataset.poster = isUnsplash(ph.src) ? sized(ph.src, 1000) : ph.src;
+  });
+
   // Hero proof: average rating of the reviews below, and a live open or closed note from openTimes
   const avg = site.reviews.reduce((s, r) => s + r[0], 0) / (site.reviews.length || 1);
   const rating = document.getElementById('proof-rating');

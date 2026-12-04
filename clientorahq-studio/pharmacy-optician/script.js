@@ -122,6 +122,17 @@
   const vids = site.videos || {};
   mountVideo(document.getElementById('hero-video'), vids.hero, heroImg);
   mountVideo(document.getElementById('eyes-video'), vids.eyes, document.getElementById('eyes-img'));
+  // Section videos (config.js videos.sections): video-kit.js loads each one when it nears the screen.
+  // The photo next to it is the poster; no clip, reduced motion or data saver leaves the photo alone.
+  const secClips = vids.sections || {};
+  document.querySelectorAll('video[data-vk][data-clip]').forEach((v) => {
+    const clip = secClips[v.dataset.clip];
+    if (!clip || !(clip.sd || clip.hd) || reduce || saveData) { v.remove(); return; }
+    v.dataset.sd = clip.sd || clip.hd;
+    v.dataset.hd = clip.hd || clip.sd;
+    const photo = v.parentNode.querySelector('img');
+    if (photo) v.dataset.poster = photo.currentSrc || photo.src;
+  });
 
   const toast = document.getElementById('toast');
   let toastTimer;

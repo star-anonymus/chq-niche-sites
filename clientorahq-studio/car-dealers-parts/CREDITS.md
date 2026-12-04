@@ -26,5 +26,10 @@ Background videos are hotlinked from Pexels (free Pexels License), not stored in
 
 | Used for | Videographer | Video page |
 |---|---|---|
-| Hero: handshake and key handover in a showroom | Antoni Shkraba | https://www.pexels.com/video/a-man-buying-car-7154208/ |
+| Hero (playlist 1): salesman hands the key to a couple in their car | Antoni Shkraba | https://www.pexels.com/video/couple-buying-a-car-7154212/ |
+| Hero playlist 2: mechanic fitting a wheel | Gustavo Fring | https://www.pexels.com/video/a-mechanic-changing-a-wheel-6870347/ |
+| Hero playlist 3: new owner holding the key beside her car | Antoni Shkraba | https://www.pexels.com/video/a-happy-woman-holding-the-car-key-7154224/ |
 | Services band: a tyre being fitted with an impact wrench | Artem Podrez | https://www.pexels.com/video/a-worker-using-an-impact-wrench-on-a-vehicle-s-wheel-8987207/ |
+| Sell to us: a car washed with a soapy sponge | Tima Miroshnichenko | https://www.pexels.com/video/man-washing-car-6873151/ |
+
+The earlier hero clip (key handover, Pexels 7154208) was replaced on 4 Dec 2026 because its last seconds show a half-cropped car badge.

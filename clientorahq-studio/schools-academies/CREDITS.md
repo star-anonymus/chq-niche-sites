@@ -27,6 +27,13 @@ videos.pexels.com, not saved here. The links live in `config.js` under `videos`.
 |---|---|---|---|
 | videos.hero | Hero (students reading and writing at their desks in a classroom) | Yan Krukau | https://www.pexels.com/video/student-studying-in-classroom-8617459/ |
 | videos.teacher | Teachers section (teacher drawing at the whiteboard, students watching) | kaboompics | https://www.pexels.com/video/a-teacher-writing-on-the-whiteboard-8108223/ |
+| videos.heroPlaylist, clip 2 | Hero (a student writing in her notebook) | Yan Krukau | https://www.pexels.com/video/students-taking-notes-8617394/ |
+| videos.heroPlaylist, clip 3 | Hero (the teacher helps a student at her desk) | Yan Krukau | https://www.pexels.com/video/teacher-teaching-a-student-8617052/ |
+| videos.heroPlaylist, clip 4 | Hero (chemistry practical in the science lab) | Vincuk Konan | https://www.pexels.com/video/teenagers-learning-chemistry-at-school-laboratory-10643516/ |
+| videos.sections.computers | What we promise (students typing on a laptop in class) | Roman Odintsov | https://www.pexels.com/video/two-schoolboys-with-laptop-in-classroom-11025563/ |
+| videos.sections.admission | Admission background (students writing in class) | Pavel Danilyuk | https://www.pexels.com/video/students-writing-on-paper-8342363/ |
+
+Clip 1 of the hero playlist is videos.hero. The playlist and the section videos are played by `video-kit.js`.
 
 Fonts: Unbounded and Figtree from Google Fonts (SIL Open Font License).
 Icons: inline SVG drawn for this demo.

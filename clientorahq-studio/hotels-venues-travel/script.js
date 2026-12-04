@@ -161,9 +161,13 @@
       } else if (started) video.pause();
     }, { rootMargin: '120px 0px' }).observe(video);
     if (toggle) toggle.addEventListener('click', () => {
-      userPaused = !video.paused;
-      if (userPaused) video.pause();
-      else play();
+      // With a hero playlist (video-kit.js) another clip may be showing: the kit pauses/plays the right one
+      if (video.vkToggle) userPaused = video.vkToggle();
+      else {
+        userPaused = !video.paused;
+        if (userPaused) video.pause();
+        else play();
+      }
       toggle.setAttribute('aria-label', `${userPaused ? 'Play' : 'Pause'} the ${label}`);
       toggle.querySelector('use').setAttribute('href', userPaused ? '#i-play' : '#i-pause');
     });
@@ -556,6 +560,35 @@
     f.appendChild(lazyImg(g.img, g.alt, 1000, 750, i === 0 ? '(min-width: 900px) 50vw, 92vw' : '(min-width: 900px) 25vw, 46vw'));
     if (g.label) f.appendChild(el('figcaption', '', g.label));
     gal.appendChild(f);
+  });
+
+  // Section videos (played by video-kit.js): clips come from config.js videos.sections; the photo under
+  // each one is its poster and stays visible until the clip plays. No clip in config: no video.
+  const secClips = vids.sections || {};
+  const firstTile = gal && gal.querySelector('.g-big');
+  if (firstTile && secClips.gallery) {
+    const v = document.createElement('video');
+    v.className = 'sec-video';
+    v.dataset.vk = '';
+    v.dataset.section = 'gallery';
+    v.muted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.preload = 'none';
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.setAttribute('aria-hidden', 'true');
+    v.tabIndex = -1;
+    firstTile.insertBefore(v, firstTile.querySelector('figcaption'));
+  }
+  const secPosters = { booking: im.booking, gallery: ((site.gallery || [])[0] || {}).img };
+  document.querySelectorAll('video[data-section]').forEach((v) => {
+    const clip = secClips[v.dataset.section];
+    if (!clip || !(clip.sd || clip.hd)) { v.remove(); return; }
+    if (clip.sd) v.dataset.sd = clip.sd;
+    if (clip.hd) v.dataset.hd = clip.hd;
+    const poster = secPosters[v.dataset.section];
+    if (poster) v.dataset.poster = poster;
   });
 
   watchImgs(document);

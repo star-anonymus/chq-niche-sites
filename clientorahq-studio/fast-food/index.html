@@ -79,9 +79,13 @@
 <main id="main">
   <section class="sec menu-sec" id="menu" aria-labelledby="menu-h">
     <div class="wrap">
-      <div class="head">
-        <h2 id="menu-h">The menu</h2>
-        <p class="head-sub">Prices in PKR. Tap Add, then send the whole order on WhatsApp.</p>
+      <div class="vband ph">
+        <img data-img="menuBand" data-w="1000" alt="" width="1600" height="900" loading="lazy" decoding="async">
+        <video class="vk-video" data-vk data-clip="menu" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <div class="vband-copy">
+          <h2 id="menu-h">The menu</h2>
+          <p class="head-sub">Prices in PKR. Tap Add, then send the whole order on WhatsApp.</p>
+        </div>
       </div>
       <div class="tabs" id="tabs" role="tablist" aria-label="Menu categories"></div>
       <div class="menu-grid">
@@ -126,7 +130,7 @@
         <h2 id="kt-h">Hot from our kitchen, not a warmer</h2>
         <ul id="about-list" class="ticks"></ul>
         <div class="kt-pair">
-          <figure class="ph"><img data-img="plate" data-w="600" alt="" width="600" height="450" loading="lazy" decoding="async"></figure>
+          <figure class="ph vtile"><img data-img="plate" data-w="600" alt="" width="600" height="450" loading="lazy" decoding="async"><video class="vk-video" data-vk data-clip="kitchen2" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure>
           <figure class="ph"><img data-img="fries2" data-w="600" alt="" width="600" height="450" loading="lazy" decoding="async"></figure>
         </div>
       </div>
@@ -226,5 +230,6 @@
 
 <script src="config.js"></script>
 <script src="script.js"></script>
+<script src="video-kit.js" defer></script>
 </body>
 </html>

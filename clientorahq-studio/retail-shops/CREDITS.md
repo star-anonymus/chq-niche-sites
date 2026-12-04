@@ -40,3 +40,11 @@ The URLs live in `config.js` (`video.sd` for phones, `video.hd` for wider screen
 |---|---|---|---|
 | Hero arch: trays of gold bangles in a jewellery shop window | Sururi Ballıdağ Director | https://www.pexels.com/video/elegant-display-of-gold-jewelry-in-store-36353836/ | 960x540 (2.7 MB), 1280x720 (4.4 MB) |
 | Gift finder (wide screens): hands wrapping a box in brown paper | cottonbro studio | https://www.pexels.com/video/a-person-is-wrapping-a-brown-paper-bag-with-ribbon-3927678/ | 960x506 (1.9 MB), one file for all screens: the box is small |
+| Hero playlist, clip 2: a gold necklace, close up | Naresh Babu | https://www.pexels.com/video/close-up-view-of-a-gold-necklace-5556434/ | 960x540 (1.4 MB), 1280x720 (2.2 MB) |
+| Hero playlist, clip 3: a perfume bottle beside a white rose (no label) | MART PRODUCTION | https://www.pexels.com/video/a-bottle-of-perfume-next-to-a-white-rose-8447664/ | 960x506 (0.4 MB), 1366x720 (0.7 MB) |
+| Hero playlist, clip 4: a gift being wrapped, seen from above | whiterecord | https://www.pexels.com/video/directly-above-view-of-gift-wrapping-11208309/ | 960x540 (2.5 MB), 1280x720 (5.3 MB) |
+| The shop, beside the heading: a shopper looking along a clothes rail | MART PRODUCTION | https://www.pexels.com/video/woman-taking-photos-of-the-clothes-using-her-mobile-phone-7679423/ | 640x338 (1.9 MB), 960x506 (5.4 MB): the tile is small |
+| Visit the shop: a scent bottle and white roses on a table | MART PRODUCTION | https://www.pexels.com/video/perfume-bottle-and-fresh-flowers-in-a-table-8447668/ | 960x506 (0.6 MB), 1366x720 (1.1 MB) |
+
+The hero clips take turns through `video-kit.js` (`videos.heroPlaylist` in `config.js`); the section clips are in
+`videos.sections`. Under the section clips are the sandal shelves and perfume photos listed above.

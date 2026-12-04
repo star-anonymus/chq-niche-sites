@@ -25,10 +25,17 @@ Icons and the cake drawing are inline SVG made for this demo.
 
 ## Videos
 
-Both clips are from Pexels (Pexels License, free for commercial use). They are hotlinked from videos.pexels.com,
+All clips are from Pexels (Pexels License, free for commercial use). They are hotlinked from videos.pexels.com,
 not saved in this folder. The URLs live in `config.js` (`videos`); phones get the SD file, bigger screens the HD file.
 
 | Used for | Videographer | Video page |
 |---|---|---|
 | Hero: tea poured into a cup in a cafe | Nathan J Hilton | https://www.pexels.com/video/elegant-pouring-tea-in-cozy-cafe-ambiance-34201374/ |
 | Cake section: piping cream on a cake | Pavel Danilyuk | https://www.pexels.com/video/a-person-decorating-a-cake-with-icing-6942763/ |
+| Hero playlist, clip 2: latte art poured | K | https://www.pexels.com/video/coffe-art-6758573/ |
+| Hero playlist, clip 3: honey on a croissant | Momodou Ndow | https://www.pexels.com/video/person-putting-honey-on-bread-4656674/ |
+| Hero playlist, clip 4: pastries on a wooden table | Anh Nguyen | https://www.pexels.com/video/delicious-breakfast-pastries-on-wooden-table-32710205/ |
+| Menu band: bread in a wood-fired oven | Yasin Onuş | https://www.pexels.com/video/wood-fired-bakery-artisan-bread-baking-37294912/ |
+| About mosaic tile: barista steaming milk | Yasin Onuş | https://www.pexels.com/video/barista-steaming-milk-for-coffee-preparation-36830551/ |
+
+The hero clips take turns (video-kit.js, `videos.heroPlaylist` in config.js); clip 1 is the hero clip above.

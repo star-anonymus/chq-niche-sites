@@ -94,6 +94,16 @@
     const w = Number(img.dataset.w) || 1000;
     setImg(img, imgs[img.dataset.img], w, w > 600 ? '(min-width: 960px) 45vw, 100vw' : undefined);
   });
+  // Section videos: video-kit.js plays them when they come on screen. The URLs come from config.js.
+  const secVids = (site.videos || {}).sections || {};
+  document.querySelectorAll('video[data-sec]').forEach((v) => {
+    const c = secVids[v.dataset.sec];
+    if (!c || !(c.sd || c.hd)) { v.remove(); return; }
+    if (c.sd) v.dataset.sd = c.sd;
+    if (c.hd) v.dataset.hd = c.hd;
+    const photo = v.parentNode.querySelector('img');
+    if (photo && (photo.currentSrc || photo.src)) v.dataset.poster = photo.currentSrc || photo.src;
+  });
 
   // Choice chips and segmented buttons are radio / checkbox inputs inside labels.
   function choice(box, type, name, value, label, checked) {

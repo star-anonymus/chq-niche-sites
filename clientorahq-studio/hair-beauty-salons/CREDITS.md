@@ -11,6 +11,15 @@ The URLs live in `config.js` (`video.sd` for phones, `video.hd` for wider screen
 | Where | Videographer | Pexels page | Files |
 |---|---|---|---|
 | Hero background: a makeup artist in a hijab doing a bride's eye makeup (mirrored on the page) | Tuti Isnawati | https://www.pexels.com/video/bride-getting-makeup-done-by-artist-in-studio-39885037/ | 960x540 (0.7 MB), 1920x1080 (2.7 MB) |
+| Hero playlist, clip 2: mehndi being applied along a bride's arm | Naresh Babu | https://www.pexels.com/video/intricate-henna-design-applied-to-arm-34109993/ | 960x540 (0.6 MB), 1920x1080 (2.6 MB) |
+| Hero playlist, clip 3: close-up of eyeliner going on | Tuti Isnawati | https://www.pexels.com/video/makeup-artist-applying-eye-makeup-detail-39885040/ | 960x540 (0.6 MB), 1920x1080 (2.2 MB) |
+| Hero playlist, clip 4: a stylist straightening dark hair | Ron Lach | https://www.pexels.com/video/a-hairdresser-using-a-hair-straightener-on-a-client-10318429/ | 640x338 (1.4 MB), 1366x720 (5.3 MB) |
+| Bridal lookbook video band: mehndi being applied at a mehndi gathering | Naresh Babu | https://www.pexels.com/video/intricate-mehndi-design-application-on-bride-s-arm-36750683/ | 960x540 (0.9 MB), 1920x1080 (2.8 MB) |
+| Promises bento tile: a stylist blow-drying with a round brush | Ahimsa - OM | https://www.pexels.com/video/professional-hair-stylist-styling-client-s-hair-31950931/ | 640x360 (1.6 MB), 1280x720 (5.4 MB) |
+| Booking frame: a face mask brushed on during a facial | Polina Tankilevitch | https://www.pexels.com/video/a-woman-getting-facial-treatment-in-a-beauty-clinic-3741666/ | 960x540 (1.1 MB), 1920x1080 (3.2 MB) |
+
+The hero clips take turns through `video-kit.js` (`videos.heroPlaylist` in `config.js`); the section clips are in
+`videos.sections`. The bridal band's photo underneath is the Lookbook: Mehndi photo below.
 
 ## Photos
 

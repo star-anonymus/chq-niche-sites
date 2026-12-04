@@ -50,6 +50,38 @@ window.SITE = {
       sd: 'https://videos.pexels.com/video-files/8108223/8108223-sd_960_506_25fps.mp4',
       hd: 'https://videos.pexels.com/video-files/8108223/8108223-hd_1366_720_25fps.mp4',
     },
+    // Hero playlist: the hero cross-fades through these clips (3 or 4). Keep the first one the same as hero above.
+    heroPlaylist: [
+      { // students reading and writing at their desks
+        sd: 'https://videos.pexels.com/video-files/8617459/8617459-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/8617459/8617459-hd_1280_720_25fps.mp4',
+      },
+      { // a student writing in her notebook
+        sd: 'https://videos.pexels.com/video-files/8617394/8617394-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/8617394/8617394-hd_1280_720_25fps.mp4',
+      },
+      { // the teacher helps a student at her desk
+        sd: 'https://videos.pexels.com/video-files/8617052/8617052-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/8617052/8617052-hd_1280_720_25fps.mp4',
+      },
+      { // chemistry practical in the science lab
+        sd: 'https://videos.pexels.com/video-files/10643516/10643516-sd_960_540_30fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/10643516/10643516-hd_1280_720_30fps.mp4',
+      },
+    ],
+    // Videos inside the page sections. Each loads only when its section comes near the screen. null = photo only.
+    sections: {
+      // What we promise: students practising on a laptop in the computer class
+      computers: {
+        sd: 'https://videos.pexels.com/video-files/11025563/11025563-sd_960_506_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/11025563/11025563-hd_1366_720_25fps.mp4',
+      },
+      // Admission: students writing in class, faint behind the dark overlay
+      admission: {
+        sd: 'https://videos.pexels.com/video-files/8342363/8342363-sd_960_540_25fps.mp4',
+        hd: 'https://videos.pexels.com/video-files/8342363/8342363-hd_1280_720_25fps.mp4',
+      },
+    },
   },
 
   // Levels shown as filter buttons on the programs section.

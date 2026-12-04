@@ -236,7 +236,7 @@ textarea { resize: vertical; }
 .step-nav .btn:last-child, .step-nav #nextStep, .step-nav #sendOrder { margin-left: auto; }
 
 .ticket { background: var(--dark); color: #f3e9d6; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-lg); position: relative; }
-.ticket-photo { aspect-ratio: 16 / 8; background: linear-gradient(150deg, #e8ddca, #b08a3e); }
+.ticket-photo { position: relative; overflow: hidden; aspect-ratio: 16 / 8; background: linear-gradient(150deg, #e8ddca, #b08a3e); }
 .ticket-photo img { width: 100%; height: 100%; object-fit: cover; }
 .ticket-body { padding: 1.3rem 1.3rem 1.4rem; margin: .6rem; border: 1.5px dashed rgba(176, 138, 62, .6); border-radius: var(--r); }
 .ticket-title { font: italic 500 1.4rem var(--display); color: var(--gold); margin-bottom: .8rem; }
@@ -251,8 +251,12 @@ textarea { resize: vertical; }
 /* Rates */
 .rates { background: var(--paper); }
 .rates-in { display: grid; gap: 2.5rem; align-items: start; }
-.rates-photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; background: linear-gradient(150deg, #c9a46a, #6d2a34); box-shadow: var(--shadow-lg); }
+.rates-photo { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; background: linear-gradient(150deg, #c9a46a, #6d2a34); box-shadow: var(--shadow-lg); }
 .rates-photo img { width: 100%; height: 100%; object-fit: cover; }
+/* Section videos (video-kit.js): over the photo, faded in only once the clip really plays */
+.sec-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s var(--ease); pointer-events: none; }
+.sec-video.vk-playing { opacity: 1; }
+.sec-video.vk-failed { display: none; }
 .rate-group { margin-top: 2rem; }
 .rate-group h3 { color: var(--primary); display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: .5rem; border-bottom: 1.5px solid var(--primary); }
 .rate-group h3 small { font: 400 .85rem var(--text); color: var(--muted); letter-spacing: 0; white-space: nowrap; }

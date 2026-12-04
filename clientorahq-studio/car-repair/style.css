@@ -256,6 +256,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--signal);
 .bg-video.on{opacity:1}
 .media>img{position:relative;z-index:0}
 .why-media .bg-video{z-index:1}
+/* section videos (video-kit.js): over their photo, shown once playing */
+.bg-video[data-vk]{z-index:1}
+.bg-video.vk-playing{opacity:1}
+.svc-top{display:grid;gap:0 3rem;margin-bottom:2.2rem}
+.svc-top .head{margin-bottom:1.6rem}
+.svc-film{aspect-ratio:16/9;max-height:60vh;border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.svc-film img{position:absolute;inset:0}
 .hero .bg-video{object-position:68% center}
 /* skeleton while a photo loads */
 .media::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(236,231,223,.07) 50%,transparent 70%) 0 0/250% 100%;animation:shimmer 1.4s linear infinite}
@@ -328,6 +335,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--signal);
     linear-gradient(180deg,rgba(18,20,24,.55) 0%,transparent 25%,transparent 70%,var(--base) 100%)}
   .hero-media img,.hero .bg-video{object-position:center}
   .svc-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(380px,auto)}
+  .svc-top{grid-template-columns:1.1fr .9fr;align-items:end}
+  .svc-top .head{margin-bottom:0}
   .svc:first-child{grid-column:span 2;grid-row:span 2}
   .svc:first-child h3{font-size:3.6rem}
   .svc:first-child .svc-body{padding:36px}
