@@ -55,7 +55,14 @@
       img.srcset = [600, 1000, 1600].map((w) => `${sized(url, w)} ${w}w`).join(', ');
       img.sizes = img.dataset.sizes || '100vw';
     }
+    const ph = img.closest('.ph');
+    if (ph) {
+      const done = () => ph.classList.add('ok');
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    }
     img.src = sized(url, 1000);
+    if (img.complete && img.naturalWidth && ph) ph.classList.add('ok');
   });
 
   const el = (tag, cls, text) => {
@@ -108,13 +115,32 @@
   }
   const firstOpen = days.find((x) => x.open.length);
 
-  // Hero: trust strip and the earliest time a patient can request.
-  const trust = [];
-  if (closed.includes(now.getDay())) trust.push('Closed today');
-  else if (site.closingTime && nowMin < toMin(site.closingTime)) trust.push(`Open today till ${site.closingTime}`);
-  fill('trust', trust.concat(site.trust || []), (t, i) => {
+  // Hero proof row: average of the sample reviews, open now, reply time. Then the trust strip.
+  const ratings = (site.reviews || []).map((r) => Math.max(1, Math.min(5, Number(r[3]) || 5)));
+  const pStars = document.getElementById('proof-stars');
+  if (pStars && ratings.length) {
+    const avg = ratings.reduce((a, b) => a + b, 0) / ratings.length;
+    for (let i = 0; i < 5; i++) pStars.appendChild(icon('star'));
+    pStars.setAttribute('aria-label', `${avg.toFixed(1)} out of 5 stars`);
+    document.getElementById('proof-score').textContent = avg.toFixed(1);
+    document.getElementById('proof-count').textContent = `from ${ratings.length} sample reviews`;
+  } else if (pStars) pStars.parentElement.hidden = true;
+  const opensAt = toMin(((site.slots || [])[0] || { times: [] }).times[0]);
+  const pOpen = document.getElementById('proof-open');
+  if (pOpen && site.closingTime) {
+    const shutToday = closed.includes(now.getDay());
+    const isOpen = !shutToday && nowMin >= opensAt && nowMin < toMin(site.closingTime);
+    let txt = 'Closed now';
+    if (isOpen) txt = `Open now, till ${site.closingTime}`;
+    else if (!shutToday && nowMin < opensAt) txt = `Opens today at ${site.slots[0].times[0]}`;
+    pOpen.lastElementChild.textContent = txt;
+    pOpen.classList.toggle('is-open', isOpen);
+    pOpen.hidden = false;
+  }
+  const trustItems = (site.replyTime ? [site.replyTime] : []).concat(site.trust || []);
+  fill('trust', trustItems, (t, i) => {
     const li = el('li');
-    li.appendChild(icon(i === 0 && trust.length ? 'clock' : 'check'));
+    li.appendChild(icon(i === 0 && site.replyTime ? 'chat' : 'check'));
     li.appendChild(el('span', null, t));
     return li;
   });
@@ -266,6 +292,22 @@
     drawSlots(); summary();
 
     const err = document.getElementById('f-err');
+    const sent = document.getElementById('b-sent');
+    // Inline messages under the name and phone fields; they clear as the patient types.
+    const fieldMsg = (id, msg) => {
+      const inp = document.getElementById(id);
+      const m = document.getElementById(id === 'f-name' ? 'm-name' : 'm-phone');
+      inp.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      m.textContent = msg || '';
+    };
+    ['f-name', 'f-phone'].forEach((id) => document.getElementById(id).addEventListener('input', () => {
+      fieldMsg(id, '');
+      if (!err.hidden) err.hidden = true;
+    }));
+    document.getElementById('f-phone').addEventListener('blur', (e) => {
+      const d = e.target.value.replace(/\D/g, '');
+      if (d && (d.length < 10 || d.length > 13)) fieldMsg('f-phone', 'Check the number: for example 0300 1234567.');
+    });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(form);
@@ -278,7 +320,9 @@
       else if (!name) { msg = 'Add the patient name in step 4.'; field = 'f-name'; }
       else if (digits.length < 10 || digits.length > 13) { msg = 'Add a phone number in step 4, for example 0300 1234567.'; field = 'f-phone'; }
       err.hidden = !msg; err.textContent = msg;
-      if (msg) { if (field) document.getElementById(field).focus(); return; }
+      fieldMsg('f-name', field === 'f-name' ? 'Add the patient name.' : '');
+      fieldMsg('f-phone', field === 'f-phone' ? 'Add a phone number, for example 0300 1234567.' : '');
+      if (msg) { sent.hidden = true; if (field) document.getElementById(field).focus(); return; }
       const text = [
         `Hello ${site.name}, I would like to request an appointment.`,
         `Treatment: ${fd.get('treat')}`,
@@ -291,6 +335,8 @@
         'Please confirm the time.',
       ].join('\n');
       window.open(wa(text), '_blank', 'noopener');
+      document.getElementById('b-again').href = wa(text);
+      sent.hidden = false;
     });
   }
   const go = document.getElementById('nextslot-go');
@@ -349,10 +395,26 @@
       e.preventDefault();
       const er = f.querySelector('.err');
       const lines = [...new FormData(f)].filter(([, v]) => String(v).trim()).map(([k, v]) => `${k}: ${String(v).trim()}`);
-      const missing = [...f.querySelectorAll('[required]')].find((x) => !x.value.trim());
+      const req = [...f.querySelectorAll('[required]')];
+      req.forEach((x) => {
+        const bad = !x.value.trim();
+        x.setAttribute('aria-invalid', bad ? 'true' : 'false');
+        const m = x.parentElement.querySelector('.f-msg');
+        if (m) m.textContent = bad ? `Add your ${x.name === 'Name' ? 'name' : 'message'}.` : '';
+      });
+      const missing = req.find((x) => !x.value.trim());
       if (er) { er.hidden = !missing; er.textContent = missing ? 'Fill in your name and message, then send.' : ''; }
-      if (missing) { missing.focus(); return; }
+      const ok = f.querySelector('.sent');
+      if (missing) { if (ok) ok.hidden = true; missing.focus(); return; }
       window.open(wa(`${f.dataset.whatsapp}\n${lines.join('\n')}`), '_blank', 'noopener');
+      if (ok) ok.hidden = false;
+    });
+    f.addEventListener('input', (e) => {
+      if (e.target.getAttribute('aria-invalid') === 'true' && e.target.value.trim()) {
+        e.target.setAttribute('aria-invalid', 'false');
+        const m = e.target.parentElement.querySelector('.f-msg');
+        if (m) m.textContent = '';
+      }
     });
   });
 
@@ -380,6 +442,34 @@
   onScroll();
 
   window.SITE_LIVE = site;
+})();
+
+// Background videos (config.js: videos.<key> = { sd, hd }). The photo in the same frame stays underneath as the
+// poster, so a slow, failed or skipped video never leaves an empty frame. No video at all for reduced motion
+// or data saver. Videos pause when off screen; the hero video starts at once, others when they come near.
+(function () {
+  var vids = (window.SITE && window.SITE.videos) || {};
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var save = navigator.connection && navigator.connection.saveData;
+  document.querySelectorAll('video[data-video]').forEach(function (v) {
+    var src = vids[v.dataset.video];
+    if (!src || !(src.sd || src.hd) || reduce || save || !v.canPlayType('video/mp4')) { v.remove(); return; }
+    var url = window.innerWidth < 768 ? (src.sd || src.hd) : (src.hd || src.sd);
+    var img = v.parentElement.querySelector('img');
+    if (img && (img.currentSrc || img.src)) v.poster = img.currentSrc || img.src;
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true;
+    v.addEventListener('playing', function () { v.classList.add('on'); });
+    v.addEventListener('error', function () { v.remove(); });
+    var isHero = !!v.closest('.hero');
+    var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if (isHero) v.src = url;
+    if (!('IntersectionObserver' in window)) { if (!isHero) v.src = url; play(); return; }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { if (!v.src) { v.preload = 'auto'; v.src = url; } play(); } else if (v.src) v.pause();
+      });
+    }, { rootMargin: isHero ? '0px' : '200px 0px' }).observe(v);
+  });
 })();
 
 // When the link names another city (?city=Karachi), the demo's own sample places (an address or a review

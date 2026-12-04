@@ -39,6 +39,25 @@ window.SITE = {
     craft: 'https://images.unsplash.com/photo-1599420410810-183112c8cf1f',
   },
 
+  // Background videos from Pexels (free licence, hotlinked, credits in CREDITS.md).
+  // sd plays on phones, hd on bigger screens. Delete a video (or set it to null) and the photo shows instead.
+  // Another clip that fits the hero: a tailor cutting fabric (Tima Miroshnichenko on Pexels)
+  //   sd: 'https://videos.pexels.com/video-files/6765465/6765465-sd_960_540_25fps.mp4'
+  //   hd: 'https://videos.pexels.com/video-files/6765465/6765465-hd_1280_720_25fps.mp4'
+  videos: {
+    hero: {
+      sd: 'https://videos.pexels.com/video-files/6460113/6460113-sd_960_540_25fps.mp4',
+      hd: 'https://videos.pexels.com/video-files/6460113/6460113-hd_1920_1080_25fps.mp4',
+    },
+    // Plays in the workshop section; the first workshop photo is its poster.
+    workshop: {
+      sd: 'https://videos.pexels.com/video-files/14891239/14891239-sd_960_540_30fps.mp4',
+      hd: 'https://videos.pexels.com/video-files/14891239/14891239-hd_1280_720_30fps.mp4',
+    },
+  },
+  // The look shown on the small card in the hero (laptops): its number in the list below, from 0.
+  heroLook: 0,
+
   // Ready-to-wear lookbook. Prices in PKR.
   items: [
     { name: 'Formal embroidered suit', cat: 'Ladies', price: 9500, note: 'Chiffon with hand embroidery at the neckline', img: 'https://images.unsplash.com/photo-1705921346068-8ef11237e1c2', alt: 'Woman in an embroidered beige formal suit' },

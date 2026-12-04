@@ -29,7 +29,7 @@
   const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
   document.querySelectorAll('[data-link]').forEach((a) => {
     const kind = a.dataset.link;
-    if (kind === 'whatsapp') { a.href = wa(`Hello ${site.name}, I found you on your website.`); a.target = '_blank'; a.rel = 'noopener'; }
+    if (kind === 'whatsapp') { a.href = wa(`Hello ${site.name}, ${a.dataset.waMsg || 'I found you on your website.'}`); a.target = '_blank'; a.rel = 'noopener'; }
     if (kind === 'call') a.href = `tel:${phoneDigits}`;
     if (kind === 'email' && site.email) a.href = `mailto:${site.email}`;
   });
@@ -95,6 +95,89 @@
     return f;
   };
 
+  // ---------- background videos ----------
+  // Muted, looping clips over the photo. Phones get the small file, bigger screens the HD one.
+  // No video at all when the person asked for less motion or to save data: the photo stays.
+  const vids = site.videos || {};
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  document.querySelectorAll('[data-video]').forEach((box) => {
+    const v = box.querySelector('video');
+    const clip = vids[box.dataset.video];
+    const src = clip && (window.matchMedia('(max-width: 767px)').matches ? (clip.sd || clip.hd) : (clip.hd || clip.sd));
+    if (!v) return;
+    if (!src || reduceMotion || saveData || !('IntersectionObserver' in window)) { v.remove(); return; }
+    const poster = box.querySelector('img');
+    v.muted = true;
+    v.addEventListener('playing', () => box.classList.add('playing'));
+    v.addEventListener('error', () => { box.classList.remove('playing'); v.remove(); }); // the photo shows instead
+    let loaded = false;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!loaded) {
+          if (poster) v.poster = poster.currentSrc || poster.src; // the same photo, already loading
+          v.src = src;
+          loaded = true;
+        }
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {}); // autoplay refused: the photo stays
+      } else if (loaded) v.pause();
+    }, { rootMargin: '200px 0px' }).observe(box);
+  });
+
+  // ---------- proof row: rating from the reviews and open now from the hours ----------
+  const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  const toMin = (t) => {
+    const m = String(t).toLowerCase().match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|noon|midnight)?/);
+    if (!m) return null;
+    let h = Number(m[1]) % 12;
+    if (m[3] === 'pm' || m[3] === 'noon') h += 12;
+    if (m[3] === 'midnight') h = 24;
+    return h * 60 + Number(m[2] || 0);
+  };
+  const daysOf = (label) => {
+    const l = String(label).toLowerCase();
+    if (/daily|every day|all week/.test(l)) return [0, 1, 2, 3, 4, 5, 6];
+    const found = DAYS.map((d, i) => [l.indexOf(d), i]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0]).map(([, i]) => i);
+    if (found.length === 2 && / to /.test(l)) {
+      const out = [];
+      for (let d = found[0]; ; d = (d + 1) % 7) { out.push(d); if (d === found[1]) break; }
+      return out;
+    }
+    return found;
+  };
+  function openNow(hoursList, now) {
+    const t = now.getDay() * 1440 + now.getHours() * 60 + now.getMinutes();
+    for (const [label, times] of hoursList || []) {
+      const parts = String(times).split(/\s+to\s+/i);
+      const a = toMin(parts[0]), b = toMin(parts[1]);
+      if (a == null || b == null) continue;
+      for (const d of daysOf(label)) {
+        const start = d * 1440 + a, end = d * 1440 + (b <= a ? b + 1440 : b);
+        if ((t >= start && t < end) || (t + 10080 >= start && t + 10080 < end)) return { open: true, till: parts[1].trim() };
+      }
+    }
+    return { open: false };
+  }
+  const proof = document.getElementById('proof');
+  if (proof) {
+    const rated = (site.reviews || []).map((r) => Number(r.rating)).filter((n) => n > 0);
+    if (rated.length) {
+      const avg = rated.reduce((a, b) => a + b, 0) / rated.length;
+      const r = el('a', 'proof-item proof-rate');
+      r.href = '#reviews';
+      const st = el('span', 'mini-stars');
+      st.setAttribute('aria-hidden', 'true');
+      st.style.setProperty('--rate', String(avg / 5));
+      r.append(st, el('strong', null, avg.toFixed(1)), document.createTextNode(` from ${rated.length} sample reviews`));
+      proof.appendChild(r);
+    }
+    const o = openNow(site.hours, new Date());
+    const s = el('span', 'proof-item proof-open' + (o.open ? ' is-open' : ''));
+    s.append(el('i', 'dot'), document.createTextNode(o.open ? `Open now, till ${o.till}` : 'Closed now, order ahead on WhatsApp'));
+    proof.appendChild(s);
+  }
+
   // Trust strip
   const trust = document.getElementById('trust');
   const trustIcons = ['clock', 'cake', 'bag', 'wifi'];
@@ -111,16 +194,78 @@
     hours.appendChild(li);
   });
 
+  // Inline validation: a short message under each empty required field, cleared as the person types.
+  let errN = 0;
+  function checkFields(form) {
+    let first = null;
+    form.querySelectorAll('[required]').forEach((f) => {
+      const box = f.closest('.fld');
+      let msg = box && box.querySelector('.fld-err');
+      const bad = !String(f.value).trim();
+      f.setAttribute('aria-invalid', String(bad));
+      if (bad && box) {
+        if (!msg) {
+          msg = el('span', 'fld-err');
+          msg.id = `fld-err-${++errN}`;
+          box.appendChild(msg);
+          f.setAttribute('aria-describedby', msg.id);
+        }
+        msg.textContent = `Please add ${f.dataset.err || 'this'}.`;
+        first = first || f;
+      } else if (msg) msg.remove();
+    });
+    if (first) first.focus();
+    return !first;
+  }
+  document.addEventListener('input', (e) => {
+    const f = e.target;
+    if (f.getAttribute && f.getAttribute('aria-invalid') === 'true' && String(f.value).trim()) {
+      f.setAttribute('aria-invalid', 'false');
+      const m = f.closest('.fld') && f.closest('.fld').querySelector('.fld-err');
+      if (m) m.remove();
+    }
+  });
+  // After WhatsApp opens, the form says so and offers a way to open it again.
+  function sentState(form, again) {
+    let s = form.querySelector('.sent');
+    if (!s) { s = el('div', 'sent'); s.setAttribute('role', 'status'); form.appendChild(s); }
+    s.textContent = '';
+    const t = el('p');
+    t.append(el('strong', null, 'WhatsApp is open with your message.'), document.createTextNode(' Press send there and we reply in WhatsApp.'));
+    const b = el('button', 'link', 'WhatsApp did not open? Try again');
+    b.type = 'button';
+    b.onclick = again;
+    s.append(icon('check'), t, b);
+  }
+  const openWa = (text) => window.open(wa(text), '_blank', 'noopener');
+
   // Forms with data-whatsapp send every filled field as one WhatsApp message.
   document.querySelectorAll('form[data-whatsapp]').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!checkFields(form)) return;
       const lines = [...new FormData(form)].filter(([, v]) => String(v).trim()).map(([k, v]) => `${k}: ${v}`);
-      window.open(wa(`${form.dataset.whatsapp}\n${lines.join('\n')}`), '_blank', 'noopener');
+      const text = `${form.dataset.whatsapp}\n${lines.join('\n')}`;
+      openWa(text);
+      sentState(form, () => openWa(text));
     });
   });
 
   window.SITE_LIVE = site;
+
+  // Numbers that change count to their new value instead of jumping.
+  function countTo(node, to) {
+    const from = Number(node.dataset.n || 0);
+    node.dataset.n = to;
+    if (reduceMotion || from === to || !from) { node.textContent = rs(to); return; }
+    const t0 = performance.now(), dur = 420;
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      node.textContent = rs(Math.round(from + (to - from) * e));
+      if (k < 1 && node.dataset.n == to) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
 
   // ---------- order basket ----------
   const menu = site.menu || [];
@@ -266,7 +411,9 @@
         if (current === cat) return;
         current = cat;
         tabs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
-        renderMenu(true);
+        // Smooth change: View Transitions where the browser has them, the fade otherwise.
+        if (document.startViewTransition && !reduceMotion) document.startViewTransition(() => renderMenu(false));
+        else renderMenu(true);
       };
       tabs.appendChild(b);
     });
@@ -377,7 +524,7 @@
       const mode = form.querySelector('input[name=mode]:checked').value;
       const fee = mode === 'Delivery' ? cake.deliveryFee : 0;
       const total = lb * f.pricePerLb + fee;
-      price.textContent = rs(total);
+      countTo(price, total);
       brk.textContent = `${lb} lb ${f.name} x ${rs(f.pricePerLb)}${fee ? ` + delivery ${rs(fee)}` : ''}`;
       if (lastTotal !== null && lastTotal !== total) { price.classList.remove('pop'); void price.offsetWidth; price.classList.add('pop'); }
       lastTotal = total;
@@ -414,6 +561,7 @@
         return;
       }
       err.hidden = true;
+      document.getElementById('cake-name').setAttribute('aria-invalid', 'false');
       const c2 = calc();
       const msg = msgIn.value.trim();
       const lines = [
@@ -426,7 +574,9 @@
         `Name: ${name}`,
         `Estimated price: ${rs(c2.total)}`,
       ];
-      window.open(wa(lines.join('\n')), '_blank', 'noopener');
+      const text = lines.join('\n');
+      openWa(text);
+      sentState(form, () => openWa(text));
     });
   }
 
@@ -461,10 +611,16 @@
   document.getElementById('rv-prev').onclick = step(-1);
   document.getElementById('rv-next').onclick = step(1);
 
+  // ---------- photos fade in when loaded (the warm gradient shows until then) ----------
+  document.querySelectorAll('.ph img').forEach((img) => {
+    const ok = () => img.classList.add('ok');
+    if (img.complete && img.naturalWidth) ok(); else img.addEventListener('load', ok);
+  });
+
   // ---------- sticky header and reveal on scroll ----------
   const bar = document.getElementById('bar');
   const hero = document.querySelector('.hero');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = reduceMotion;
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
     const io = new IntersectionObserver((entries) => {

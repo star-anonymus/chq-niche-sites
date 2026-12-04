@@ -14,7 +14,7 @@ window.SITE = {
     { label: 'Friday to Sunday', days: [5, 6, 0], open: '12:00 pm', close: '12:30 am' },
   ],
   // Short facts shown under the hero buttons (after the opening-hours line).
-  trust: ['Home delivery', 'Family seating', 'Tables for events'],
+  trust: ['Family seating'],
   // Brand colours: charcoal base, saffron accent, chilli red, menu paper.
   colors: { charcoal: '#1c1613', saffron: '#e9a23b', chilli: '#a8301a', paper: '#f3e6cf' },
   // Photos: Unsplash links (see CREDITS.md). Swap any for the restaurant's own photo URL.
@@ -24,9 +24,24 @@ window.SITE = {
     deals: { src: 'https://images.unsplash.com/photo-1652021979353-2288f1835b65', alt: 'A table spread with rice, curries and naan' },
     booking: { src: 'https://images.unsplash.com/photo-1728910156510-77488f19b152', alt: 'Copper bowls of curry and naan on a dinner table' },
     interior: { src: 'https://images.unsplash.com/photo-1689079564957-83e3641c7fd8', alt: 'Inside the restaurant: a long table set for guests' },
+    // Still frame of the tandoor clip below, shown until the clip plays (and instead of it on slow data).
+    tandoor: { src: 'https://images.pexels.com/videos/5614342/delhi-food-delhi-street-food-food-indian-naan-5614342.jpeg?auto=compress&w=960', alt: 'A cook shaping naan dough beside the tandoor' },
+  },
+  // Silent looping clips from Pexels (see CREDITS.md). sd plays on phones, hd on laptops.
+  // The photo above with the same name shows first, and stays if the clip cannot play.
+  videos: {
+    hero: {
+      sd: 'https://videos.pexels.com/video-files/35594347/15083904_640_360_60fps.mp4',
+      hd: 'https://videos.pexels.com/video-files/35594347/15083914_1280_720_60fps.mp4',
+    },
+    tandoor: {
+      sd: 'https://videos.pexels.com/video-files/5614342/5614342-sd_640_360_25fps.mp4',
+      hd: 'https://videos.pexels.com/video-files/5614342/5614342-hd_1280_720_50fps.mp4',
+    },
   },
   services: ['Dine-in', 'Takeaway', 'Home delivery'],
   delivery: {
+    time: '35 to 45 min', // usual delivery time, shown in the hero
     fee: 150,          // Rs, flat delivery fee
     freeAbove: 3000,   // free delivery when the food total is at least this
     minOrder: 800,     // minimum food total for delivery
@@ -52,7 +67,7 @@ window.SITE = {
     ]},
     { id: 'rice', name: 'Rice', photo: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0', alt: 'Chicken biryani with raita', items: [
       { n: 'Chicken Biryani', d: 'Layered basmati, served with raita', half: 380, full: 650 },
-      { n: 'Beef Biryani', d: 'Spicy Karachi style', half: 450, full: 780 },
+      { n: 'Beef Biryani', d: 'Spicy, with potato and dried plum', half: 450, full: 780 },
       { n: 'Chicken Pulao', d: 'Mild yakhni pulao with kachumber', half: 360, full: 620 },
       { n: 'Plain Rice', d: 'Steamed basmati', price: 250 },
       { n: 'Zeera Rice', d: 'Cumin tempered basmati', price: 300 },
@@ -82,9 +97,9 @@ window.SITE = {
   times: ['12:30 pm', '1:00 pm', '1:30 pm', '2:00 pm', '7:00 pm', '7:30 pm', '8:00 pm', '8:30 pm', '9:00 pm', '9:30 pm', '10:00 pm', '10:30 pm'],
   maxGuests: 40,
   reviews: [
-    { who: 'Sample customer', text: 'The karahi arrived hot and the naan was fresh. Good for a family dinner.' },
-    { who: 'Sample customer', text: 'Ordered the family deal on WhatsApp and it came on time.' },
-    { who: 'Sample customer', text: 'We booked a birthday table for 12 and the staff were ready for us.' },
+    { who: 'Sample customer', rating: 5, text: 'The karahi arrived hot and the naan was fresh. Good for a family dinner.' },
+    { who: 'Sample customer', rating: 5, text: 'Ordered the family deal on WhatsApp and it came on time.' },
+    { who: 'Sample customer', rating: 4, text: 'We booked a birthday table for 12 and the staff were ready for us.' },
   ],
   social: { facebook: '#', instagram: '#' },
 };

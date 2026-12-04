@@ -6,7 +6,9 @@
 <title>Rawal Auto Care, Rawalpindi</title>
 <meta name="description" content="Car workshop: oil change, tuning, brakes, AC, denting and painting, computer scanning. Suzuki, Toyota, Honda. Book on WhatsApp.">
 <meta name="theme-color" content="#121418">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23121418%22/%3E%3Cpath d=%22M9 23l7-7m2.5-6.5a4 4 0 0 0 4.5 5.4l-2.6-.6-.6-2.6z%22 stroke=%22%23ff6b1a%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://videos.pexels.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600;700&display=swap">
@@ -45,7 +47,10 @@
 </header>
 
 <section class="hero" id="top">
-  <div class="hero-media media" id="hero-media"></div>
+  <div class="hero-media media" id="hero-media">
+    <img id="hero-img" class="in" src="https://images.unsplash.com/photo-1771340012319-0b4fca008b54?w=1000&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1771340012319-0b4fca008b54?w=600&q=70&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1771340012319-0b4fca008b54?w=1000&q=70&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1771340012319-0b4fca008b54?w=1600&q=70&auto=format&fit=crop 1600w" sizes="100vw" width="1600" height="1067" alt="Mechanic working on a car engine next to a lift in a clean workshop" fetchpriority="high" decoding="async">
+    <video class="bg-video" id="hero-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1771340012319-0b4fca008b54?w=600&q=70&auto=format&fit=crop" aria-hidden="true" tabindex="-1"></video>
+  </div>
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
     <div class="hero-top">
@@ -53,13 +58,14 @@
       <a class="hero-call" data-link="call" href="#"><svg class="ico"><use href="#i-phone"/></svg><span data-field="phone">03001234567</span></a>
     </div>
     <div class="hero-copy">
-      <p class="kicker"><span class="kicker-bar"></span>Car workshop in <span data-field="city">Rawalpindi</span></p>
+      <p class="kicker"><span class="kicker-bar"></span><span>Car workshop in <span data-field="city">Rawalpindi</span></span></p>
       <h1 data-field="name">Rawal Auto Care</h1>
       <p class="lead" data-field="tagline">Car repair, tuning, AC and denting &amp; painting.</p>
       <div class="actions">
         <a class="btn btn-signal" data-link="whatsapp" href="#"><svg class="ico"><use href="#i-wa"/></svg>Book on WhatsApp</a>
-        <a class="btn btn-ghost" data-link="call" href="#"><svg class="ico"><use href="#i-phone"/></svg>Call the workshop</a>
+        <a class="btn btn-ghost" data-link="call" href="#"><svg class="ico"><use href="#i-phone"/></svg><span>Call<span class="lg"> the workshop</span></span></a>
       </div>
+      <div class="proof" id="proof"></div>
       <ul class="trust" id="trust"></ul>
     </div>
     <p class="makes">Daily work on <span id="makes">Suzuki, Toyota and Honda</span></p>
@@ -113,7 +119,7 @@
 
   <section class="sec sec-why" id="why">
     <div class="why">
-      <figure class="why-media media" id="workshop-media"></figure>
+      <figure class="why-media media" id="workshop-media"><video class="bg-video" id="why-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure>
       <div class="why-copy reveal">
         <p class="eyebrow">How we work</p>
         <h2>No surprises on the bill</h2>
@@ -151,6 +157,7 @@
           <label class="field">Preferred day<input type="date" name="Preferred day" required></label>
           <p class="err" id="book-err" role="alert" hidden></p>
           <button class="btn btn-signal btn-wide" type="submit"><svg class="ico"><use href="#i-wa"/></svg>Book on WhatsApp</button>
+          <p class="sent" role="status" hidden><svg class="ico"><use href="#i-check"/></svg><span>WhatsApp opened with your job card. Press send there and the workshop gets it.</span></p>
         </div>
       </form>
     </div>
@@ -198,6 +205,7 @@
           <label class="field">Message<textarea name="Message" rows="3" required></textarea></label>
           <p class="err" role="alert" hidden></p>
           <button class="btn btn-signal" type="submit"><svg class="ico"><use href="#i-wa"/></svg>Send on WhatsApp</button>
+          <p class="sent" role="status" hidden><svg class="ico"><use href="#i-check"/></svg><span>WhatsApp opened with your question. Press send there.</span></p>
         </form>
       </div>
     </div>
@@ -208,7 +216,7 @@
   <div class="wrap foot-in">
     <p class="foot-name" data-field="name">Rawal Auto Care</p>
     <p>Website by ClientoraHQ Studio</p>
-    <p class="fine">Demo website: details are samples. Photos from Unsplash.</p>
+    <p class="fine">Demo website: details are samples. Photos from Unsplash, videos from Pexels.</p>
   </div>
 </footer>
 

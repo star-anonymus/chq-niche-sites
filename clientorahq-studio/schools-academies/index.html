@@ -6,9 +6,11 @@
 <title>Bright Future Academy, Rawalpindi</title>
 <meta name="description" content="Tuition and coaching academy: Matric, FSc, O/A Levels, entry tests, Spoken English and computer courses. Programs, weekly timetable, free demo class and admission inquiry on WhatsApp. Demo website by ClientoraHQ Studio.">
 <meta name="theme-color" content="#0d1d3d">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://videos.pexels.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -53,6 +55,7 @@
       src="https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?w=1600&q=70&auto=format&fit=crop"
       srcset="https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?w=600&q=70&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?w=1000&q=70&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?w=1600&q=70&auto=format&fit=crop 1600w"
       sizes="(min-width: 960px) 50vw, 100vw" width="1600" height="1067" fetchpriority="high" decoding="async">
+    <video id="heroVideo" class="bg-video" autoplay muted loop playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
   </div>
   <div class="hero-in">
     <nav class="hero-nav" aria-label="Sections"><a href="#programs">Programs</a><a href="#timetable">Timetable</a><a href="#teachers">Teachers</a><a href="#contact">Contact</a></nav>
@@ -75,6 +78,10 @@
 </section>
 
 <main>
+  <section class="glance" aria-label="At a glance">
+    <div class="wrap glance-grid" id="glance"></div>
+  </section>
+
   <section class="sec" id="programs" aria-labelledby="programsH">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -121,7 +128,8 @@
   <section class="sec" id="teachers" aria-labelledby="teachH">
     <div class="wrap teach-grid">
       <figure class="teach-photo reveal">
-        <img data-photo="teacher" alt="A teacher writing on a whiteboard during a lesson" width="1000" height="1250" loading="lazy" decoding="async">
+        <img id="teacherImg" data-photo="teacher" alt="A teacher writing on a whiteboard during a lesson" width="1000" height="1250" loading="lazy" decoding="async">
+        <video id="teacherVideo" class="bg-video" autoplay muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
         <figcaption>Every class is taught at the whiteboard, with time for questions.</figcaption>
       </figure>
       <div>
@@ -180,7 +188,7 @@
           <li><b>Confirm the seat</b><span>Pay the first month at the desk.</span></li>
         </ol>
       </div>
-      <form id="admForm" class="form reveal">
+      <form id="admForm" class="form reveal" novalidate>
         <label>Student name <input name="student" required autocomplete="name" placeholder="Full name"></label>
         <label>Class or program
           <select name="level" id="admLevel" required></select>
@@ -231,6 +239,11 @@
     <p class="small">Demo website: details are samples</p>
   </div>
 </footer>
+
+<div class="dock" id="dock">
+  <a class="btn btn-dock-call" data-link="call" href="#"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a class="btn btn-wa" data-link="whatsapp" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a>
+</div>
 
 <a class="wa-float" id="waFloat" data-link="whatsapp" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
 

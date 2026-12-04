@@ -20,3 +20,13 @@ Every URL lives in `config.js`, so a dealer can swap in photos of their own prop
 
 Fonts: Cormorant Garamond and Manrope from Google Fonts (SIL Open Font License).
 Icons: inline SVG drawn for this demo.
+
+## Videos
+
+Silent looping clips from Pexels (free to use under the Pexels License), hotlinked from videos.pexels.com.
+No video files are stored here. The URLs live in `config.js` (`videos`).
+
+| Used for | Videographer | Video page |
+|---|---|---|
+| Hero: drone over a housing society | Midtrack | https://www.pexels.com/video/drone-footage-of-city-with-houses-2478388/ |
+| Sell section: walk through a bright living room and kitchen | Kindel Media | https://www.pexels.com/video/video-of-a-house-interior-7578540/ |

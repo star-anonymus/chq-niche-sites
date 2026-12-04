@@ -6,7 +6,10 @@
 <title>Smile Care Dental Clinic | Rawalpindi</title>
 <meta name="description" content="Dental clinic website: treatments with starting prices, appointment requests on WhatsApp, doctors and common questions.">
 <meta name="theme-color" content="#0b3b3e">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://videos.pexels.com">
+<link rel="preload" as="image" fetchpriority="high" imagesrcset="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=70&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1000&q=70&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600&q=70&auto=format&fit=crop 1600w" imagesizes="100vw">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -47,7 +50,8 @@
 
 <section class="hero" id="top">
   <div class="hero-media ph">
-    <img data-photo="hero" data-sizes="(min-width: 960px) 50vw, 100vw" alt="A bright treatment room with a dental chair and equipment" width="1600" height="1067" fetchpriority="high" decoding="async">
+    <img data-photo="hero" data-sizes="100vw" alt="A bright treatment room with a dental chair and equipment" width="1600" height="1067" fetchpriority="high" decoding="async">
+    <video class="bg-video" data-video="hero" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1000&q=70&auto=format&fit=crop" aria-hidden="true" tabindex="-1"></video>
   </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -57,6 +61,10 @@
       <div class="hero-actions">
         <a class="btn btn-mint" data-link="whatsapp" href="#"><svg class="ico"><use href="#i-chat"/></svg><span>WhatsApp us</span></a>
         <a class="btn btn-line" data-link="call" href="#"><svg class="ico"><use href="#i-phone"/></svg><span>Call <span data-field="phone">03001234567</span></span></a>
+      </div>
+      <div class="proof" id="proof">
+        <span class="proof-rate"><span class="stars" id="proof-stars" role="img" aria-label="5 out of 5 stars"></span><span id="proof-score">5.0</span><span class="proof-sub" id="proof-count">from sample reviews</span></span>
+        <span class="proof-open" id="proof-open" hidden><i aria-hidden="true"></i><span></span></span>
       </div>
       <ul class="trust" id="trust"></ul>
     </div>
@@ -95,7 +103,7 @@
         <p class="eyebrow">Treatments and prices</p>
         <h2 id="treat-h">What each treatment is, and where the price starts.</h2>
         <p class="muted" id="tnote"></p>
-        <figure class="ph treat-photo"><img data-photo="gloves" data-sizes="(min-width: 960px) 30vw, 90vw" alt="A gloved hand holding dental examination tools" width="1000" height="1000" loading="lazy" decoding="async"></figure>
+        <figure class="ph treat-photo"><img data-photo="gloves" data-sizes="(min-width: 960px) 30vw, 90vw" alt="A gloved hand holding dental examination tools" width="1000" height="1000" loading="lazy" decoding="async"><video class="bg-video" data-video="prep" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>Every chair and instrument is prepared before you sit down.</figcaption></figure>
       </div>
       <ol class="tlist" id="tlist"></ol>
     </div>
@@ -124,8 +132,8 @@
           <fieldset class="step">
             <legend><span class="step-n">4</span>Your details</legend>
             <div class="fields">
-              <label class="field">Patient name<input id="f-name" name="Name" autocomplete="name" required></label>
-              <label class="field">Phone number<input id="f-phone" name="Phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" required></label>
+              <label class="field">Patient name<input id="f-name" name="Name" autocomplete="name" required aria-describedby="m-name"><span class="f-msg" id="m-name" aria-live="polite"></span></label>
+              <label class="field">Phone number<input id="f-phone" name="Phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" required aria-describedby="m-phone"><span class="f-msg" id="m-phone" aria-live="polite"></span></label>
             </div>
             <p class="mini-k">Doctor</p>
             <div class="chips" id="f-doc"></div>
@@ -148,6 +156,7 @@
           <p class="sum-price" id="s-price"></p>
           <p id="f-err" class="err" role="alert" hidden></p>
           <button class="btn btn-mint btn-wide" type="submit"><svg class="ico"><use href="#i-chat"/></svg><span>Send request on WhatsApp</span></button>
+          <div class="sent" id="b-sent" role="status" hidden><span class="sent-ico"><svg class="ico"><use href="#i-check"/></svg></span><div><p class="sent-h">WhatsApp opened with your request</p><p>Press send in WhatsApp. The clinic replies to confirm your time. <a href="#" id="b-again" target="_blank" rel="noopener">Open WhatsApp again</a></p></div></div>
           <p class="sum-note">This is a request, not a confirmed booking. In severe pain or bleeding, do not wait: call 1122.</p>
         </aside>
       </form>
@@ -209,13 +218,14 @@
         </div>
         <p class="emerg-box"><svg class="ico"><use href="#i-alert"/></svg><span>For emergencies call <a href="tel:1122">1122</a>.</span></p>
       </div>
-      <form class="ask reveal" data-whatsapp="New message from the website">
+      <form class="ask reveal" novalidate data-whatsapp="New message from the website">
         <h3>Ask a question</h3>
         <p class="muted">It opens WhatsApp with your message.</p>
-        <label class="field">Your name<input name="Name" autocomplete="name" required></label>
-        <label class="field">Message<textarea name="Message" rows="4" required></textarea></label>
+        <label class="field">Your name<input name="Name" autocomplete="name" required><span class="f-msg" aria-live="polite"></span></label>
+        <label class="field">Message<textarea name="Message" rows="4" required></textarea><span class="f-msg" aria-live="polite"></span></label>
         <p class="err" role="alert" hidden></p>
         <button class="btn btn-teal btn-wide" type="submit"><svg class="ico"><use href="#i-chat"/></svg><span>Send on WhatsApp</span></button>
+        <div class="sent" role="status" hidden><span class="sent-ico"><svg class="ico"><use href="#i-check"/></svg></span><div><p class="sent-h">WhatsApp opened with your message</p><p>Press send in WhatsApp and the clinic will reply there.</p></div></div>
       </form>
     </div>
   </section>

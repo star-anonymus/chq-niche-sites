@@ -20,11 +20,26 @@ window.SITE = {
     { icon: 'pickup', text: 'Pickup and drop' },
     { icon: 'tag', text: 'Price before work' },
   ],
+  // Shown under the hero buttons next to the star rating.
+  replyTime: 'Replies on WhatsApp within the hour',
   colors: { signal: '#ff6b1a' },
   images: {
     hero: { src: 'https://images.unsplash.com/photo-1771340012319-0b4fca008b54', alt: 'Mechanic working on a car engine next to a lift in a clean workshop' },
     workshop: { src: 'https://images.unsplash.com/photo-1615906655593-ad0386982a0f', alt: 'Mechanic working on an engine under a work light' },
     tools: { src: 'https://images.unsplash.com/photo-1761074342668-c38fc2e62e67', alt: 'Hand tools hanging on the workshop wall' },
+  },
+  // Silent looping background videos (Pexels licence, hotlinked; credits in CREDITS.md).
+  // sd plays on phones (under 768 px), hd on wider screens. The photo above shows first and stays
+  // if a video is left out, fails, or the visitor has reduced motion or data saver on.
+  videos: {
+    hero: {
+      sd: 'https://videos.pexels.com/video-files/8987075/8987075-sd_960_540_30fps.mp4',
+      hd: 'https://videos.pexels.com/video-files/8987075/8987075-hd_1280_720_30fps.mp4',
+    },
+    why: {
+      sd: 'https://videos.pexels.com/video-files/8470295/8470295-sd_640_360_25fps.mp4',
+      hd: 'https://videos.pexels.com/video-files/8470295/8470295-hd_1280_720_25fps.mp4',
+    },
   },
   // "Starting from" prices in PKR. Final price depends on the car; we confirm after inspection.
   services: [

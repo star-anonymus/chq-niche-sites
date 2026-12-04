@@ -6,7 +6,9 @@
 <title>Sunrise Cafe &amp; Bakery</title>
 <meta name="description" content="Cafe and bakery menu, custom cakes and WhatsApp ordering. Demo website by ClientoraHQ Studio.">
 <meta name="theme-color" content="#2A1810">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://videos.pexels.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
@@ -41,7 +43,7 @@
 </header>
 
 <section class="hero" id="top" aria-labelledby="hero-h">
-  <div class="hero-photo"><img id="hero-img" data-img="hero" alt="" width="1600" height="1067" fetchpriority="high" decoding="async"></div>
+  <div class="hero-photo" data-video="hero"><img id="hero-img" data-img="hero" alt="" width="1600" height="1067" fetchpriority="high" decoding="async"><video class="bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
   <div class="hero-copy">
     <nav class="hero-nav wrap-l" aria-label="Sections">
       <span class="hero-mark"><svg class="ic"><use href="#i-wheat"/></svg><span data-field="name">Sunrise Cafe &amp; Bakery</span></span>
@@ -55,6 +57,7 @@
         <a class="btn btn-primary" data-link="whatsapp" href="#"><svg class="ic"><use href="#i-chat"/></svg><span>Order on WhatsApp</span></a>
         <a class="btn btn-ghost" data-link="call" href="#"><svg class="ic"><use href="#i-phone"/></svg><span>Call <span data-field="phone">0300</span></span></a>
       </div>
+      <div class="proof" id="proof"></div>
       <ul class="trust" id="trust"></ul>
     </div>
   </div>
@@ -129,17 +132,21 @@
             </div>
           </fieldset>
           <div class="row2">
-            <label class="fld">Your name <input id="cake-name" name="Your name" required autocomplete="name"></label>
-            <label class="fld">Date needed <input id="cake-date" name="Date" type="date" required></label>
+            <label class="fld">Your name <input id="cake-name" name="Your name" required autocomplete="name" data-err="your name"></label>
+            <label class="fld">Date needed <input id="cake-date" name="Date" type="date" required data-err="the date you need it"></label>
           </div>
           <p class="err" id="cake-err" role="alert" hidden></p>
           <p class="fine" id="cake-note"></p>
           <button class="btn btn-primary btn-wide" type="submit"><svg class="ic"><use href="#i-chat"/></svg><span>Send cake order on WhatsApp</span></button>
         </form>
       </div>
-      <div class="tiers-note reveal">
-        <span class="tn-img"><img data-img="tieredCake" data-w="600" alt="" width="600" height="600" loading="lazy" decoding="async"></span>
-        <p><strong>Bigger celebrations?</strong> Tiered wedding and party cakes are quoted on WhatsApp. Send a picture of the design you like.</p>
+      <div class="studio reveal">
+        <div class="studio-film ph" data-video="cakes"><img data-img="tieredCake" data-w="1000" alt="" width="1000" height="667" loading="lazy" decoding="async"><video class="bg-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="studio-copy">
+          <h3>Bigger celebrations?</h3>
+          <p>Tiered wedding and party cakes are quoted on WhatsApp. Send a picture of the design you like and the date.</p>
+          <a class="btn btn-ghost" data-link="whatsapp" data-wa-msg="I would like a quote for a tiered cake." href="#"><svg class="ic"><use href="#i-chat"/></svg><span>Ask for a cake quote</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -187,11 +194,11 @@
         <p class="contact-line"><a data-link="call" href="#"><svg class="ic"><use href="#i-phone"/></svg><span data-field="phone">Phone</span></a><span id="email-line"><a data-link="email" href="#"><span data-field="email">Email</span></a></span></p>
         <p><a class="btn btn-outline" id="map-link" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-map"/></svg><span>Open in Google Maps</span></a></p>
       </div>
-      <form class="enquiry reveal" data-whatsapp="New enquiry from the website">
+      <form class="enquiry reveal" data-whatsapp="New enquiry from the website" novalidate>
         <h3>Ask us anything</h3>
         <p class="fine">Party orders, bulk bread, a table for a group. Your message opens in WhatsApp.</p>
-        <label class="fld">Your name <input name="Name" required autocomplete="name"></label>
-        <label class="fld">Message <textarea name="Message" required rows="3"></textarea></label>
+        <label class="fld">Your name <input name="Name" required autocomplete="name" data-err="your name"></label>
+        <label class="fld">Message <textarea name="Message" required rows="3" data-err="a short message"></textarea></label>
         <button class="btn btn-primary btn-wide" type="submit"><svg class="ic"><use href="#i-chat"/></svg><span>Send on WhatsApp</span></button>
       </form>
     </div>

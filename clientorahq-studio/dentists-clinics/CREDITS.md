@@ -15,3 +15,14 @@ Every URL is in `config.js` under `photos`, so a clinic can swap in its own pict
 
 Fonts: Sora and Atkinson Hyperlegible from Google Fonts (SIL Open Font License).
 Icons: inline SVG drawn for this demo.
+
+## Videos
+
+Short silent background videos from Pexels (Pexels License, free to use). They are hotlinked from videos.pexels.com,
+not stored in this folder. The URLs are in `config.js` under `videos` (sd for phones, hd for larger screens).
+If a video does not load, the photo in the same frame shows instead.
+
+| Key in config.js | What it shows | Videographer | Video page |
+|---|---|---|---|
+| hero | A modern treatment room with a dental chair and light | Pavel Danilyuk | https://www.pexels.com/video/video-of-a-dental-clinic-6763242/ |
+| prep | A gloved hand setting up the dental unit before treatment | Gustavo Fring | https://www.pexels.com/video/dentist-setting-up-the-machine-to-start-working-5099642/ |

@@ -22,3 +22,13 @@ images.unsplash.com, not saved in this folder. Every URL lives in `config.js`, s
 | Special: brownies | Pushpak Dsilva | https://unsplash.com/photos/chocolate-brownies-with-pouring-sauce-2UeBOL7UD34 |
 
 Icons and the cake drawing are inline SVG made for this demo.
+
+## Videos
+
+Both clips are from Pexels (Pexels License, free for commercial use). They are hotlinked from videos.pexels.com,
+not saved in this folder. The URLs live in `config.js` (`videos`); phones get the SD file, bigger screens the HD file.
+
+| Used for | Videographer | Video page |
+|---|---|---|
+| Hero: tea poured into a cup in a cafe | Nathan J Hilton | https://www.pexels.com/video/elegant-pouring-tea-in-cozy-cafe-ambiance-34201374/ |
+| Cake section: piping cream on a cake | Pavel Danilyuk | https://www.pexels.com/video/a-person-decorating-a-cake-with-icing-6942763/ |

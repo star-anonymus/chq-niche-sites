@@ -4,7 +4,7 @@
 window.SITE = {
   name: 'Rose Petal Beauty Salon',
   tagline: 'Ladies hair, skin and bridal makeup in a private, female-only studio.',
-  promise: 'Book your look on WhatsApp. We tell you the price before we begin.',
+  promise: 'We tell you the price before we begin, and we stick to it.',
   city: 'Rawalpindi',
   address: 'First Floor, Plaza 12, Satellite Town, Rawalpindi',
   phone: '03001234567',
@@ -15,6 +15,8 @@ window.SITE = {
     ['Sunday', 'By appointment only'],
     ['Bridal bookings', 'Book at least 7 days ahead'],
   ],
+  // Opening times for the live "Open now" note in the hero, Sunday first. 24-hour clock; null = closed.
+  openTimes: [null, ['11:00', '20:00'], ['11:00', '20:00'], ['11:00', '20:00'], ['11:00', '20:00'], ['11:00', '20:00'], ['11:00', '20:00']],
   // Small trust strip under the hero buttons. Icons: clock, shield, female, receipt.
   trust: [
     ['clock', 'Open Mon to Sat, 11 am to 8 pm'],
@@ -25,11 +27,21 @@ window.SITE = {
   social: { facebook: '#', instagram: '#' },
   slots: ['11:00 am to 1:00 pm', '1:00 pm to 3:00 pm', '3:00 pm to 5:00 pm', '5:00 pm to 8:00 pm', 'Bridal: early morning (call to confirm)'],
 
+  // Hero video (hotlinked from Pexels; see CREDITS.md). sd plays on phones, hd on wider screens.
+  // Leave both empty for a photo-only hero. The hero photo below is the poster and the fallback.
+  video: {
+    sd: 'https://videos.pexels.com/video-files/39885037/17009913_960_540_60fps.mp4',
+    hd: 'https://videos.pexels.com/video-files/39885037/17009915_1920_1080_60fps.mp4',
+    // The clip is mirrored so the artist and bride sit on the right, away from the headline
+    mirror: true,
+  },
+
   // Photos (hotlinked from Unsplash; see CREDITS.md). Swap any URL for the salon's own photo.
   images: {
     // 3 Dec 2026: the first hero photo showed barber chairs; a bridal studio opens on its bride
     hero: { src: 'https://images.unsplash.com/photo-1721324807083-e9ddaa99310e', alt: 'A bride in a red and gold lehenga with a dupatta over her head' },
-    interior: { src: 'https://images.unsplash.com/photo-1637777277435-3c44f82fd0c9', alt: 'Quiet salon room with an arched mirror and styling chair' },
+    // 4 Dec 2026: the old interior photo had neon words on the wall; this one has none
+    interior: { src: 'https://images.unsplash.com/photo-1781450090585-1a511b7066d9', alt: 'A calm salon with arched mirrors and styling chairs' },
     booking: { src: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348', alt: 'Makeup brushes, lipstick and powder laid out on a peach background' },
     jewellery: [
       { src: 'https://images.unsplash.com/photo-1758995115857-2de1eb6283d0', alt: 'Gold bridal necklace and earrings on a display stand' },

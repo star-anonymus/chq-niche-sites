@@ -1,6 +1,7 @@
 // Applies config.js and the link (?name=&city=&phone=) to the page.
 // data-field="..." fills text; data-link="whatsapp|call|email|map" sets links; data-img="..." sets photos.
 (function () {
+  document.documentElement.classList.add('js');
   const site = Object.assign({}, window.SITE);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const q = new URLSearchParams(location.search);
@@ -79,12 +80,80 @@
     img.loading = 'lazy';
     img.decoding = 'async';
     setImg(img, photo, sizes);
+    img.addEventListener('load', () => { img.classList.add('is-loaded'); if (img.parentNode) img.parentNode.classList.add('is-done'); }, { once: true });
     return img;
   };
   document.querySelectorAll('[data-img]').forEach((img) => {
     const key = img.dataset.img;
     setImg(img, site.images[key], key === 'hero' ? '100vw' : '(min-width: 900px) 45vw, 100vw');
   });
+
+  // Photos fade in once loaded; the frame shows a soft shimmer until then
+  const markLoaded = (img) => {
+    const done = () => { img.classList.add('is-loaded'); img.parentNode.classList.add('is-done'); };
+    if (img.complete && img.naturalWidth) done();
+    else img.addEventListener('load', done, { once: true });
+  };
+  document.querySelectorAll('.ph img').forEach(markLoaded);
+
+  // Hero video: the SD file on phones, HD on wider screens. No video at all under reduced motion or
+  // Save-Data; the hero photo underneath stays as the poster and the fallback if the video fails.
+  const vid = document.getElementById('hero-video');
+  const media = document.getElementById('hero-media');
+  if (vid) {
+    const v = site.video || {};
+    const saveData = navigator.connection && navigator.connection.saveData;
+    const src = (innerWidth < 768 ? v.sd || v.hd : v.hd || v.sd) || '';
+    if (reduced || saveData || !src) vid.remove();
+    else {
+      if (site.images && site.images.hero && isUnsplash(site.images.hero.src)) vid.poster = sized(site.images.hero.src, 1000);
+      if (v.mirror) vid.classList.add('is-mirrored');
+      vid.muted = true;
+      vid.addEventListener('playing', () => media.classList.add('is-playing'), { once: true });
+      vid.addEventListener('error', () => vid.remove());
+      const tryPlay = () => { const p = vid.play(); if (p && p.catch) p.catch(() => {}); };
+      // Start after the page and the hero photo have loaded, so the video never slows the first screen
+      const start = () => {
+        vid.src = src;
+        tryPlay();
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(([en]) => { if (en.isIntersecting) tryPlay(); else vid.pause(); }, { threshold: 0.05 }).observe(media);
+        }
+      };
+      if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+    }
+  }
+
+  // Hero proof: average rating of the reviews below, and a live open or closed note from openTimes
+  const avg = site.reviews.reduce((s, r) => s + r[0], 0) / (site.reviews.length || 1);
+  const rating = document.getElementById('proof-rating');
+  if (rating && site.reviews.length) {
+    rating.append(icon('star'), el('strong', '', avg.toFixed(1)), el('span', '', 'from sample reviews'));
+    rating.hidden = false;
+  }
+  const openEl = document.getElementById('proof-open');
+  const status = (() => {
+    const t = site.openTimes;
+    if (!t || t.length !== 7) return null;
+    const now = new Date();
+    const day = now.getDay();
+    const mins = (s) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+    const fmt = (s) => { let [h, m] = s.split(':').map(Number); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return m ? `${h}:${String(m).padStart(2, '0')} ${ap}` : `${h} ${ap}`; };
+    const cur = now.getHours() * 60 + now.getMinutes();
+    if (t[day] && cur >= mins(t[day][0]) && cur < mins(t[day][1])) return { open: true, text: `Open now, till ${fmt(t[day][1])}` };
+    const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    for (let i = 0; i < 8; i++) {
+      const d = (day + i) % 7;
+      if (!t[d] || (i === 0 && cur >= mins(t[d][0]))) continue;
+      return { open: false, text: `Closed now, opens ${i === 0 ? 'today' : i === 1 ? 'tomorrow' : names[d]} at ${fmt(t[d][0])}` };
+    }
+    return null;
+  })();
+  if (openEl && status) {
+    openEl.appendChild(el('span', 'dot' + (status.open ? ' dot-on' : '')));
+    openEl.appendChild(document.createTextNode(status.text));
+    openEl.hidden = false;
+  }
 
   // Trust strip
   const trust = document.getElementById('trust');
@@ -135,7 +204,9 @@
         panel.classList.remove('is-out');
         if (menuImg) menuImg.parentNode.classList.remove('is-out');
       };
-      if (animate && !reduced) {
+      // View Transitions where the browser has them (a soft cross-fade of list and photo), else a quick fade
+      if (animate && !reduced && document.startViewTransition) document.startViewTransition(fill);
+      else if (animate && !reduced) {
         panel.classList.add('is-out');
         if (menuImg) menuImg.parentNode.classList.add('is-out');
         setTimeout(fill, 180);
@@ -172,7 +243,9 @@
     body.appendChild(el('p', 'look-tag', p.tag));
     body.appendChild(el('h3', 'look-name', p.name));
     const price = el('p', 'look-price');
-    price.append(el('span', 'look-from', 'Package price'), el('strong', '', money(p.price)));
+    const amount = el('strong', 'count-up', money(p.price));
+    amount.dataset.to = p.price;
+    price.append(el('span', 'look-from', 'Package price'), amount);
     body.appendChild(price);
     const ul = el('ul', 'look-list');
     p.includes.forEach((t) => ul.appendChild(el('li', '', t)));
@@ -195,14 +268,13 @@
 
   // Promises
   const why = document.getElementById('why-list');
-  if (why) site.promises.forEach(([ic, h, t]) => {
-    const li = el('li', 'why-item');
+  // Promises: a bento of tiles around the salon photo; the first promise gets the dark feature tile
+  if (why) site.promises.forEach(([ic, h, t], i) => {
+    const tile = el('article', 'tile' + (i === 0 ? ' tile-feature' : ''));
     const badge = el('span', 'why-ic');
     badge.appendChild(icon(ic));
-    const txt = el('div');
-    txt.append(el('h3', '', h), el('p', '', t));
-    li.append(badge, txt);
-    why.appendChild(li);
+    tile.append(badge, el('h3', '', h), el('p', '', t));
+    why.appendChild(tile);
   });
 
   // Reviews carousel (sample reviews, clearly marked)
@@ -258,8 +330,38 @@
     });
     const t = new Date();
     form.elements.date.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+    // Inline validation: each field says what is missing, right under it
+    const today = form.elements.date.min;
+    const problem = (fld) => {
+      const v = (fld.value || '').trim();
+      if (fld.name === 'cphone') return v.replace(/\D/g, '').length < 10;
+      if (fld.name === 'date') return !v || v < today;
+      return fld.required && !v;
+    };
+    const check = (fld) => {
+      const errEl = document.getElementById(fld.getAttribute('aria-describedby') || '');
+      if (!errEl) return true;
+      const bad = problem(fld);
+      fld.setAttribute('aria-invalid', String(bad));
+      errEl.textContent = bad ? errEl.dataset.msg : '';
+      return !bad;
+    };
+    const checked = [...form.querySelectorAll('[aria-describedby]')];
+    checked.forEach((fld) => {
+      fld.addEventListener('blur', () => { if (fld.value) check(fld); });
+      fld.addEventListener('input', () => { if (fld.getAttribute('aria-invalid') === 'true') check(fld); });
+      fld.addEventListener('change', () => { if (fld.getAttribute('aria-invalid') === 'true') check(fld); });
+    });
+    const sent = document.getElementById('appt-sent');
+    document.getElementById('appt-edit').addEventListener('click', () => {
+      sent.hidden = true;
+      form.hidden = false;
+      form.elements.service.focus();
+    });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const bad = checked.filter((fld) => !check(fld));
+      if (bad.length) { bad[0].focus(); return; }
       const f = form.elements;
       const d = f.date.value ? new Date(f.date.value + 'T00:00:00').toDateString() : '';
       const msg = [
@@ -272,6 +374,11 @@
         f.notes.value.trim() ? `Notes: ${f.notes.value.trim()}` : '',
       ].filter(Boolean).join('\n');
       window.open(wa(msg), '_blank', 'noopener');
+      // Success state: the form steps aside; the guest can reopen WhatsApp or change the request
+      document.getElementById('appt-again').href = wa(msg);
+      form.hidden = true;
+      sent.hidden = false;
+      sent.focus();
     });
   }
 
@@ -295,6 +402,24 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     items.forEach((it) => io.observe(it));
+
+    // Package prices count up once when they come into view
+    const counters = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        counters.unobserve(en.target);
+        const to = Number(en.target.dataset.to) || 0;
+        const t0 = performance.now();
+        const tick = (now) => {
+          const k = Math.min(1, (now - t0) / 1100);
+          const eased = 1 - Math.pow(1 - k, 3);
+          en.target.textContent = money(Math.round((to * eased) / 100) * 100);
+          if (k < 1) requestAnimationFrame(tick); else en.target.textContent = money(to);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.count-up').forEach((c) => counters.observe(c));
   }
 
   window.SITE_LIVE = site;

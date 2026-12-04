@@ -22,3 +22,14 @@ Every URL lives in `config.js`; a shop can swap in its own photos there.
 | Visit: tailor at the machine | Daria Rudyk | https://unsplash.com/photos/T0IIjV7SDCo |
 
 Icons are inline SVG drawn for this demo.
+
+## Videos
+
+Background videos are hotlinked from Pexels (free to use under the Pexels License). No video files are stored here.
+Every video URL lives in `config.js` (`videos`). With reduced motion or data saver on, the photos show instead.
+
+| Used for | Videographer | Video page |
+|---|---|---|
+| Hero: hands stitching fabric on a machine | Pavel Danilyuk | https://www.pexels.com/video/woman-sewing-cloth-with-machine-6460113/ |
+| Workshop: embroidery on a hoop, close-up | 23 Audiovisual | https://www.pexels.com/video/close-up-of-a-woman-working-on-an-embroidery-design-14891239/ |
+| Alternative in config.js (not shown by default): tailor cutting fabric | Tima Miroshnichenko | https://www.pexels.com/video/a-person-cutting-a-fabric-6765465/ |

@@ -31,6 +31,13 @@ window.SITE = {
     cappuccino: { src: 'https://images.unsplash.com/photo-1497636577773-f1231844b336', alt: 'Cappuccino with latte art' },
   },
 
+  // Background videos from Pexels (free licence), credited in CREDITS.md. sd plays on phones, hd on bigger
+  // screens; the photo above shows first and stays when a video cannot play. Delete a line to use the photo only.
+  videos: {
+    hero: { sd: 'https://videos.pexels.com/video-files/34201374/14496426_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/34201374/14496427_1280_720_25fps.mp4' },
+    cakes: { sd: 'https://videos.pexels.com/video-files/6942763/6942763-sd_960_540_25fps.mp4', hd: 'https://videos.pexels.com/video-files/6942763/6942763-hd_1280_720_25fps.mp4' },
+  },
+
   categories: ['Coffee & chai', 'Cakes & pastries', 'Bread & bakery', 'Savoury', 'Cold drinks'],
   // One photo per menu category (shown beside the list).
   categoryImages: {

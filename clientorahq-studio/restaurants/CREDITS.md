@@ -15,6 +15,14 @@ All photo links live in `config.js`. Replace them with the restaurant's own phot
 | Booking: family dinner table | Perspective Studio | https://unsplash.com/photos/a-table-filled-with-lots-of-different-types-of-food-DUOpUlw4uLY |
 | Visit: restaurant interior | Akkash Shah | https://unsplash.com/photos/LcDWGTIXMZo |
 
+## Videos (Pexels, hotlinked from videos.pexels.com, not downloaded; free under the Pexels License)
+Clip links live in `config.js` (`videos`). The photo with the same name shows first and stays if a clip cannot play.
+
+| Used for | Videographer | Video page |
+|---|---|---|
+| Hero: chicken tikka skewers over glowing charcoal | Samar Layek | https://www.pexels.com/video/grilling-spicy-kebabs-over-glowing-coals-35594347/ |
+| Tandoor tile: a cook shaping naan dough (its still frame is the tile photo) | Karamvir Jakhar | https://www.pexels.com/video/a-man-putting-dough-in-a-tandoor-5614342/ |
+
 ## Fonts
 Rozha One and Hanken Grotesk from Google Fonts (SIL Open Font License).
 

@@ -18,5 +18,15 @@ Every link lives in `config.js` under `photos`, so an academy can swap in its ow
 | writing | ECAT and NUST card | Benja Godin | https://unsplash.com/photos/a-person-writing-on-a-piece-of-paper-with-a-pen-SgZ6nWHi8FY |
 | booksTray | Spare (desk with books and papers) | Jonathan Cosens Photography | https://unsplash.com/photos/desk-with-books-papers-and-calculator-in-tray-rBpTZ6msfgs |
 
+## Videos
+
+Short silent background clips from Pexels (Pexels License, free for commercial use). They are hotlinked from
+videos.pexels.com, not saved here. The links live in `config.js` under `videos`.
+
+| Key in config.js | Used for | Videographer | Video page |
+|---|---|---|---|
+| videos.hero | Hero (students reading and writing at their desks in a classroom) | Yan Krukau | https://www.pexels.com/video/student-studying-in-classroom-8617459/ |
+| videos.teacher | Teachers section (teacher drawing at the whiteboard, students watching) | kaboompics | https://www.pexels.com/video/a-teacher-writing-on-the-whiteboard-8108223/ |
+
 Fonts: Unbounded and Figtree from Google Fonts (SIL Open Font License).
 Icons: inline SVG drawn for this demo.

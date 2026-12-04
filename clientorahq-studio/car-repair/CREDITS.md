@@ -15,3 +15,12 @@ Photos are hotlinked from Unsplash (free Unsplash License), not stored in this f
 | Computer scanning | RN Studiox Official | https://unsplash.com/photos/diagnostic-scanner-on-porsche-steering-wheel-6m2p3WbfYyo |
 
 Icons and the oil gauge are inline SVG drawn for this demo. Fonts: Big Shoulders Display and Archivo (Google Fonts, SIL Open Font License).
+
+## Videos
+
+Background videos are hotlinked from Pexels (free Pexels License), not stored in this folder. The URLs live in `config.js` (`videos`).
+
+| Used for | Videographer | Video page |
+|---|---|---|
+| Hero: mechanic rolling a wheel under a car on a lift | Artem Podrez | https://www.pexels.com/video/a-worker-repairing-a-vehicle-8987075/ |
+| How we work: sparks from a grinder | Anastasia Shuraeva | https://www.pexels.com/video/a-mechanic-cutting-metal-parts-with-a-grinder-8470295/ |

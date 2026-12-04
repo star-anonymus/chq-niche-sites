@@ -23,7 +23,16 @@
   if (nameFromLink) { const e = document.getElementById('emailline'); if (e) e.hidden = true; }
 
   const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
-  const openWa = (text) => window.open(wa(text), '_blank', 'noopener');
+  // After a form opens WhatsApp: show a visible confirmation with a link to open it again.
+  function sent(form, text) {
+    const url = wa(text);
+    window.open(url, '_blank', 'noopener'); // the "Open it again" link below covers a blocked tab
+    const box = form.querySelector('.sent');
+    if (!box) return;
+    box.querySelector('.sent-link').href = url;
+    box.hidden = false;
+    box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
+  }
   document.querySelectorAll('[data-link]').forEach((a) => {
     const kind = a.dataset.link;
     if (kind === 'whatsapp') a.href = wa(`Hello ${site.name}, I found you on your website.`);
@@ -55,12 +64,69 @@
     setImg(i, url, 600, sizes); return i;
   }
   const hero = document.getElementById('heroImg');
-  if (hero && photos.hero && !hero.src.startsWith(photos.hero.split('?')[0])) setImg(hero, photos.hero, 1000, '(min-width: 960px) 48vw, 100vw');
+  if (hero && photos.hero && !hero.src.startsWith(photos.hero.split('?')[0])) setImg(hero, photos.hero, 1000, '100vw');
   setImg(document.getElementById('measureImg'), photos.measure, 600, '(min-width: 960px) 32vw, 100vw');
   setImg(document.getElementById('fabricsImg'), photos.fabrics, 1000, '(min-width: 760px) 38vw, 100vw');
   setImg(document.getElementById('craftImg'), photos.craft, 1000, '(min-width: 760px) 46vw, 100vw');
   const at = document.getElementById('atelier');
-  if (at) (photos.atelier || []).forEach((p) => { const d = el('div', 'ph'); d.appendChild(makeImg(p.src, p.alt, 600, 700, '(min-width: 760px) 30vw, 50vw')); at.appendChild(d); });
+  const vids = site.videos || {};
+  const atelierPhotos = photos.atelier || [];
+  // With a workshop video, the first workshop photo becomes its poster; without one, every photo shows.
+  const workTile = at && at.querySelector('.ph-video');
+  const useWorkVideo = !!(vids.workshop && vids.workshop.sd && atelierPhotos.length);
+  if (workTile && !useWorkVideo) workTile.remove();
+  // The first workshop photo sits under the video: it shows until the video plays, or for good without it.
+  if (workTile && useWorkVideo) workTile.prepend(makeImg(atelierPhotos[0].src, atelierPhotos[0].alt, 600, 700, '(min-width: 760px) 30vw, 50vw'));
+  if (at) atelierPhotos.slice(useWorkVideo ? 1 : 0).forEach((p) => { const d = el('div', 'ph'); d.appendChild(makeImg(p.src, p.alt, 600, 700, '(min-width: 760px) 30vw, 50vw')); at.appendChild(d); });
+
+  // Hero look card (laptops): one look from the lookbook, linking to it.
+  const look = (site.items || [])[Number(site.heroLook) || 0];
+  const lookCard = document.getElementById('heroLook');
+  if (lookCard && look) {
+    setImg(document.getElementById('heroLookImg'), look.img, 600, '240px');
+    document.getElementById('heroLookImg').alt = look.alt || look.name;
+    document.getElementById('heroLookName').textContent = look.name;
+    document.getElementById('heroLookPrice').textContent = 'Rs ' + Number(look.price).toLocaleString('en-US');
+  } else if (lookCard) lookCard.remove();
+
+  // ---- Background videos: SD on phones, HD above 768 px; none with reduced motion or data saver ----
+  // The photo under each video stays visible until the video really plays, so the hero is never empty.
+  const quietMode = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+  function bgVideo(video, clip, poster) {
+    if (!video) return;
+    const toggle = document.querySelector(`.vid-toggle[data-video="${video.id}"]`);
+    const drop = () => { video.removeAttribute('src'); video.remove(); if (toggle) toggle.remove(); };
+    if (quietMode || !clip || !clip.sd || !('IntersectionObserver' in window)) { drop(); return; }
+    if (poster) video.poster = poster;
+    let started = false, userPaused = false;
+    video.muted = true;
+    video.addEventListener('playing', () => { video.classList.add('on'); if (toggle) toggle.hidden = false; });
+    video.addEventListener('error', drop);
+    const play = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!started) { started = true; video.src = matchMedia('(max-width: 767px)').matches ? clip.sd : (clip.hd || clip.sd); video.load(); }
+        if (!userPaused) play();
+      } else if (started) video.pause();
+    }, { rootMargin: '120px 0px' }).observe(video);
+    if (toggle) toggle.addEventListener('click', () => {
+      userPaused = !video.paused;
+      if (userPaused) video.pause(); else play();
+      toggle.setAttribute('aria-label', (userPaused ? 'Play' : 'Pause') + (video.id === 'heroVideo' ? ' the background video' : ' the workshop video'));
+      toggle.querySelector('use').setAttribute('href', userPaused ? '#i-play' : '#i-pause');
+    });
+  }
+  bgVideo(document.getElementById('heroVideo'), vids.hero, photos.hero ? sized(photos.hero, 1000) : '');
+  bgVideo(document.getElementById('workVideo'), useWorkVideo ? vids.workshop : null, useWorkVideo ? sized(atelierPhotos[0].src, 1000) : '');
+
+  // Soft placeholder until each photo has loaded (no flash of half-drawn images).
+  function markLoaded(img) {
+    if (img.dataset.watch) return; img.dataset.watch = '1';
+    const done = () => img.classList.add('ok');
+    if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done); img.addEventListener('error', done); }
+  }
+  const watchImgs = (root) => root.querySelectorAll('img').forEach(markLoaded);
+  watchImgs(document);
 
   // Hero trust strip, with today's opening time worked out from openHours.
   function openLine() {
@@ -72,6 +138,13 @@
     return 'Call us for timings';
   }
   const trust = document.getElementById('trust');
+  const rated = (site.reviews || []).filter((r) => r.stars);
+  if (trust && rated.length) {
+    const avg = rated.reduce((a, r) => a + Math.max(0, Math.min(5, r.stars)), 0) / rated.length;
+    const li = el('li', 'trust-rating');
+    li.append(icon('star'), el('span', '', `${avg.toFixed(1)} from ${rated.length} sample reviews`));
+    trust.appendChild(li);
+  }
   if (trust) (site.trust || []).forEach((t) => { const li = el('li'); li.append(icon(t.icon), el('span', '', t.text === '{open}' ? openLine() : t.text)); trust.appendChild(li); });
 
   // Hours and Eid note
@@ -88,8 +161,9 @@
       if (missing) { if (err) err.hidden = false; missing.focus(); return; }
       if (err) err.hidden = true;
       const lines = [...new FormData(form)].filter(([, v]) => String(v).trim()).map(([k, v]) => `${k}: ${v}`);
-      openWa(`${form.dataset.whatsapp}\n${lines.join('\n')}`);
+      sent(form, `${form.dataset.whatsapp}\n${lines.join('\n')}`);
     });
+    form.addEventListener('input', () => { const err = form.querySelector('.err'); if (err && !err.hidden && [...form.elements].every((f) => !f.required || f.value.trim())) err.hidden = true; });
   });
 
   // ---- Feature 1: the lookbook with category filter ----
@@ -125,13 +199,14 @@
         activeCat = cat;
         filtEl.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce) { drawLooks(); return; }
+        if (reduce) { drawLooks(); watchImgs(catEl); return; }
+        if (document.startViewTransition) { document.startViewTransition(() => { drawLooks(); watchImgs(catEl); }); return; }
         catEl.classList.add('swap');
-        setTimeout(() => { drawLooks(); catEl.classList.remove('swap'); }, 220);
+        setTimeout(() => { drawLooks(); watchImgs(catEl); catEl.classList.remove('swap'); }, 220);
       });
       filtEl.appendChild(b);
     });
-    drawLooks();
+    drawLooks(); watchImgs(catEl);
   }
 
   // ---- Feature 3: rate card ----
@@ -160,7 +235,14 @@
     const est = document.getElementById('estimate'), warn = document.getElementById('eid'), ticket = document.getElementById('ticket');
     const nm = document.getElementById('cname'), nameErr = document.getElementById('nameErr');
     const gIcons = { 'ladies-suit': 'needle', 'gents-sk': 'scissors', kurta: 'scissors', bridal: 'needle', alteration: 'tape' };
-    let current = 0, state = {};
+    let current = 0, state = {}, lastPrice = 0;
+    // Counts the estimate from the old price to the new one (skipped with reduced motion).
+    function countTo(node, from, to) {
+      if (!from || from === to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const t0 = performance.now(), dur = 420;
+      const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); node.textContent = pkr(Math.round((from + (to - from) * e) / 10) * 10); if (k < 1 && node.isConnected) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
 
     const radio = (name, value, checked) => { const i = el('input'); i.type = 'radio'; i.name = name; i.value = value; i.checked = !!checked; return i; };
     const val = (name) => { const r = form.querySelector(`input[name="${name}"]:checked`); return r ? r.value : null; };
@@ -207,7 +289,8 @@
       [['Garment', g.name], ['Style', st[0]], ['Fabric', state.fabric || ''], ['Measurements', measured ? `${measured} of ${g.fields.length} sent` : 'At the shop'], ['Speed', urgent ? 'Urgent' : 'Normal']]
         .forEach(([k, v]) => ticket.append(el('dt', '', k), el('dd', '', v)));
       est.textContent = '';
-      est.append(el('span', 'price', pkr(price)), el('span', 'when', `Ready in about ${n} working ${n === 1 ? 'day' : 'days'}, around ${fmtDate(ready)}${urgent ? `. Includes ${surcharge}% urgent charge.` : '.'}`));
+      const priceEl = el('span', 'price', pkr(price)); countTo(priceEl, lastPrice, price); lastPrice = price;
+      est.append(priceEl, el('span', 'when', `Ready in about ${n} working ${n === 1 ? 'day' : 'days'}, around ${fmtDate(ready)}${urgent ? `. Includes ${surcharge}% urgent charge.` : '.'}`));
       const d = need.value ? new Date(need.value + 'T00:00:00') : null;
       let msg = '';
       if (d && d < new Date(iso(ready) + 'T00:00:00')) msg = `Your date is earlier than our ${urgent ? 'urgent' : 'normal'} time. ${urgent ? 'Message us first and we will tell you honestly if it is possible.' : 'Choose Urgent, or pick a later date.'}`;
@@ -240,7 +323,7 @@
       const m = [...mEl.querySelectorAll('input')].filter((i) => i.value.trim()).map((i) => `${i.name} ${i.value}"`);
       lines.push('Measurements (inches): ' + (m.length ? m.join(', ') : 'will give at the shop'));
       const notes = document.getElementById('cnotes').value.trim(); if (notes) lines.push('Notes: ' + notes);
-      openWa(lines.join('\n'));
+      sent(form, lines.join('\n'));
     });
   }
 
@@ -265,13 +348,14 @@
 
   // ---- Sticky header, mobile bar, reveal on scroll ----
   const bar = document.getElementById('bar'), heroEl = document.querySelector('.hero');
+  const mbar = document.getElementById('mbar');
   document.body.classList.add('has-mbar');
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting), { rootMargin: '-120px 0px 0px 0px' }).observe(heroEl);
+    new IntersectionObserver(([e]) => { bar.classList.toggle('show', !e.isIntersecting); mbar.classList.toggle('show', !e.isIntersecting); }, { rootMargin: '-120px 0px 0px 0px' }).observe(heroEl);
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.reveal:not(.in)').forEach((n) => io.observe(n));
   } else {
-    bar.classList.add('show');
+    bar.classList.add('show'); mbar.classList.add('show');
     document.querySelectorAll('.reveal').forEach((n) => n.classList.add('in'));
   }
 

@@ -7,6 +7,8 @@
 <meta name="description" content="Charcoal BBQ, karahi, handi, biryani and fresh naan. Order on WhatsApp or book a table. Demo website by ClientoraHQ Studio.">
 <meta name="theme-color" content="#1c1613">
 <link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://videos.pexels.com">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231c1613%27/%3E%3Cpath d=%27M16 27a8 8 0 0 1-8-8c0-4.8 4-7.5 5-12.7 3.7 2 4.8 4.7 4.3 7.9 1.3-.8 2.4-2.3 2.7-4 2.1 2.1 4 5.2 4 8.8a8 8 0 0 1-8 8z%27 fill=%27%23e9a23b%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
@@ -47,13 +49,15 @@
   <div class="hero-photo">
     <img data-img="hero" src="https://images.unsplash.com/photo-1657979807289-dccfcd959aa5?w=1000&q=70&auto=format&fit=crop"
       srcset="https://images.unsplash.com/photo-1657979807289-dccfcd959aa5?w=600&q=70&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1657979807289-dccfcd959aa5?w=1000&q=70&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1657979807289-dccfcd959aa5?w=1600&q=70&auto=format&fit=crop 1600w"
-      sizes="(min-width: 960px) 46vw, 100vw" width="1000" height="1504" alt="Seekh kababs grilling over glowing charcoal" fetchpriority="high" decoding="async">
+      sizes="100vw" width="1000" height="1504" alt="Seekh kababs grilling over glowing charcoal" fetchpriority="high" decoding="async">
+    <video class="hero-video" data-video="hero" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"
+      poster="https://images.unsplash.com/photo-1657979807289-dccfcd959aa5?w=1000&q=70&auto=format&fit=crop"></video>
   </div>
   <div class="wrap hero-in">
     <div class="hero-text">
-      <p class="hero-where"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span data-field="city">Rawalpindi</span></p>
+      <p class="hero-where"><span class="hw-city"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span data-field="city">Rawalpindi</span></span><span class="hw-open" id="openNow"></span></p>
       <h1 id="heroTitle" data-field="name">Dastarkhwan Family Restaurant</h1>
-      <p class="hero-promise"><span data-field="tagline">Charcoal BBQ, karahi, handi and biryani for the whole family</span>. Eat with us in <span data-field="city">Rawalpindi</span>, take it home, or order to your door on WhatsApp.</p>
+      <p class="hero-promise"><span data-field="tagline">Charcoal BBQ, karahi, handi and biryani for the whole family</span>. Dine in, take it home, or order to your door on WhatsApp.</p>
       <div class="hero-actions">
         <a class="btn" data-link="whatsapp" href="#"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Order on WhatsApp</a>
         <a class="btn btn-ghost" data-link="call" href="#"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call <span data-field="phone">03001234567</span></a>
@@ -64,11 +68,20 @@
 </section>
 
 <main>
-  <section class="ways" aria-label="How to eat with us">
-    <div class="wrap ways-in">
-      <div class="way"><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg><div><h2>Dine in</h2><p>Family seating, and tables for birthdays and office dinners.</p></div></div>
-      <div class="way"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><div><h2>Takeaway</h2><p>Order on WhatsApp, pick it up hot from the counter.</p></div></div>
-      <div class="way"><svg class="ic" aria-hidden="true"><use href="#i-scooter"/></svg><div><h2>Delivery</h2><p id="waysDelivery">Delivered across the city by our own riders.</p></div></div>
+  <section class="bento-sec" aria-labelledby="waysTitle">
+    <div class="wrap">
+      <h2 class="sr-only" id="waysTitle">How to eat with us</h2>
+      <div class="bento">
+        <figure class="tile tile-video reveal">
+          <img data-img="tandoor" width="960" height="540" alt="" loading="lazy" decoding="async">
+          <video data-video="tandoor" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <figcaption><b>Naan from the tandoor</b><span>Slapped onto the clay oven wall and served hot with every karahi.</span></figcaption>
+        </figure>
+        <div class="tile way"><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg><h3>Dine in</h3><p>Family seating, and tables for birthdays and office dinners.</p></div>
+        <div class="tile way"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><h3>Takeaway</h3><p>Order on WhatsApp, pick it up hot from the counter.</p></div>
+        <div class="tile way"><svg class="ic" aria-hidden="true"><use href="#i-scooter"/></svg><h3>Delivery</h3><p id="waysDelivery">Delivered across the city by our own riders.</p></div>
+        <a class="tile tile-cta" data-link="whatsapp" href="#"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><b>Order on WhatsApp</b><span>Send your order as a message. The restaurant replies to confirm the total and the time.</span></a>
+      </div>
     </div>
   </section>
 

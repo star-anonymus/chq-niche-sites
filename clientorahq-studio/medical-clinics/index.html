@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clinic and diagnostics</title>
+<meta name="description" content="Doctors on duty, lab test prices, appointments and home sample collection on WhatsApp. Demo website by ClientoraHQ Studio.">
+<meta name="theme-color" content="#0B2545">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://videos.pexels.com">
+<link rel="preload" as="image" fetchpriority="high" imagesrcset="https://images.unsplash.com/photo-1758691462123-8a17ae95d203?w=600&q=70&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1758691462123-8a17ae95d203?w=1000&q=70&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1758691462123-8a17ae95d203?w=1600&q=70&auto=format&fit=crop 1600w" imagesizes="(min-width: 960px) 52vw, 100vw">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 9 19.1z"/><path d="M9.3 8.6c.2 2.6 2.4 4.9 5.1 5.3l1-1.3-1.9-.9-.8.8a4.4 4.4 0 0 1-2.3-2.3l.8-.8-.9-1.9z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 4.7 4.7L14 12l4 1.5V17a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z"/></symbol>
+    <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3.5v5a4.5 4.5 0 0 0 9 0v-5"/><path d="M10.5 13v2.5a4.5 4.5 0 0 0 9 0V13"/><circle cx="19.5" cy="11" r="2"/></symbol>
+    <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.8"/><path d="M7 11.5l5-1.5 5 1.5M12 10v5.5M9 21l3-5.5 3 5.5"/></symbol>
+    <symbol id="i-female" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M5 12.5h4l1.5-2.5 2 4 1.5-1.5H19"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5.5-9.5v-6"/><path d="M7.5 15h9"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5.5h4V20"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M7 12h2.5l1.5-3 2 6 1.5-3H17"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s-6 6.5-6 10.5a6 6 0 0 0 12 0c0-4-6-10.5-6-10.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7.5l4 4v13h-11.5z"/><path d="M13.5 3.5V8h4.5M9.5 12.5h5M9.5 16h5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar" aria-label="Site">
+  <div class="wrap bar-in">
+    <a class="bar-name" href="#top"><span class="mark" aria-hidden="true"><svg class="ic"><use href="#i-cross"/></svg></span><span data-field="name">Clinic</span></a>
+    <nav class="bar-links" aria-label="Sections"><a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#tests">Lab tests</a><a href="#book">Book</a></nav>
+    <a class="btn btn-sm btn-primary" data-link="whatsapp" href="#"><svg class="ic"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
+  </div>
+</header>
+
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="hero-photo"><img id="hero-img" data-img="hero" alt="" width="1600" height="1067" fetchpriority="high" decoding="async"><video class="bg-video" data-video="hero" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1758691462123-8a17ae95d203?w=1000&q=70&auto=format&fit=crop" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="hero-copy">
+    <nav class="hero-nav" aria-label="Sections">
+      <span class="hero-mark"><span class="mark" aria-hidden="true"><svg class="ic"><use href="#i-cross"/></svg></span><span data-field="name">Clinic</span></span>
+      <span class="hero-links"><a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#tests">Lab tests</a><a href="#visit">Visit</a></span>
+    </nav>
+    <div class="hero-text">
+      <p class="hero-place"><svg class="ic"><use href="#i-pin"/></svg><span><span data-field="kind">Clinic</span> in <span data-field="city">your city</span></span></p>
+      <h1 id="hero-h" data-field="name">Clinic</h1>
+      <p class="hero-promise" data-field="promise"></p>
+      <div class="hero-actions">
+        <a class="btn btn-green" href="#book"><svg class="ic"><use href="#i-cal"/></svg><span>Book a visit or test</span></a>
+        <a class="btn btn-ghost" data-link="call" href="#"><svg class="ic"><use href="#i-phone"/></svg><span>Call <span data-field="phone">us</span></span></a>
+      </div>
+      <p class="proof" id="proof"><span class="stars-sm" id="proof-stars" role="img" aria-label="Rated 5 out of 5"></span><strong id="proof-score">5.0</strong><span id="proof-count">from sample reviews</span></p>
+      <ul class="trust" id="trust"></ul>
+    </div>
+  </div>
+  <a class="duty-pill" href="#doctors" id="duty-pill">
+    <span class="pulse" aria-hidden="true"></span>
+    <span class="dp-txt"><strong id="dp-main">Doctors on duty</strong><span id="dp-sub">See today’s timings</span></span>
+    <svg class="ic"><use href="#i-right"/></svg>
+  </a>
+</section>
+
+<p class="sos" role="note"><svg class="ic"><use href="#i-cross"/></svg><span>For emergencies call <a class="sos-a" href="tel:1122"><strong class="sos-n">1122</strong></a> or go to the nearest emergency department.</span></p>
+
+<main id="main">
+  <section class="sec services" id="services" aria-labelledby="sv-h">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2 id="sv-h">Care under one roof</h2>
+        <p class="head-sub">Consultation fees and test prices are shown up front, so you know the cost before you come.</p>
+      </div>
+      <div class="sv-grid">
+        <ul class="sv-list" id="sv-list"></ul>
+        <aside class="price-card reveal" aria-labelledby="pc-h">
+          <figure class="ph pc-photo"><img data-img="tubes" data-w="1000" alt="" width="1000" height="667" loading="lazy" decoding="async"><video class="bg-video" data-video="lab" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>Samples are labelled, tested and reported in the same building.</figcaption></figure>
+          <div class="pc-body">
+            <h3 id="pc-h">Common test prices</h3>
+            <ul class="pc-list" id="pc-list"></ul>
+            <a class="link-btn" href="#tests"><span>Search all tests</span><svg class="ic"><use href="#i-search"/></svg></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec duty" id="doctors" aria-labelledby="dt-h">
+    <div class="wrap">
+      <div class="duty-head reveal">
+        <div>
+          <h2 id="dt-h">Doctors on duty</h2>
+          <p class="head-sub" id="dt-now">Pick a day to see who is in.</p>
+        </div>
+        <figure class="ph duty-photo"><img data-img="consult" data-w="600" alt="" width="600" height="400" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="chips day-chips" id="duty-days" role="tablist" aria-label="Day of the week"></div>
+      <div class="board" id="board" role="tabpanel" aria-live="polite"></div>
+      <p class="fine on-dark">Doctor names and timings on this demo are samples. Timings can change on public holidays: confirm on WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="sec tests" id="tests" aria-labelledby="ts-h">
+    <div class="wrap tests-grid">
+      <div class="tests-side reveal">
+        <h2 id="ts-h">Find a lab test</h2>
+        <p class="head-sub">Type a test name to see its price and when the report is ready. Add the tests you need, then book a visit or a home collection.</p>
+        <div class="tests-photos">
+          <figure class="ph tp1"><img data-img="microscope" data-w="600" alt="" width="600" height="750" loading="lazy" decoding="async"></figure>
+          <figure class="ph tp2"><img data-img="sample" data-w="600" alt="" width="600" height="600" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+      <div class="finder">
+        <label class="search"><span class="sr">Search tests</span><svg class="ic"><use href="#i-search"/></svg><input id="t-q" type="search" placeholder="Try sugar, CBC, thyroid, dengue" autocomplete="off"></label>
+        <div class="chips cat-chips" id="t-cats" aria-label="Test groups"></div>
+        <p class="t-count" id="t-count" aria-live="polite"></p>
+        <ul class="t-list" id="t-list"></ul>
+        <div class="t-picked" id="t-picked" hidden>
+          <span><strong id="tp-n">0 tests</strong><span id="tp-sum">Rs 0</span></span>
+          <a class="btn btn-sm btn-primary" href="#book"><span>Book these tests</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec book" id="book" aria-labelledby="bk-h">
+    <div class="wrap book-grid">
+      <div class="book-side reveal">
+        <h2 id="bk-h">Book a visit or a home sample</h2>
+        <p class="head-sub">Choose what you need, a day and a time. Your request opens in WhatsApp and the front desk confirms it with you.</p>
+        <figure class="ph book-photo"><img data-img="consult2" data-w="1000" alt="" width="1000" height="667" loading="lazy" decoding="async"></figure>
+        <p class="sos-inline"><svg class="ic"><use href="#i-cross"/></svg><span>Chest pain, breathing trouble or an accident? Do not book: call <a class="sos-a" href="tel:1122"><strong class="sos-n">1122</strong></a> now.</span></p>
+      </div>
+      <form class="book-form" id="book-form" novalidate>
+        <fieldset>
+          <legend>What do you need?</legend>
+          <div class="seg" id="b-type">
+            <label><input type="radio" name="type" value="doctor" checked><span><svg class="ic"><use href="#i-steth"/></svg>See a doctor</span></label>
+            <label><input type="radio" name="type" value="lab"><span><svg class="ic"><use href="#i-flask"/></svg>Test at the lab</span></label>
+            <label><input type="radio" name="type" value="home"><span><svg class="ic"><use href="#i-home"/></svg>Home sample</span></label>
+          </div>
+        </fieldset>
+        <label class="fld" id="f-doc">Doctor
+          <select id="b-doc"></select>
+        </label>
+        <div class="fld" id="f-tests" hidden>
+          <span class="lbl">Tests</span>
+          <ul class="picked-list" id="b-tests"></ul>
+          <p class="fine" id="b-tests-empty">No test picked yet. <a href="#tests">Pick from the test finder</a> or write the test names below.</p>
+          <textarea id="b-tests-note" rows="2" placeholder="Test names, or a photo of the doctor’s slip on WhatsApp" aria-label="Other tests"></textarea>
+        </div>
+        <fieldset>
+          <legend>Day</legend>
+          <div class="chips" id="b-days"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Time</legend>
+          <div class="chips" id="b-slots"></div>
+          <p class="fine" id="b-slot-note"></p>
+        </fieldset>
+        <div class="row2">
+          <label class="fld">Patient name <input id="b-name" autocomplete="name" required aria-describedby="m-b-name"><span class="f-msg" id="m-b-name" aria-live="polite"></span></label>
+          <label class="fld">Phone <input id="b-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" required aria-describedby="m-b-phone"><span class="f-msg" id="m-b-phone" aria-live="polite"></span></label>
+        </div>
+        <label class="fld" id="f-addr" hidden>Home address and area <input id="b-addr" autocomplete="street-address" placeholder="House, street, area" aria-describedby="m-b-addr"><span class="f-msg" id="m-b-addr" aria-live="polite"></span></label>
+        <label class="fld">Anything we should know? <span class="opt">(optional)</span> <textarea id="b-note" rows="2" placeholder="Age, symptoms, or a question for the doctor"></textarea></label>
+        <div class="summary" id="b-sum" aria-live="polite"></div>
+        <p class="err" id="b-err" role="alert" hidden></p>
+        <button class="btn btn-primary btn-wide" type="submit"><svg class="ic"><use href="#i-chat"/></svg><span>Send request on WhatsApp</span></button>
+        <div class="sent" id="b-sent" role="status" hidden><span class="sent-ic"><svg class="ic"><use href="#i-check"/></svg></span><div><p class="sent-h">WhatsApp opened with your request</p><p>Press send in WhatsApp. The front desk replies to confirm the time. <a href="#" id="b-again" target="_blank" rel="noopener">Open WhatsApp again</a></p></div></div>
+        <p class="fine">Prices are estimates. The clinic confirms the time and the final amount on WhatsApp.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec place" id="about" aria-labelledby="ab-h">
+    <div class="wrap place-grid">
+      <div class="mosaic">
+        <figure class="ph m1"><img data-img="waiting" data-w="1000" alt="" width="1000" height="667" loading="lazy" decoding="async"></figure>
+        <figure class="ph m2"><img data-img="lab" data-w="600" alt="" width="600" height="600" loading="lazy" decoding="async"></figure>
+        <figure class="ph m3"><img data-img="corridor" data-w="600" alt="" width="600" height="600" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="place-copy reveal">
+        <h2 id="ab-h">A calm place to be seen</h2>
+        <ul id="about-list" class="ticks"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec reviews-sec" id="reviews" aria-labelledby="rv-h">
+    <div class="wrap">
+      <div class="head head-row reveal">
+        <h2 id="rv-h">What patients say</h2>
+        <div class="car-btns">
+          <button type="button" class="round" id="rv-prev" aria-label="Previous review"><svg class="ic"><use href="#i-left"/></svg></button>
+          <button type="button" class="round" id="rv-next" aria-label="Next review"><svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div id="review-list" class="reviews" tabindex="0" aria-label="Reviews"></div>
+    </div>
+  </section>
+
+  <section class="sec visit" id="visit" aria-labelledby="ct-h">
+    <div class="wrap visit-grid">
+      <div class="visit-info reveal">
+        <h2 id="ct-h">Visit us</h2>
+        <p class="addr" id="addr">Address</p>
+        <ul id="hours" class="hours"></ul>
+        <p class="contact-line"><a data-link="call" href="#"><svg class="ic"><use href="#i-phone"/></svg><span data-field="phone">Phone</span></a><span id="email-line"><a data-link="email" href="#"><span data-field="email">Email</span></a></span></p>
+        <p><a class="btn btn-outline" id="map-link" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-map"/></svg><span>Open in Google Maps</span></a></p>
+      </div>
+      <form class="enquiry reveal" novalidate data-whatsapp="New question from the website">
+        <h3>Ask the front desk</h3>
+        <p class="fine">Fees, test preparation, report collection or a doctor’s timing. Your message opens in WhatsApp.</p>
+        <label class="fld">Your name <input name="Name" required autocomplete="name"><span class="f-msg" aria-live="polite"></span></label>
+        <label class="fld">Question <textarea name="Question" required rows="3"></textarea><span class="f-msg" aria-live="polite"></span></label>
+        <button class="btn btn-primary btn-wide" type="submit"><svg class="ic"><use href="#i-chat"/></svg><span>Send on WhatsApp</span></button>
+        <div class="sent" role="status" hidden><span class="sent-ic"><svg class="ic"><use href="#i-check"/></svg></span><div><p class="sent-h">WhatsApp opened with your question</p><p>Press send in WhatsApp and the front desk will reply there.</p></div></div>
+        <p class="fine">This page gives general information only. It is not medical advice, and a doctor decides your treatment after seeing you.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-name"><span class="mark" aria-hidden="true"><svg class="ic"><use href="#i-cross"/></svg></span><span data-field="name">Clinic</span></p>
+    <p>For emergencies call <a class="sos-a" href="tel:1122"><span class="sos-n">1122</span></a></p>
+    <p>Website by ClientoraHQ Studio</p>
+    <p class="small">Demo website: details are samples</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn btn-light" data-link="call" href="#"><svg class="ic"><use href="#i-phone"/></svg><span>Call</span></a>
+  <a class="btn btn-primary" data-link="whatsapp" href="#"><svg class="ic"><use href="#i-chat"/></svg><span>WhatsApp us</span></a>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

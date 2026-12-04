@@ -21,6 +21,8 @@ window.SITE = {
     { label: 'Morning', times: ['10:00 am', '10:30 am', '11:00 am', '11:30 am', '12:00 pm', '12:30 pm'] },
     { label: 'Evening', times: ['5:00 pm', '5:30 pm', '6:00 pm', '6:30 pm', '7:00 pm', '7:30 pm'] },
   ],
+  // Shown in the hero proof row next to the star rating. Keep it true for the clinic.
+  replyTime: 'Replies on WhatsApp within the hour',
   // Small trust strip under the hero buttons.
   trust: ['Price explained before treatment', 'Female dentist available', 'Walk-ins welcome'],
   // Three short notes beside the clinic photos.
@@ -39,6 +41,18 @@ window.SITE = {
     gloves: 'https://images.unsplash.com/photo-1771442873038-dda05b6ca447',
     consult: 'https://images.unsplash.com/photo-1777331903190-341a3dd0441b',
     smile: 'https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2',
+  },
+  // Short silent background videos from Pexels (free licence, hotlinked; see CREDITS.md).
+  // sd is used on phones (under 768 px), hd on larger screens. Remove a line to show only the photo.
+  videos: {
+    hero: {
+      sd: 'https://videos.pexels.com/video-files/6763242/6763242-sd_960_540_25fps.mp4',
+      hd: 'https://videos.pexels.com/video-files/6763242/6763242-hd_1280_720_25fps.mp4',
+    },
+    prep: {
+      sd: 'https://videos.pexels.com/video-files/5099642/5099642-sd_960_540_30fps.mp4',
+      hd: 'https://videos.pexels.com/video-files/5099642/5099642-hd_1280_720_30fps.mp4',
+    },
   },
   treatments: [
     { name: 'Checkup and consultation', from: 1000, time: '20 to 30 min', text: 'The dentist looks at your teeth and gums, asks about your pain or worries, and explains what is needed and what it may cost.' },

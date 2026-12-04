@@ -38,6 +38,20 @@ window.SITE = {
     booksTray: 'https://images.unsplash.com/photo-1758708536050-e911f468ea83',
   },
 
+  // Short silent background videos from Pexels (free licence, hotlinked; credits in CREDITS.md).
+  // sd plays on phones (under 768 px), hd on larger screens. The photo shows first and stays if a video cannot
+  // play. Set a clip to null to show the photo only.
+  videos: {
+    hero: {
+      sd: 'https://videos.pexels.com/video-files/8617459/8617459-sd_960_540_25fps.mp4',
+      hd: 'https://videos.pexels.com/video-files/8617459/8617459-hd_1280_720_25fps.mp4',
+    },
+    teacher: {
+      sd: 'https://videos.pexels.com/video-files/8108223/8108223-sd_960_506_25fps.mp4',
+      hd: 'https://videos.pexels.com/video-files/8108223/8108223-hd_1366_720_25fps.mp4',
+    },
+  },
+
   // Levels shown as filter buttons on the programs section.
   levels: ['Matric', 'FSc', 'O/A Levels', 'Entry Test', 'Skills'],
 

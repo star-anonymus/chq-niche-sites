@@ -63,6 +63,32 @@
   const hero = $('heroImg');
   if (hero && photos.hero && !hero.currentSrc.startsWith(photos.hero) && !hero.src.startsWith(photos.hero)) setPhoto(hero, photos.hero, '(min-width: 960px) 56vw, 100vw');
   document.querySelectorAll('img[data-photo]:not(#heroImg)').forEach((n) => setPhoto(n, photos[n.dataset.photo], n.closest('.teach-photo') ? '(min-width: 960px) 40vw, 100vw' : '100vw'));
+  // Blur-up: photos fade in over their tinted placeholder once loaded.
+  const trackLoad = (n) => {
+    if (n.complete && n.naturalWidth) n.classList.add('is-loaded');
+    else { n.addEventListener('load', () => n.classList.add('is-loaded'), { once: true }); n.addEventListener('error', () => n.classList.add('is-failed'), { once: true }); }
+  };
+  document.querySelectorAll('img').forEach(trackLoad);
+
+  // Background videos (Pexels clips from config.js). None for reduced motion or data saver; a failed
+  // video leaves the photo showing. A clip loads when its section reaches the screen and pauses when it leaves.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  function mountVideo(v, clip, posterImg) {
+    if (!v) return;
+    if (!clip || !(clip.sd || clip.hd) || reduce || saveData) { v.remove(); return; }
+    const src = matchMedia('(max-width: 767px)').matches ? (clip.sd || clip.hd) : (clip.hd || clip.sd);
+    if (posterImg) v.poster = posterImg.currentSrc || posterImg.src;
+    v.muted = true; v.defaultMuted = true;
+    v.addEventListener('playing', () => v.classList.add('on'));
+    v.addEventListener('error', () => v.remove());
+    const play = () => { if (!v.src) v.src = src; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); else if (v.src) v.pause(); }, { threshold: 0 }).observe(v.parentNode);
+    else play();
+  }
+  const vids = site.videos || {};
+  mountVideo($('heroVideo'), vids.hero, hero);
+  mountVideo($('teacherVideo'), vids.teacher, $('teacherImg'));
 
   // Time helpers for the timetable ("9:00 to 10:00 am", "11:00 am to 12:00 pm").
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -89,11 +115,18 @@
   const trust = $('trust');
   if (trust) {
     const items = [];
+    const rated = (site.reviews || []).map((r) => Math.max(1, Math.min(5, r.stars || 5)));
+    if (rated.length) {
+      const li = el('li', 'trust-rate'); li.appendChild(icon('star'));
+      li.appendChild(el('b', '', (rated.reduce((a, b) => a + b, 0) / rated.length).toFixed(1)));
+      li.appendChild(document.createTextNode(` from ${rated.length} sample parent reviews`));
+      trust.appendChild(li);
+    }
     const ow = (site.openWeek || [])[now.getDay()];
     if (ow) items.push(nowMin < ow[1] * 60 ? `Open today till ${ow[1] > 12 ? ow[1] - 12 : ow[1]}:00 ${ow[1] >= 12 ? 'pm' : 'am'}` : 'Closed for today, open tomorrow');
     else if (site.openWeek) items.push(`Closed today (${todayName})`);
     (site.trust || []).forEach((t) => items.push(t));
-    items.forEach((t, i) => { const li = el('li'); li.appendChild(icon(i === 0 && site.openWeek ? 'clock' : 'check')); li.appendChild(document.createTextNode(t)); trust.appendChild(li); });
+    items.forEach((t, i) => { const li = el('li', i === 0 && site.openWeek ? 'trust-open' : ''); li.appendChild(icon(i === 0 && site.openWeek ? 'clock' : 'check')); li.appendChild(document.createTextNode(t)); trust.appendChild(li); });
   }
 
   // Hero "next class" card from the timetable
@@ -135,7 +168,7 @@
       const im = document.createElement('img');
       im.alt = ''; im.width = 600; im.height = 375; im.loading = 'lazy'; im.decoding = 'async';
       if (photos[p.photo]) { im.src = img(photos[p.photo], 600); im.srcset = `${img(photos[p.photo], 600)} 600w, ${img(photos[p.photo], 1000)} 1000w`; im.sizes = '(min-width: 960px) 380px, (min-width: 760px) 50vw, 84vw'; }
-      media.appendChild(im);
+      media.appendChild(im); trackLoad(im);
       media.appendChild(el('span', 'lvl', p.level));
       const bt = el('div', 'batches');
       p.batches.forEach((b) => { const s = el('span'); s.appendChild(icon(/morning/i.test(b) ? 'sun' : 'moon')); s.appendChild(document.createTextNode(b)); bt.appendChild(s); });
@@ -167,7 +200,8 @@
     b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
     b.addEventListener('click', () => {
       filters.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-      showPrograms(lv);
+      if (document.startViewTransition && !reduce) { list.classList.add('no-anim'); document.startViewTransition(() => showPrograms(lv)); }
+      else { list.classList.remove('no-anim'); showPrograms(lv); }
     });
     filters.appendChild(b);
   });
@@ -225,7 +259,7 @@
     b.setAttribute('role', 'tab'); b.setAttribute('aria-label', d);
     b.appendChild(document.createTextNode(d.slice(0, 3))); b.appendChild(el('i'));
     if (d === todayName) b.classList.add('is-today');
-    b.addEventListener('click', () => showDay(d));
+    b.addEventListener('click', () => { if (document.startViewTransition && !reduce) document.startViewTransition(() => showDay(d)); else showDay(d); });
     b.addEventListener('keydown', (e) => {
       const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (k) { e.preventDefault(); showDay(days[(i + k + days.length) % days.length], true); }
@@ -293,20 +327,82 @@
     l.appendChild(i); l.appendChild(document.createTextNode(s));
     $('admSubjects').appendChild(l);
   });
+  function flag(input, msg) {
+    const wrap = input.closest('label');
+    let m = wrap.querySelector('.fld-err');
+    if (!msg) { if (m) m.remove(); input.removeAttribute('aria-invalid'); return; }
+    if (!m) { m = el('span', 'fld-err'); m.id = input.name + 'Msg'; wrap.appendChild(m); }
+    m.textContent = msg;
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', m.id);
+  }
+  $('admForm').addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid')) flag(e.target, ''); });
   $('admForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const f = e.target, v = (n) => f.elements[n].value.trim();
+    const nameOk = v('student').length > 1;
+    const phoneOk = v('parent').replace(/\D/g, '').length >= 10;
+    flag(f.elements.student, nameOk ? '' : 'Write the student\'s name.');
+    flag(f.elements.parent, phoneOk ? '' : (v('parent') ? 'Check the number: it needs at least 10 digits, like 0300 1234567.' : 'Add a parent phone number so we can reply.'));
+    if (!nameOk || !phoneOk) { (nameOk ? f.elements.parent : f.elements.student).focus(); $('formNote').textContent = ''; return; }
     const subs = [...f.querySelectorAll('input[name=subject]:checked')].map((i) => i.value);
     const msg = `Admission inquiry for ${site.name}\nStudent name: ${v('student')}\nClass / program: ${v('level')}\nSubjects: ${subs.length ? subs.join(', ') : 'Not selected'}\nParent phone: ${v('parent')}\nPreferred batch: ${v('batch')}`;
     openWa(msg);
     $('formNote').textContent = 'WhatsApp opened with your inquiry. Press send there to reach the academy.';
+    let box = f.querySelector('.sent');
+    if (!box) {
+      box = el('div', 'sent'); box.setAttribute('role', 'status');
+      const ic = el('span', 'sent-ic'); ic.appendChild(icon('check'));
+      const back = el('button', 'btn btn-navy btn-sm', 'Edit the inquiry'); back.type = 'button';
+      back.addEventListener('click', () => { box.hidden = true; f.elements.student.focus(); });
+      box.append(ic, el('b', '', 'WhatsApp opened with your inquiry'), el('p'), back);
+      f.appendChild(box);
+    }
+    box.querySelector('p').textContent = `Press send in WhatsApp to reach ${site.name}. We reply with the batch, timing and fee for ${v('student')}.`;
+    box.hidden = false;
+    box.querySelector('button').focus({ preventScroll: true });
+    box.querySelector('.sent-ic').scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
   });
+
+  // At a glance: numbers from config.js, counted up once when they come into view
+  const glance = $('glance');
+  if (glance) {
+    const rated = (site.reviews || []).map((r) => Math.max(1, Math.min(5, r.stars || 5)));
+    const fees = site.programs.map((p) => p.fee).filter(Boolean);
+    const tiles = [
+      { n: site.programs.length, t: 'Programs, from Matric to entry tests', ic: 'cap', cls: 'g-main' },
+      { n: site.teachers.length, t: 'Subject teachers', ic: 'group' },
+      fees.length ? { n: Math.min(...fees), pre: 'Rs ', t: 'Lowest monthly fee', ic: 'notes' } : null,
+      rated.length ? { n: rated.reduce((a, b) => a + b, 0) / rated.length, dec: 1, suf: ' / 5', t: 'Average of sample parent reviews', ic: 'star' } : null,
+    ].filter(Boolean);
+    const fmt = (x, v) => (x.pre || '') + (x.dec ? v.toFixed(x.dec) : Math.round(v).toLocaleString('en-US')) + (x.suf || '');
+    tiles.forEach((x) => {
+      const d = el('div', 'g-tile' + (x.cls ? ' ' + x.cls : ''));
+      const ic = el('span', 'g-ic'); ic.appendChild(icon(x.ic, x.ic === 'star' ? 'ic g-star' : 'ic'));
+      const num = el('p', 'g-num', fmt(x, x.n)); num._x = x;
+      d.append(ic, num, el('p', 'g-label', x.t));
+      glance.appendChild(d);
+    });
+    if (!reduce && 'IntersectionObserver' in window) {
+      const co = new IntersectionObserver((es) => es.forEach((en) => {
+        if (!en.isIntersecting) return;
+        co.disconnect();
+        glance.querySelectorAll('.g-num').forEach((node) => {
+          const x = node._x, t0 = performance.now();
+          const tick = (t) => { const k = Math.min(1, (t - t0) / 900); node.textContent = fmt(x, x.n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+          requestAnimationFrame(tick);
+        });
+      }), { threshold: 0.4 });
+      co.observe(glance);
+    }
+  }
 
   // Sticky header and floating WhatsApp appear after the hero; the button hides over the form and footer.
   const bar = $('bar'), fl = $('waFloat');
   if ('IntersectionObserver' in window) {
     let pastHero = false; const covering = new Set();
-    const sync = () => { bar.classList.toggle('show', pastHero); fl.classList.toggle('show', pastHero && covering.size === 0); };
+    const dock = $('dock');
+    const sync = () => { bar.classList.toggle('show', pastHero); fl.classList.toggle('show', pastHero && covering.size === 0); if (dock) dock.classList.toggle('show', pastHero); };
     new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; sync(); }, { rootMargin: '-80px 0px 0px 0px' }).observe(document.querySelector('.hero'));
     const io = new IntersectionObserver((ens) => { ens.forEach((en) => (en.isIntersecting ? covering.add(en.target) : covering.delete(en.target))); sync(); });
     ['admForm', 'demo'].forEach((id) => io.observe($(id)));
@@ -317,7 +413,7 @@
     const rv = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); rv.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.reveal').forEach((n) => rv.observe(n));
   } else {
-    bar.classList.add('show'); fl.classList.add('show');
+    bar.classList.add('show'); fl.classList.add('show'); if ($('dock')) $('dock').classList.add('show');
     document.querySelectorAll('.reveal').forEach((n) => n.classList.add('in'));
   }
 

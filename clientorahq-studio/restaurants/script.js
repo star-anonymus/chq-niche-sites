@@ -62,31 +62,88 @@
   };
 
   // ---- Photos (all from config.js) ----
-  const sized = (src, w) => `${src}${src.includes('?') ? '&' : '?'}w=${w}&q=70&auto=format&fit=crop`;
+  // Unsplash photos get sizes; any other URL (the restaurant's own photo) is used as it is.
+  const isU = (src) => /^https:\/\/images\.unsplash\.com\//.test(src);
+  const sized = (src, w) => (isU(src) ? `${src}${src.includes('?') ? '&' : '?'}w=${w}&q=70&auto=format&fit=crop` : src);
   function setImg(img, src, alt) {
     if (!img || !src) return;
     img.src = sized(src, 1000);
-    img.srcset = [600, 1000, 1600].map((w) => `${sized(src, w)} ${w}w`).join(', ');
+    if (isU(src)) img.srcset = [600, 1000, 1600].map((w) => `${sized(src, w)} ${w}w`).join(', ');
     img.alt = alt || '';
   }
+  // Photos fade in once loaded; until then a warm shimmer shows behind them (never a broken box).
+  const fadeIn = (img) => {
+    if (img.complete && img.naturalWidth) return;
+    img.classList.add('ld');
+    const done = () => img.classList.remove('ld');
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  };
   const imgs = site.images || {};
   document.querySelectorAll('img[data-img]').forEach((img) => {
     const it = imgs[img.dataset.img];
     if (!it) return;
     if (img.dataset.img === 'hero' && img.getAttribute('src') === sized(it.src, 1000)) { img.alt = it.alt || ''; return; }
     setImg(img, it.src, it.alt);
+    if (img.loading === 'lazy') fadeIn(img);
   });
 
-  // ---- Hero trust strip: today's hours plus the facts in config.trust ----
+  // ---- Silent background clips (config.videos). Poster photo only on reduced motion or data saver. ----
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+  document.querySelectorAll('video[data-video]').forEach((v) => {
+    const cfg = (site.videos || {})[v.dataset.video];
+    if (!cfg || calm || !('IntersectionObserver' in window)) { v.remove(); return; }
+    const src = innerWidth < 768 ? (cfg.sd || cfg.hd) : (cfg.hd || cfg.sd);
+    v.muted = true;
+    v.addEventListener('playing', () => v.classList.add('on'));
+    v.addEventListener('error', () => v.remove()); // the photo underneath stays: never an empty frame
+    // Load on first sight, play only while on screen.
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) {
+        if (!v.getAttribute('src')) v.src = src;
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      } else if (!v.paused) v.pause();
+    }, { threshold: 0.05 }).observe(v);
+  });
+
+  // ---- Open-now pill and the hero trust row: rating from the sample reviews, delivery time, config.trust ----
   const today = new Date().getDay();
   const todayHours = (site.hours || []).find((h) => (h.days || []).includes(today));
-  const trust = $('trust');
-  const openLi = el('li', 'open');
-  const dot = el('span', 'dot' + (todayHours ? '' : ' closed'));
+  const mins = (t) => { const m = /(\d+):(\d+)\s*(am|pm)/i.exec(t || ''); if (!m) return null; return ((+m[1] % 12) + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2]; };
+  const span = (h) => { const o = mins(h.open); let c = mins(h.close); if (o == null || c == null) return null; if (c <= o) c += 1440; return [o, c]; };
+  const nowM = new Date().getHours() * 60 + new Date().getMinutes();
+  const yHours = (site.hours || []).find((h) => (h.days || []).includes((today + 6) % 7));
+  const tS = todayHours && span(todayHours);
+  const yS = yHours && span(yHours);
+  let openTxt, isOpen = false;
+  if (yS && nowM + 1440 < yS[1]) { isOpen = true; openTxt = `Open now till ${yHours.close}`; }
+  else if (tS && nowM >= tS[0] && nowM < tS[1]) { isOpen = true; openTxt = `Open now till ${todayHours.close}`; }
+  else if (tS && nowM < tS[0]) openTxt = `Opens today at ${todayHours.open}`;
+  else openTxt = 'Closed now';
+  const openEl = $('openNow');
+  const dot = el('span', 'dot' + (isOpen ? '' : ' closed'));
   dot.setAttribute('aria-hidden', 'true');
-  openLi.append(dot, document.createTextNode(todayHours ? `Open today till ${todayHours.close}` : 'Closed today'));
-  trust.appendChild(openLi);
-  const trustIcons = ['i-scooter', 'i-table', 'i-cal', 'i-flame'];
+  openEl.append(dot, document.createTextNode(openTxt));
+
+  const trust = $('trust');
+  const revs = site.reviews || [];
+  if (revs.length) {
+    const avg = revs.reduce((s2, r) => s2 + (Number(r.rating) || 5), 0) / revs.length;
+    const li = el('li', 'rate');
+    const st = el('span', 'stars');
+    st.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 5; i++) st.appendChild(icon('i-star'));
+    st.style.setProperty('--fill', (avg / 5) * 100 + '%');
+    li.append(st, el('b', '', avg.toFixed(1)), document.createTextNode(`from ${revs.length} sample reviews`));
+    trust.appendChild(li);
+  }
+  if (site.delivery && site.delivery.time) {
+    const li = el('li');
+    li.append(icon('i-scooter'), document.createTextNode(`Delivery in ${site.delivery.time}`));
+    trust.appendChild(li);
+  }
+  const trustIcons = ['i-table', 'i-cal', 'i-flame', 'i-bag'];
   (site.trust || []).forEach((t, i) => {
     const li = el('li');
     li.append(icon(trustIcons[i % trustIcons.length]), document.createTextNode(t));
@@ -161,6 +218,7 @@
       img.loading = 'lazy'; img.decoding = 'async';
       img.sizes = '(min-width: 860px) 36vw, 100vw';
       setImg(img, c.photo, c.alt || c.name);
+      fadeIn(img);
       const cap = el('figcaption', '', c.name);
       cap.setAttribute('aria-hidden', 'true');
       fig.append(img, cap);
@@ -196,15 +254,19 @@
     panels.appendChild(p);
   });
 
+  // Tab change: a cross-fade with the View Transitions API where the browser has it, a CSS fade elsewhere.
   function selectTab(t, focus) {
-    tabEls.forEach((x) => {
+    if (t.getAttribute('aria-selected') === 'true') { if (focus) t.focus(); return; }
+    const swap = (vt) => tabEls.forEach((x) => {
       const on = x === t;
       x.setAttribute('aria-selected', on ? 'true' : 'false');
       x.tabIndex = on ? 0 : -1;
       const p = $(x.getAttribute('aria-controls'));
-      if (on && p.hidden) { p.hidden = false; p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); }
+      if (on && p.hidden) { p.hidden = false; p.classList.remove('enter'); if (!vt) { void p.offsetWidth; p.classList.add('enter'); } }
       else if (!on) p.hidden = true;
     });
+    if (document.startViewTransition && !calm) document.startViewTransition(() => swap(true));
+    else swap(false);
     if (focus) t.focus();
     if (tabsBox.scrollWidth > tabsBox.clientWidth) tabsBox.scrollTo({ left: t.offsetLeft - 24, behavior: 'smooth' });
     // If the reader is already deep in the menu, bring the top of the new section into view.
@@ -237,6 +299,43 @@
     $('dealList').appendChild(c);
   });
 
+  // ---- Form helpers: a message under the field that needs fixing, and a clear state once WhatsApp opens ----
+  function fieldErr(input, msg) {
+    const box = input.closest('.field') || input.parentNode;
+    let m = box.querySelector('.fe');
+    if (!m) { m = el('small', 'fe'); m.id = `${input.form.id}-${input.name}-err`; box.appendChild(m); }
+    m.textContent = msg;
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', m.id);
+    input.focus();
+  }
+  function clearErr(input) {
+    const m = (input.closest('.field') || input.parentNode).querySelector('.fe');
+    if (m) m.remove();
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+  }
+  function watchErrs(f) {
+    f.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') && String(e.target.value).trim()) clearErr(e.target); });
+  }
+  function opened(f, url, title) {
+    let box = f.parentNode.querySelector('.sent');
+    if (!box) {
+      box = el('div', 'sent');
+      box.setAttribute('role', 'status');
+      const txt = el('div');
+      const again = el('a', 'btn btn-sm btn-line', 'Open WhatsApp again');
+      again.target = '_blank';
+      again.rel = 'noopener';
+      txt.append(el('b'), el('p', '', 'Press send in WhatsApp to deliver it. If WhatsApp did not open, use the button below.'), again);
+      box.append(icon('i-check'), txt);
+      f.after(box);
+    }
+    box.querySelector('b').textContent = title;
+    box.querySelector('a').href = url;
+    box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
+  }
+
   // ---- Feature 2: order slip and the bottom dock ----
   const form = $('orderForm');
   const areaSel = $('areaSel');
@@ -246,6 +345,21 @@
   const mode = () => form.elements.mode.value;
   const foodTotal = () => Object.keys(cart).reduce((s, k) => s + cat[k].price * cart[k], 0);
   const feeNow = (food) => (mode() === 'Delivery' && food > 0 && food < D.freeAbove ? D.fee : 0);
+
+  // Totals count up or down to the new figure instead of jumping.
+  let lastTotal = 0;
+  function countTo(node, to) {
+    const from = Number(node.dataset.v || 0);
+    node.dataset.v = to;
+    if (calm || from === to) { node.textContent = rs(to); return; }
+    const t0 = performance.now();
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / 420);
+      node.textContent = rs(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))));
+      if (k < 1 && node.dataset.v == to) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
 
   function renderCart(bump) {
     Object.keys(cart).forEach((k) => { if (!(cart[k] > 0)) delete cart[k]; });
@@ -287,7 +401,10 @@
     Object.keys(addButtons).forEach((k) => addButtons[k].forEach((b) => { b.querySelector('.badge').textContent = cart[k] ? String(cart[k]) : ''; }));
     // Dock: contact buttons when empty, order summary when not. Never both, so nothing floats over the menu.
     $('cartCount').textContent = count;
-    $('cartSum').textContent = rs(food + fee);
+    countTo($('cartSum'), food + fee);
+    const gt = t.querySelector('.gt span:last-child');
+    if (gt) { gt.dataset.v = lastTotal; countTo(gt, food + fee); }
+    lastTotal = food + fee;
     $('dockCart').setAttribute('aria-label', `View your order: ${count} item${count === 1 ? '' : 's'}, ${rs(food + fee)}`);
     $('dockCart').hidden = count === 0;
     $('dockContact').hidden = count > 0;
@@ -310,12 +427,13 @@
     const food = foodTotal();
     const err = $('orderErr');
     err.textContent = '';
+    form.querySelectorAll('[aria-invalid]').forEach(clearErr);
     if (!food) { err.textContent = 'Add at least one dish first.'; return; }
-    if (!f.name.value.trim()) { err.textContent = 'Enter your name so the restaurant knows who ordered.'; f.name.focus(); return; }
+    if (mode() === 'Delivery' && food < D.minOrder) { err.textContent = `Minimum delivery order is ${rs(D.minOrder)}. Add ${rs(D.minOrder - food)} more or choose takeaway.`; return; }
+    if (!f.name.value.trim()) { fieldErr(f.name, 'Enter your name so the restaurant knows who ordered.'); return; }
     if (mode() === 'Delivery') {
-      if (food < D.minOrder) { err.textContent = `Minimum delivery order is ${rs(D.minOrder)}. Add more or choose takeaway.`; return; }
-      if (!f.phone.value.trim()) { err.textContent = 'Enter your phone number for the rider.'; f.phone.focus(); return; }
-      if (!f.address.value.trim()) { err.textContent = 'Enter your delivery address.'; f.address.focus(); return; }
+      if (f.phone.value.replace(/\D/g, '').length < 10) { fieldErr(f.phone, 'Enter a phone number the rider can call, like 0300 1234567.'); return; }
+      if (!f.address.value.trim()) { fieldErr(f.address, 'Enter your house number, street and a landmark.'); return; }
     }
     const fee = feeNow(food);
     const lines = Object.keys(cart).map((k) => {
@@ -338,7 +456,9 @@
       f.note.value.trim() ? `Note: ${f.note.value.trim()}` : null,
     ].filter((l) => l !== null).filter((l, i, a) => l !== '' || (i > 0 && a[i - 1] !== '')).join('\n').trim();
     window.open(wa(msg), '_blank', 'noopener');
+    opened(form, wa(msg), `Your order is typed out in WhatsApp: ${rs(food + fee)}`);
   });
+  watchErrs(form);
   renderCart();
 
   // ---- Feature 3: table / event booking ----
@@ -358,10 +478,11 @@
     const f = rf.elements;
     const err = $('resErr');
     err.textContent = '';
+    rf.querySelectorAll('[aria-invalid]').forEach(clearErr);
     const guests = parseInt(f.guests.value, 10);
-    if (!f.name.value.trim()) { err.textContent = 'Enter your name for the booking.'; f.name.focus(); return; }
-    if (!f.date.value || f.date.value < iso(new Date())) { err.textContent = 'Choose a date from today onwards.'; f.date.focus(); return; }
-    if (!(guests >= 1) || guests > site.maxGuests) { err.textContent = `Guests must be between 1 and ${site.maxGuests}. For bigger events, message us directly.`; f.guests.focus(); return; }
+    if (!f.name.value.trim()) { fieldErr(f.name, 'Enter your name for the booking.'); return; }
+    if (!f.date.value || f.date.value < iso(new Date())) { fieldErr(f.date, 'Choose a date from today onwards.'); return; }
+    if (!(guests >= 1) || guests > site.maxGuests) { fieldErr(f.guests, `Between 1 and ${site.maxGuests} guests. For bigger events, message us directly.`); return; }
     const [y, m, d] = f.date.value.split('-').map(Number);
     const nice = new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     const msg = [
@@ -377,7 +498,9 @@
       'Please confirm if a table is available.',
     ].filter((l) => l !== null).filter((l, i, a) => l !== '' || (i > 0 && a[i - 1] !== '')).join('\n');
     window.open(wa(msg), '_blank', 'noopener');
+    opened(rf, wa(msg), `Booking request for ${guests} guest${guests === 1 ? '' : 's'} is ready in WhatsApp`);
   });
+  watchErrs(rf);
 
   // ---- Reviews carousel (sample reviews, clearly marked) ----
   const track = $('reviewList');

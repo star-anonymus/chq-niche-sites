@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Green Crate Mart</title>
+<meta name="description" content="Grocery shelf with prices, weekly deals and WhatsApp ordering with home delivery. Demo website by ClientoraHQ Studio.">
+<meta name="theme-color" content="#17472E">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://videos.pexels.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2317472E%27/%3E%3Cpath d=%27M7 13h18l-2 11H9z%27 fill=%27%23C8321E%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 9 19.1z"/><path d="M9.3 8.6c.2 2.6 2.4 4.9 5.1 5.3l1-1.3-1.9-.9-.8.8a4.4 4.4 0 0 1-2.3-2.3l.8-.8-.9-1.9z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 4.7 4.7L14 12l4 1.5V17a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h10.5v9H3zM13.5 9.5h4l3 3.2v2.8h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3.5 10h17l-1.8 9H5.3z"/><path d="M8 10l3-5.5M16 10l-3-5.5M9 13.5v3M12 13.5v3M15 13.5v3"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5h7.7l9.3 9.3-7.7 7.7z"/><circle cx="8" cy="9" r="1.5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14.5-14C19.5 14 14 19 6 19z"/><path d="M5 19c3-4 6.5-7 10-9"/></symbol>
+    <symbol id="i-drum" viewBox="0 0 24 24"><path d="M14.6 4.2a5.2 5.2 0 0 1 5.2 5.2c0 3.4-3.3 5.6-6.4 5.6l-3.2 3.2a1.8 1.8 0 1 1-2.6-.6 1.8 1.8 0 1 1-.6-2.6L10.2 12c0-3.6 1.4-7.8 4.4-7.8z"/></symbol>
+    <symbol id="i-milk" viewBox="0 0 24 24"><path d="M9 3.5h6V6l2 3.5V20a.5.5 0 0 1-.5.5h-9A.5.5 0 0 1 7 20V9.5L9 6z"/><path d="M7 12.5h10"/></symbol>
+    <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21V8"/><path d="M12 8c-2-1-2.5-3-2-5 2 .5 2.5 3 2 5zM12 8c2-1 2.5-3 2-5-2 .5-2.5 3-2 5zM12 13c-2.2-.4-3.5-2.2-3.5-4.3 2.2.4 3.5 2.2 3.5 4.3zM12 13c2.2-.4 3.5-2.2 3.5-4.3-2.2.4-3.5 2.2-3.5 4.3zM12 18c-2.2-.4-3.5-2.2-3.5-4.3 2.2.4 3.5 2.2 3.5 4.3zM12 18c2.2-.4 3.5-2.2 3.5-4.3-2.2.4-3.5 2.2-3.5 4.3z"/></symbol>
+    <symbol id="i-spray" viewBox="0 0 24 24"><path d="M8 9.5h6.5V20a.5.5 0 0 1-.5.5H8.5A.5.5 0 0 1 8 20z"/><path d="M9.5 9.5V6.5h4v3M9.5 6.5V4h6l1.5 1.5M18.5 4.5h.01M20 6.5h.01M18.5 8.5h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4 6.5l1 1 2-2M4 12l1 1 2-2M4 17.5l1 1 2-2"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar" aria-label="Site">
+  <div class="wrap bar-in">
+    <a class="bar-name" href="#top" data-field="name">Green Crate Mart</a>
+    <nav class="bar-links" aria-label="Sections"><a href="#deals">Deals</a><a href="#shelf">Shop</a><a href="#delivery">Delivery</a><a href="#visit">Visit</a></nav>
+    <a class="btn btn-sm btn-primary" data-link="whatsapp" href="#"><svg class="ic"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
+  </div>
+</header>
+
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="hero-photo">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1632776350300-11016768b521?w=1000&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1632776350300-11016768b521?w=600&q=70&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1632776350300-11016768b521?w=1000&q=70&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1632776350300-11016768b521?w=1600&q=70&auto=format&fit=crop 1600w" sizes="(min-width: 960px) 53vw, 100vw" alt="Wooden crates of fresh vegetables and greens stacked on a wall" width="1600" height="1067" fetchpriority="high" decoding="async">
+    <video class="hero-video" data-video="hero" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" poster="https://images.unsplash.com/photo-1632776350300-11016768b521?w=1000&q=70&auto=format&fit=crop"></video>
+  </div>
+  <nav class="hero-nav wrap" aria-label="Sections">
+    <span class="hero-mark"><svg class="ic"><use href="#i-basket"/></svg><span data-field="name">Green Crate Mart</span></span>
+    <span class="hero-links"><a href="#deals">Deals</a><a href="#shelf">Shop</a><a href="#delivery">Delivery</a><a href="#visit">Visit</a></span>
+  </nav>
+  <div class="hero-copy wrap">
+    <p class="hero-place"><svg class="ic"><use href="#i-pin"/></svg><span><span data-field="kind">Grocery</span> in <span data-field="city">your city</span></span></p>
+    <h1 id="hero-h" data-field="name">Green Crate Mart</h1>
+    <p class="hero-promise" data-field="promise">Fresh vegetables, halal meat, milk and the monthly ration.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" data-link="whatsapp" href="#"><svg class="ic"><use href="#i-chat"/></svg><span>Order on WhatsApp</span></a>
+      <a class="btn btn-ghost" data-link="call" href="#"><svg class="ic"><use href="#i-phone"/></svg><span>Call <span data-field="phone">0300</span></span></a>
+    </div>
+    <ul class="trust" id="trust"></ul>
+  </div>
+  <a class="hero-tag" id="hero-tag" href="#deals" hidden>
+    <span class="ht-top">This week</span>
+    <span class="ht-name" id="ht-name"></span>
+    <span class="ht-price"><strong id="ht-price"></strong><span id="ht-unit"></span></span>
+    <s class="ht-was" id="ht-was"></s>
+  </a>
+</section>
+
+<main id="main">
+  <section class="deals" id="deals" aria-labelledby="deals-h">
+    <div class="wrap">
+      <div class="deals-head reveal">
+        <div>
+          <p class="eyebrow eyebrow-light"><svg class="ic"><use href="#i-tag"/></svg><span>Prices valid till <span id="deals-until">Sunday</span></span></p>
+          <h2 id="deals-h">Weekly deals</h2>
+        </div>
+        <p class="deals-sub">Tap + to add. Your basket is sent on WhatsApp, and we confirm the bill before packing.</p>
+      </div>
+      <div class="deal-row" id="deal-row"></div>
+    </div>
+  </section>
+
+  <section class="sec shelf-sec" id="shelf" aria-labelledby="shelf-h">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow"><svg class="ic"><use href="#i-basket"/></svg>Prices in PKR, per kg or per item</p>
+        <h2 id="shelf-h">Shop the shelf</h2>
+      </div>
+      <div class="shelf-layout">
+        <div class="shelf-main">
+          <div class="tabs" id="tabs" role="tablist" aria-label="Shelf categories"></div>
+          <div class="cat-banner ph" id="cat-banner">
+            <img id="cat-img" alt="" width="1000" height="560" loading="lazy" decoding="async">
+            <p class="cat-cap"><strong id="cat-name"></strong><span id="cat-line"></span></p>
+          </div>
+          <div class="tags" id="tags" role="tabpanel" aria-labelledby="shelf-h"></div>
+        </div>
+
+        <aside class="receipt" id="receipt" aria-labelledby="rc-h">
+          <div class="rc-paper">
+            <button type="button" class="rc-close" id="rc-close" aria-label="Close basket"><svg class="ic"><use href="#i-x"/></svg></button>
+            <div class="rc-head">
+              <p class="rc-shop" data-field="name">Green Crate Mart</p>
+              <h2 id="rc-h">Your order slip</h2>
+              <p class="rc-date" id="rc-date"></p>
+            </div>
+            <p class="rc-empty" id="rc-empty">Your basket is empty. Tap + on any item to add it.</p>
+            <ul class="rc-lines" id="rc-lines"></ul>
+            <div class="rc-sum" id="rc-sum">
+              <p><span>Items</span><span id="rc-sub">Rs 0</span></p>
+              <p><span>Delivery</span><span id="rc-fee">Free</span></p>
+              <p class="rc-total"><span>Total</span><strong id="rc-total">Rs 0</strong></p>
+            </div>
+            <form class="rc-form" id="rc-form" novalidate>
+              <fieldset>
+                <legend>How should we get it to you?</legend>
+                <div class="seg">
+                  <label><input type="radio" name="mode" value="Delivery" checked><span><svg class="ic"><use href="#i-truck"/></svg>Home delivery</span></label>
+                  <label><input type="radio" name="mode" value="Pickup"><span><svg class="ic"><use href="#i-basket"/></svg>Pickup</span></label>
+                </div>
+              </fieldset>
+              <div id="rc-deliv">
+                <fieldset>
+                  <legend>Distance from the shop</legend>
+                  <div class="areas" id="rc-areas"></div>
+                </fieldset>
+                <div class="minbar" id="minbar" aria-live="polite">
+                  <span class="minbar-track"><span class="minbar-fill" id="minbar-fill"></span></span>
+                  <span class="minbar-txt" id="minbar-txt"></span>
+                </div>
+                <label class="fld">Delivery address <textarea id="rc-addr" rows="2" autocomplete="street-address" placeholder="House, street, block, nearest landmark"></textarea></label>
+              </div>
+              <p class="fine" id="rc-pickup" hidden></p>
+              <label class="fld">Your name <input id="rc-name" autocomplete="name"></label>
+              <p class="err" id="rc-err" role="alert" hidden></p>
+              <button class="btn btn-primary btn-wide" type="submit"><svg class="ic"><use href="#i-chat"/></svg><span>Send order on WhatsApp</span></button>
+              <button type="button" id="rc-clear" class="link">Clear basket</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deliv-sec" id="delivery" aria-labelledby="dl-h">
+    <div class="wrap deliv-grid">
+      <div class="deliv-copy reveal">
+        <p class="eyebrow eyebrow-light"><svg class="ic"><use href="#i-truck"/></svg>Home delivery</p>
+        <h2 id="dl-h">Where we deliver</h2>
+        <p class="deliv-sub" id="dl-note"></p>
+        <ol class="zones" id="zones"></ol>
+        <p class="deliv-pick"><svg class="ic"><use href="#i-basket"/></svg><span id="dl-pickup"></span></p>
+      </div>
+      <div class="rings reveal" aria-hidden="true">
+        <svg id="rings-svg" viewBox="0 0 400 400"></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec why" id="about" aria-labelledby="ab-h">
+    <div class="wrap why-grid">
+      <div class="why-copy reveal">
+        <p class="eyebrow"><svg class="ic"><use href="#i-leaf"/></svg>How we shop for you</p>
+        <h2 id="ab-h">Packed like you picked it yourself</h2>
+        <ul id="about-list" class="ticks"></ul>
+      </div>
+      <div class="mosaic">
+        <figure class="ph m1"><img data-img="gallery1" data-w="1000" alt="" width="1000" height="750" loading="lazy" decoding="async"><video data-video="packing" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>Packed by hand</figcaption></figure>
+        <figure class="ph m2"><img data-img="gallery2" data-w="600" alt="" width="600" height="750" loading="lazy" decoding="async"></figure>
+        <figure class="ph m3"><img data-img="gallery3" data-w="1000" alt="" width="1000" height="667" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec reviews-sec" id="reviews" aria-labelledby="rv-h">
+    <div class="wrap">
+      <div class="head head-row reveal">
+        <div>
+          <p class="eyebrow"><svg class="ic"><use href="#i-check"/></svg>Customers</p>
+          <h2 id="rv-h">What neighbours say</h2>
+        </div>
+        <div class="car-btns">
+          <button type="button" class="round" id="rv-prev" aria-label="Previous review"><svg class="ic"><use href="#i-left"/></svg></button>
+          <button type="button" class="round" id="rv-next" aria-label="Next review"><svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div id="review-list" class="reviews" tabindex="0" aria-label="Reviews"></div>
+    </div>
+  </section>
+
+  <section class="sec visit" id="visit" aria-labelledby="ct-h">
+    <div class="wrap visit-grid">
+      <div class="visit-info reveal">
+        <p class="eyebrow"><svg class="ic"><use href="#i-pin"/></svg>Find the shop</p>
+        <h2 id="ct-h">Visit us</h2>
+        <p class="addr" data-field="addressFull">Address</p>
+        <ul id="hours" class="hours"></ul>
+        <p class="contact-line"><a data-link="call" href="#"><svg class="ic"><use href="#i-phone"/></svg><span data-field="phone">Phone</span></a><span id="email-line"><a data-link="email" href="#"><span data-field="email">Email</span></a></span></p>
+        <p><a class="btn btn-outline" id="map-link" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-map"/></svg><span>Open in Google Maps</span></a></p>
+      </div>
+      <form class="ration reveal" id="ration" data-whatsapp="Monthly ration list from the website" novalidate>
+        <p class="ration-ic"><svg class="ic"><use href="#i-list"/></svg></p>
+        <h3>Send your monthly list</h3>
+        <p class="fine">Type or paste the whole list, the way you write it at home. We pack it, send you the bill on WhatsApp and deliver.</p>
+        <label class="fld">Your name <input name="Name" required autocomplete="name"></label>
+        <label class="fld">Your list <textarea name="List" required rows="5" placeholder="Atta 10 kg&#10;Sella rice 5 kg&#10;Daal masoor 2 kg&#10;Cooking oil 5 litre"></textarea></label>
+        <label class="fld"><span>Address <span class="opt">(for delivery)</span></span><input name="Address" autocomplete="street-address"></label>
+        <button class="btn btn-primary btn-wide" type="submit"><svg class="ic"><use href="#i-chat"/></svg><span>Send list on WhatsApp</span></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-name" data-field="name">Green Crate Mart</p>
+    <p><span data-field="kind">Grocery</span>, <span data-field="city">your city</span></p>
+    <p>Website by ClientoraHQ Studio</p>
+    <p class="small">Demo website: details are samples</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn btn-ghost-d" data-link="call" href="#"><svg class="ic"><use href="#i-phone"/></svg><span>Call</span></a>
+  <a class="btn btn-primary" data-link="whatsapp" href="#"><svg class="ic"><use href="#i-chat"/></svg><span>WhatsApp us</span></a>
+</div>
+
+<div class="bk-bar" id="bk-bar" hidden>
+  <button type="button" class="bk-sum" id="bk-open" aria-controls="receipt">
+    <span class="bk-ic"><svg class="ic"><use href="#i-basket"/></svg><span class="bk-n" id="bk-n">0</span></span>
+    <span class="bk-txt"><span id="bk-count">0 items</span><strong id="bk-total">Rs 0</strong></span>
+    <span class="bk-go">View basket<svg class="ic"><use href="#i-right"/></svg></span>
+  </button>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

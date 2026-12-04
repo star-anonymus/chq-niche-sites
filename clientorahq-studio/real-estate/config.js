@@ -16,7 +16,7 @@ window.SITE = {
     ['Sunday', 'By appointment'],
   ],
   // Short facts shown under the hero buttons.
-  trust: ['Open Monday to Saturday till 8 pm', 'Site visits arranged', 'Buy, sell and rent'],
+  trust: ['Site visits arranged', 'Papers checked with you', 'Buy, sell and rent'],
   colors: { primary: '#b8924a', dark: '#0e2a22', light: '#f1f1ec' },
   images: {
     hero: 'https://images.unsplash.com/photo-1746787752295-197a929ab487?w=1600&q=70&auto=format&fit=crop',
@@ -27,6 +27,18 @@ window.SITE = {
     interiorAlt: 'A bright double-height living room with a staircase',
     poolside: 'https://images.unsplash.com/photo-1751395465583-0977b7f49a5c?w=1000&q=70&auto=format&fit=crop',
     poolsideAlt: 'A modern house with a covered terrace beside a pool',
+  },
+  // Silent looping videos from Pexels (free licence, hotlinked; see CREDITS.md). sd plays on phones, hd on
+  // wider screens. Remove a block (or leave sd and hd empty) to show the photo only.
+  videos: {
+    hero: {
+      sd: 'https://videos.pexels.com/video-files/2478388/2478388-sd_960_540_25fps.mp4',
+      hd: 'https://videos.pexels.com/video-files/2478388/2478388-hd_1280_720_25fps.mp4',
+    },
+    interior: {
+      sd: 'https://videos.pexels.com/video-files/7578540/7578540-sd_640_360_30fps.mp4',
+      hd: 'https://videos.pexels.com/video-files/7578540/7578540-hd_1280_720_30fps.mp4',
+    },
   },
   // Neutral list: no phase or sector claims. Replace with the areas you really deal in.
   societies: [

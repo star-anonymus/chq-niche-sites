@@ -39,8 +39,39 @@
     return img;
   };
   const imgs = site.images || {};
-  if (imgs.hero) $('hero-media').appendChild(photo(imgs.hero, [600, 1000, 1600], '100vw', { eager: true }));
-  if (imgs.workshop) $('workshop-media').appendChild(photo(imgs.workshop, [600, 1000, 1600], '(min-width: 900px) 50vw, 100vw', { w: 1000, h: 1500 }));
+  // The hero photo is in the HTML so it starts loading at once (it is the LCP image and the video poster).
+  const heroImg = $('hero-img');
+  if (imgs.hero && heroImg) {
+    if (sized(imgs.hero.src, 1000) !== heroImg.getAttribute('src')) {
+      const fresh = photo(imgs.hero, [600, 1000, 1600], '100vw', { eager: true });
+      fresh.id = 'hero-img';
+      heroImg.replaceWith(fresh);
+    } else heroImg.alt = imgs.hero.alt || '';
+  }
+
+  // Background videos: SD under 768 px, HD above. No video at all (the photo stays) with reduced motion
+  // or data saver; paused while off screen; removed if it fails, so the photo always shows.
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const bgVideo = (v, cfg, poster, lazy) => {
+    if (!v) return;
+    if (!cfg || !(cfg.sd || cfg.hd) || reduced || saveData || !('IntersectionObserver' in window)) { v.remove(); return; }
+    const src = (window.innerWidth < 768 ? cfg.sd || cfg.hd : cfg.hd || cfg.sd);
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true;
+    // The poster reuses the size of the photo the browser already picked, so nothing loads twice.
+    const setPoster = () => { const src = (poster && poster.currentSrc) || ''; if (src) v.poster = src; };
+    v.addEventListener('playing', () => v.classList.add('on'));
+    v.addEventListener('error', () => v.remove());
+    let loaded = false;
+    const load = () => { if (!loaded) { loaded = true; setPoster(); v.src = src; } };
+    if (!lazy) load();
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) { load(); const p = v.play(); if (p && p.catch) p.catch(() => {}); } else if (loaded) v.pause();
+    }, { rootMargin: lazy ? '200px 0px' : '0px' }).observe(v.parentNode);
+  };
+  const vids = site.videos || {};
+  bgVideo($('hero-video'), vids.hero, $('hero-img'), false);
+  if (imgs.workshop) $('workshop-media').prepend(photo(imgs.workshop, [600, 1000, 1600], '(min-width: 900px) 50vw, 100vw', { w: 1000, h: 1500 }));
+  bgVideo($('why-video'), vids.why, $('workshop-media').querySelector('img'), true);
   if (imgs.tools) $('tools-media').appendChild(photo(imgs.tools, [600, 1000], '(min-width: 900px) 40vw, 100vw', { w: 1000, h: 667 }));
 
   // Text and links
@@ -81,6 +112,16 @@
   if (todayLine) trustItems.push({ icon: 'clock', text: todayLine.closes ? `Open today till ${todayLine.closes}` : 'Closed today, book for tomorrow' });
   (site.trust || []).forEach((t) => trustItems.push(t));
   trustItems.forEach((t) => { const li = el('li'); li.append(icon(t.icon || 'check'), el('span', '', t.text)); trust.appendChild(li); });
+  // Proof row: average stars from the reviews, and the reply time
+  const revs = site.reviews || [];
+  const proof = $('proof');
+  if (revs.length) {
+    const avg = revs.reduce((a, r) => a + (Number(r.stars) || 5), 0) / revs.length;
+    const rate = el('span', 'rate');
+    rate.append(starRow(Math.round(avg)), el('b', '', avg.toFixed(1)), el('span', '', `from ${revs.length} sample reviews`));
+    proof.appendChild(rate);
+  }
+  if (site.replyTime) { const r = el('span', 'reply'); r.append(el('i', 'live'), el('span', '', site.replyTime)); proof.appendChild(r); }
   const makes = (site.makes || []).filter((m) => m !== 'Other');
   if (makes.length) $('makes').textContent = makes.length > 1 ? `${makes.slice(0, -1).join(', ')} and ${makes[makes.length - 1]}` : makes[0];
 
@@ -133,12 +174,43 @@
   day.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
   $('jc-date').textContent = t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   const showErr = (box, msg, field) => { box.textContent = msg; box.hidden = false; if (field) field.focus(); };
+  // Inline validation: the message sits under the field and clears as soon as the field is fixed.
+  const fieldMsg = (inp) => {
+    const name = inp.name.toLowerCase();
+    if (!inp.value.trim()) return inp.tagName === 'SELECT' ? `Choose your ${name}.` : `Enter your ${name.replace(/^your /, '')}.`;
+    if (inp.pattern && !inp.checkValidity()) return `Enter the ${name} as four digits, e.g. 2016.`;
+    return inp.checkValidity() ? '' : `Check the ${name}.`;
+  };
+  const markField = (inp, msg) => {
+    const wrap = inp.closest('.field') || inp.parentNode;
+    let m = wrap.querySelector('.field-err');
+    if (!m) { m = el('span', 'field-err'); m.id = `fe-${Math.random().toString(36).slice(2, 8)}`; wrap.appendChild(m); }
+    m.textContent = msg; m.hidden = !msg;
+    if (msg) { inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', m.id); } else { inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby'); }
+  };
+  const checkForm = (form) => {
+    let first = null;
+    form.querySelectorAll('input[required]:not([type=radio]):not([type=checkbox]), select[required], textarea[required]').forEach((inp) => {
+      const msg = fieldMsg(inp);
+      markField(inp, msg);
+      if (msg && !first) first = inp;
+      if (!inp.dataset.watch) { inp.dataset.watch = '1'; inp.addEventListener('input', () => { if (inp.hasAttribute('aria-invalid')) markField(inp, fieldMsg(inp)); }); inp.addEventListener('change', () => { if (inp.hasAttribute('aria-invalid')) markField(inp, fieldMsg(inp)); }); }
+    });
+    return first;
+  };
+  const sentState = (form) => {
+    const ok = form.querySelector('.sent');
+    if (!ok) return;
+    ok.hidden = false;
+    ok.classList.remove('pop'); void ok.offsetWidth; ok.classList.add('pop');
+  };
   $('book-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const f = e.target;
     const err = $('book-err');
-    const bad = [...f.querySelectorAll('input[required]:not([type=radio]), select[required]')].find((i) => !i.checkValidity());
-    if (bad) return showErr(err, `Please fill in "${bad.name}".`, bad);
+    f.querySelector('.sent').hidden = true;
+    const bad = checkForm(f);
+    if (bad) { err.hidden = true; bad.focus(); return; }
     const picked = [...f.querySelectorAll('input[name="svc"]:checked')].map((i) => i.value);
     if (!picked.length) return showErr(err, 'Please choose at least one service.', f.querySelector('input[name="svc"]'));
     err.hidden = true;
@@ -152,6 +224,7 @@
       `Preferred day: ${g('Preferred day')}`,
     ].join('\n');
     window.open(wa(text), '_blank', 'noopener');
+    sentState(f);
   });
 
   // Feature 3: oil change reminder as a dashboard gauge
@@ -229,7 +302,7 @@
     const tx = el('div'); tx.append(el('h3', '', p.title), el('p', '', p.text));
     li.append(ic, tx); pl.appendChild(li);
   });
-  const starRow = (n) => {
+  function starRow(n) {
     const s = document.createElementNS(SVG, 'svg');
     s.setAttribute('viewBox', '0 0 120 22'); s.setAttribute('class', 'stars'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${n} out of 5 stars`);
     for (let i = 0; i < 5; i++) {
@@ -240,7 +313,7 @@
       s.appendChild(p);
     }
     return s;
-  };
+  }
   const rl = $('review-list');
   (site.reviews || []).forEach((r) => {
     const c = el('figure', 'review');
@@ -263,11 +336,13 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const err = form.querySelector('.err');
-      const bad = [...form.querySelectorAll('[required]')].find((i) => !i.value.trim());
-      if (bad) return showErr(err, `Please fill in "${bad.name}".`, bad);
+      form.querySelector('.sent').hidden = true;
+      const bad = checkForm(form);
       err.hidden = true;
+      if (bad) { bad.focus(); return; }
       const lines = [...new FormData(form)].filter(([, v]) => String(v).trim()).map(([k, v]) => `${k}: ${v}`);
       window.open(wa(`${form.dataset.whatsapp}\n${lines.join('\n')}`), '_blank', 'noopener');
+      sentState(form);
     });
   });
 
